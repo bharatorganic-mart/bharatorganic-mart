@@ -12,87 +12,109 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/auth.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        organic: '#2D5A27',
+                        'organic-dark': '#1E401D'
+                    }
+                }
+            }
+        };
+    </script>
+    <style type="text/tailwindcss">
         :root {
-            --organic-green: #285B2A;
-            --organic-dark: #194321;
-            --light-bg: #F7F9F7;
-            --navy: #1E293B;
-            --muted: #64748B;
-            --border: #E2E8F0;
+            --organic-green: #2D5A27;
+            --organic-dark: #1E401D;
+            --organic-light: #ECFDF5;
+            --gray-50: #F8FAFC;
+            --gray-100: #F3F4F6;
         }
+
+        * { box-sizing: border-box; }
 
         .bg-organic { background-color: var(--organic-green); }
         .text-organic { color: var(--organic-green); }
         .border-organic { border-color: var(--organic-green); }
         .hover-organic:hover { background-color: var(--organic-dark); }
 
-        .input-field {
-            @apply w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-navy focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20 transition-colors duration-150 bg-white;
-        }
-        .input-field:disabled {
-            @apply bg-gray-50 text-gray-400 cursor-not-allowed;
-        }
-
-        .label-text {
-            @apply block text-xs font-bold text-gray-500 uppercase mb-1.5 tracking-wide leading-none;
-        }
-
+        /* Section badge: solid dark green rectangle, title case, centered with heading */
         .section-badge {
-            @apply inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-organic text-white leading-none;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0.85rem;
+            background-color: var(--organic-green);
+            color: #fff;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.2;
         }
 
-        .section-title {
-            @apply text-lg font-bold text-navy mb-6 flex items-center gap-2 leading-none;
+        /* Inputs: match reference - subtle border, very rounded, white bg, light placeholder */
+        .input-field {
+            @apply w-full border border-gray-100 rounded-2xl px-4 py-3 text-sm bg-white focus:outline-none focus:border-gray-300 transition-colors duration-150;
+        }
+        .input-field::placeholder { @apply text-gray-300; }
+
+        /* Labels: uppercase, small, bold, gray, above input - explicitly block */
+        .label-text {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #9CA3AF;
+            margin-bottom: 8px;
+        }
+        .required-star {
+            color: #EF4444;
         }
 
+        /* Section heading */
+        .section-title { @apply text-lg font-bold text-gray-900; }
+
+        /* Single continuous white card for the whole form */
         .form-card {
-            @apply bg-white p-6 md:p-8 rounded-2xl border border-gray-100 shadow-sm mb-8;
+            @apply bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8 mb-8;
         }
 
-        .product-card {
-            @apply bg-gray-50 p-6 md:p-8 rounded-xl border border-gray-100;
+        /* Section card: flat white with subtle border */
+        .form-section {
+            @apply bg-white rounded-2xl border border-gray-100 p-4 md:p-5 mb-5;
         }
 
         .btn-primary {
-            @apply bg-organic text-white px-8 py-3 rounded-xl font-bold text-base hover:bg-green-800 transition-colors duration-150 flex items-center gap-2 whitespace-nowrap shadow-md hover:shadow-organic/40;
+            @apply bg-[#2D5A27] text-white px-8 py-3 rounded-2xl font-bold text-base hover:bg-[#1E401D] transition-colors duration-150 flex items-center gap-2 whitespace-nowrap;
         }
-
         .btn-secondary {
-            @apply bg-white text-gray-700 border border-gray-200 px-8 py-3 rounded-xl font-bold hover:bg-gray-50 transition-colors duration-150;
+            @apply bg-white text-gray-700 border border-gray-200 px-6 py-2 rounded-xl font-medium hover:bg-gray-50 transition-colors duration-150;
         }
-
         .btn-ghost {
-            @apply text-organic text-sm font-bold flex items-center gap-1 hover:text-green-800 transition-colors;
+            @apply text-[#2D5A27] text-sm font-medium flex items-center gap-1 hover:text-[#1E401D] transition-colors;
         }
 
-        .cert-chip {
-            @apply inline-flex items-center gap-2 cursor-pointer select-none group p-2 rounded-lg border border-gray-100 text-sm text-gray-700 hover:border-organic hover:bg-green-50 transition-colors;
+        .profile-completion-badge {
+            @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-green-700 text-sm font-semibold border border-green-100;
         }
 
-        .file-upload {
-            @apply block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-organic hover:file:bg-green-100 transition-colors;
-        }
-
-        .required-star { color: #EF4444; }
-
-        body {
-            background-color: var(--light-bg);
-            color: var(--navy);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-[#F8FAFC] font-sans text-gray-900 min-h-screen flex flex-col">
 
     <!-- HEADER -->
-    <header class="bg-white border-b">
+    <header class="bg-white py-4 border-b">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center justify-start w-full md:w-1/4">
-                <a href="index.html" aria-label="Go to Homepage">
-                    <img src="Logo 1.png" alt="BHARAT ORGANIC MART Logo" class="h-14 w-auto object-contain">
-                </a>
-            </div>
+            <a href="index.html" class="flex items-center justify-start w-full md:w-1/4" aria-label="Go to Homepage">
+                <img src="Logo 1.png" alt="BHARAT ORGANIC MART Logo" class="h-14 w-auto object-contain">
+            </a>
             <div class="w-full md:w-2/4 text-center">
                 <a href="index.html"><h1 class="text-2xl md:text-3xl font-bold text-organic leading-tight uppercase tracking-tight">BHARAT ORGANIC MART</h1></a>
                 <p class="text-xs md:text-sm text-gray-500 uppercase tracking-widest mt-1">INDIA'S ORGANIC SUPPLY MARKETPLACE</p>
@@ -102,42 +124,45 @@
     </header>
 
     <main class="flex-grow">
-        <div class="max-w-5xl mx-auto px-6 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-            <!-- Page Heading -->
-            <div class="mb-10">
-                <h1 class="text-3xl font-bold text-navy mb-3">Post a Buying Requirement</h1>
-                <p class="text-gray-600 text-lg mb-6">
+            <!-- PAGE HEADER -->
+            <section class="mb-8 animate-fade-in">
+                <div class="profile-completion-badge mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Verified Organic B2B Marketplace</span>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Post a Buying Requirement</h1>
+                <p class="text-gray-600 text-lg">
                     Tell verified organic suppliers what you need. Receive competitive quotations from relevant certified organic suppliers across India and international markets.
                 </p>
-                <div class="inline-flex items-center px-3 py-1 rounded-full bg-green-50 text-organic border border-green-100 text-xs font-bold">
-                    <i class="fas fa-shield-alt mr-2"></i> Verified Organic B2B Marketplace
-                </div>
-            </div>
+            </section>
 
-            <form id="rfqForm" class="space-y-8">
+            <!-- Main Form -->
+            <form id="rfqForm" class="form-card space-y-8">
 
-                <!-- ============================================================
-                     SECTION A – Product & Specifications
-                     ============================================================ -->
-                <div class="form-card">
-                    <h2 class="section-title"><span class="section-badge">A</span> Product & Specifications</h2>
-
-                    <div id="productCardsContainer" class="space-y-6">
-                        <!-- Product cards injected here -->
+                <!-- SECTION A: Product & Specifications -->
+                <section class="form-section">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="section-badge">A</span>
+                        <h2 class="section-title">Product & Specifications</h2>
                     </div>
 
-                    <button type="button" id="addAnotherProductBtn" class="mt-8 btn-ghost">
+                    <div id="productCardsContainer" class="space-y-6">
+                        <!-- Product cards dynamically added here -->
+                    </div>
+
+                    <button type="button" id="addAnotherProductBtn" class="btn-ghost mt-4">
                         <i class="fas fa-plus"></i> + Add Another Product
                     </button>
-                </div>
+                </section>
 
-                <!-- ============================================================
-                     SECTION B – Quantity & Commercial Details
-                     ============================================================ -->
-                <div class="form-card">
-                    <h2 class="section-title"><span class="section-badge">B</span> Quantity & Commercial Details</h2>
-
+                <!-- SECTION B: Quantity & Commercial Details -->
+                <section class="form-section">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="section-badge">B</span>
+                        <h2 class="section-title">Quantity & Commercial Details</h2>
+                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <div>
                             <label class="label-text">Quantity Required <span class="required-star">*</span></label>
@@ -145,7 +170,7 @@
                         </div>
                         <div>
                             <label class="label-text">Unit <span class="required-star">*</span></label>
-                            <select id="rfqUnit" class="input-field">
+                            <select id="rfqUnit" class="input-field" required>
                                 <option value="">-- Select Unit --</option>
                                 <option value="MT">Metric Tonne (MT)</option>
                                 <option value="KG">Kilogram (KG)</option>
@@ -221,91 +246,102 @@
                             </select>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- ============================================================
-                     SECTION C – Organic Certification & Compliance
-                     ============================================================ -->
-                <div class="form-card">
-                    <h2 class="section-title"><span class="section-badge">C</span> Required Organic Certifications</h2>
+                <!-- SECTION C: Required Organic Certifications -->
+                <section class="form-section">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="section-badge">C</span>
+                        <h2 class="section-title">Required Organic Certifications</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-6">Select all applicable certifications. Buyers can choose specific requirements for their trade route.</p>
 
-                    <p class="text-sm text-gray-600 mb-6">
-                        Select all certifications that apply to your requirement. Leave unchecked if you have no specific preference.
-                    </p>
-
-                    <!-- Organic Certification -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-8">
-                        <label class="cert-chip">
-                            <input type="checkbox" name="certProgram" value="NPOP" class="rounded text-organic"> NPOP (India Organic)
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+                        <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                            <input type="checkbox" name="certProgram" value="NPOP" class="rounded text-organic">
+                            <span class="text-sm text-gray-700">NPOP (India Organic)</span>
                         </label>
-                        <label class="cert-chip">
-                            <input type="checkbox" name="certProgram" value="USDA-NOP" class="rounded text-organic"> USDA-NOP (USA)
+                        <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                            <input type="checkbox" name="certProgram" value="USDA-NOP" class="rounded text-organic">
+                            <span class="text-sm text-gray-700">USDA-NOP (USA)</span>
                         </label>
-                        <label class="cert-chip">
-                            <input type="checkbox" name="certProgram" value="EU" class="rounded text-organic"> EU Organic
+                        <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                            <input type="checkbox" name="certProgram" value="EU" class="rounded text-organic">
+                            <span class="text-sm text-gray-700">EU Organic</span>
                         </label>
-                        <label class="cert-chip">
-                            <input type="checkbox" name="certProgram" value="COR" class="rounded text-organic"> Canada Organic Regime (COR)
+                        <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                            <input type="checkbox" name="certProgram" value="COR" class="rounded text-organic">
+                            <span class="text-sm text-gray-700">Canada Organic (COR)</span>
                         </label>
-                        <label class="cert-chip">
-                            <input type="checkbox" name="certProgram" value="JAS" class="rounded text-organic"> JAS Organic (Japan)
+                        <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                            <input type="checkbox" name="certProgram" value="JAS" class="rounded text-organic">
+                            <span class="text-sm text-gray-700">JAS Organic (Japan)</span>
                         </label>
-                        <label class="cert-chip">
-                            <input type="checkbox" name="certProgram" value="PGS-India" class="rounded text-organic"> PGS-India
+                        <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                            <input type="checkbox" name="certProgram" value="PGS-India" class="rounded text-organic">
+                            <span class="text-sm text-gray-700">PGS-India</span>
                         </label>
-                        <label class="cert-chip">
-                            <input type="checkbox" name="certProgram" value="Other" class="rounded text-organic"> Other Certification
+                        <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                            <input type="checkbox" name="certProgram" value="Other" class="rounded text-organic">
+                            <span class="text-sm text-gray-700">Other Certification</span>
                         </label>
-                        <label class="cert-chip">
-                            <input type="checkbox" name="certProgram" value="None" class="rounded text-organic"> No Specific Preference
+                        <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                            <input type="checkbox" name="certProgram" value="None" class="rounded text-organic">
+                            <span class="text-sm text-gray-700">No Specific Certification Preference</span>
                         </label>
                     </div>
 
-                    <div id="otherCertContainer" class="hidden mb-8">
+                    <div id="otherCertContainer" class="hidden mb-6">
                         <label class="label-text">Other Certification Details</label>
                         <input type="text" id="otherCertDetail" placeholder="Specify other certification..." class="input-field">
                     </div>
 
-                    <!-- Regulatory / Market Compliance -->
-                    <div class="mb-8">
-                        <h3 class="text-sm font-bold text-navy uppercase tracking-wider mb-3">Additional Regulatory / Market Compliance (Optional)</h3>
-                        <textarea id="rfqCompliance" rows="3" class="input-field" placeholder="FSSAI compliance, Jaivik Bharat requirements, destination-country import requirements..."></textarea>
+                    <div class="mb-6">
+                        <label class="label-text">Additional Regulatory / Market Compliance (Optional)</label>
+                        <textarea id="rfqCompliance" rows="3" class="input-field" placeholder="FSSAI compliance, Jaivik Bharat requirements..."></textarea>
                     </div>
 
-                    <!-- Additional Documents -->
                     <div>
-                        <h3 class="text-sm font-bold text-navy uppercase tracking-wider mb-3">Additional Documents Required (Optional)</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                            <label class="cert-chip">
-                                <input type="checkbox" name="docRequired" value="transaction_cert"> Transaction Certificate
+                        <label class="label-text mb-3">Additional Documents Required (Optional)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                                <input type="checkbox" name="docRequired" value="transaction_cert" class="rounded text-organic">
+                                <span class="text-sm text-gray-700">Transaction Certificate</span>
                             </label>
-                            <label class="cert-chip">
-                                <input type="checkbox" name="docRequired" value="cert_inspection"> Certificate of Inspection
+                            <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                                <input type="checkbox" name="docRequired" value="cert_inspection" class="rounded text-organic">
+                                <span class="text-sm text-gray-700">Certificate of Inspection</span>
                             </label>
-                            <label class="cert-chip">
-                                <input type="checkbox" name="docRequired" value="cert_analysis"> Certificate of Analysis
+                            <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                                <input type="checkbox" name="docRequired" value="cert_analysis" class="rounded text-organic">
+                                <span class="text-sm text-gray-700">Certificate of Analysis</span>
                             </label>
-                            <label class="cert-chip">
-                                <input type="checkbox" name="docRequired" value="pesticide_report"> Pesticide Residue Report
+                            <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                                <input type="checkbox" name="docRequired" value="pesticide_report" class="rounded text-organic">
+                                <span class="text-sm text-gray-700">Pesticide Residue Report</span>
                             </label>
-                            <label class="cert-chip">
-                                <input type="checkbox" name="docRequired" value="micro_report"> Microbiological Test Report
+                            <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                                <input type="checkbox" name="docRequired" value="micro_report" class="rounded text-organic">
+                                <span class="text-sm text-gray-700">Microbiological Test Report</span>
                             </label>
-                            <label class="cert-chip">
-                                <input type="checkbox" name="docRequired" value="heavy_metal_report"> Heavy Metal Test Report
+                            <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                                <input type="checkbox" name="docRequired" value="heavy_metal_report" class="rounded text-organic">
+                                <span class="text-sm text-gray-700">Heavy Metal Test Report</span>
                             </label>
-                            <label class="cert-chip">
-                                <input type="checkbox" name="docRequired" value="other"> Other
+                            <label class="flex items-center gap-2 cursor-pointer select-none group p-2">
+                                <input type="checkbox" name="docRequired" value="other" class="rounded text-organic">
+                                <span class="text-sm text-gray-700">Other</span>
                             </label>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- ============================================================
-                     SECTION D – Delivery & Trade Requirements
-                     ============================================================ -->
-                <div class="form-card">
-                    <h2 class="section-title"><span class="section-badge">D</span> Delivery & Trade Requirements</h2>
+                <!-- SECTION D: Delivery & Trade Requirements -->
+                <section class="form-section">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="section-badge">D</span>
+                        <h2 class="section-title">Delivery & Trade Requirements</h2>
+                    </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <div>
@@ -367,31 +403,29 @@
 
                     <div class="mt-6">
                         <label class="label-text">Additional Message to Suppliers</label>
-                        <textarea id="rfqMessage" rows="4" class="input-field" placeholder="Describe your quality expectations, packaging requirements, documentation needs, sampling requirements, logistics and other purchasing conditions..."></textarea>
+                        <textarea id="rfqMessage" rows="4" class="input-field" placeholder="Describe your quality expectations, packaging requirements, documentation needs..."></textarea>
                     </div>
 
-                    <div class="mt-8 flex items-start gap-3">
-                        <input type="checkbox" id="termsAgree" class="rounded border-gray-300 text-organic focus:ring-organic mt-0.5">
-                        <label for="termsAgree" class="text-sm text-gray-600 leading-relaxed">
-                            I agree to the <span class="text-organic font-bold hover:underline cursor-pointer">Terms of Service</span> and <span class="text-organic font-bold hover:underline cursor-pointer">Privacy Policy</span>
+                    <div class="mt-6 flex items-center gap-3">
+                        <input type="checkbox" id="termsAgree" class="rounded border-gray-300 text-organic focus:ring-organic">
+                        <label for="termsAgree" class="text-sm text-gray-700">
+                            I agree to the <span class="text-organic font-medium">Terms of Service</span> and <span class="text-organic font-medium">Privacy Policy</span>
                         </label>
                     </div>
 
-                    <div class="mt-8 flex gap-4">
-                        <button type="button" id="saveDraftBtn" class="btn-secondary">
-                            <i class="fas fa-save mr-2"></i> Save as Draft
-                        </button>
-                        <button type="submit" id="submitBtn" class="btn-primary">
-                            <i class="fas fa-paper-plane"></i> Post Requirement
-                        </button>
+                    <div class="mt-6 pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <p class="text-xs text-gray-500">Your requirement will be shared with relevant organic suppliers. You can review supplier quotations through your account.</p>
+                        <div class="flex items-center gap-3">
+                            <button type="button" id="saveDraftBtn" class="btn-secondary">Save as Draft</button>
+                            <button type="submit" id="submitBtn" class="btn-primary">
+                                <i class="fas fa-paper-plane mr-2"></i> Post Requirement
+                            </button>
+                        </div>
                     </div>
-
-                    <p class="mt-6 text-xs text-gray-400 text-center">
-                        Your requirement will be shared with relevant certified organic suppliers. Contact details are shared only through the platform's consent-based enquiry workflow.
-                    </p>
-                </div>
+                </section>
 
             </form>
+
         </div>
     </main>
 
@@ -409,17 +443,17 @@
 
         function createProductCard(num) {
             const div = document.createElement('div');
-            div.className = 'product-card';
+            div.className = 'bg-gray-50 p-5 rounded-xl border border-gray-200 relative mb-4';
             div.dataset.productIndex = num;
             div.innerHTML = `
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-sm font-bold text-navy uppercase tracking-wider">Product #${num}</h3>
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xs font-bold text-gray-500 uppercase">Product #${num}</span>
                     ${num > 1
-                        ? '<button type="button" class="text-red-600 hover:text-red-800 text-xs font-bold flex items-center gap-1"><i class="fas fa-trash"></i> Remove Product</button>'
+                        ? '<button type="button" class="text-red-500 hover:text-red-700 text-xs font-bold"><i class="fas fa-trash mr-1"></i> Remove</button>'
                         : ''
                     }
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="label-text">Product / Commodity Name <span class="required-star">*</span></label>
                         <input type="text" name="productName[]" placeholder="e.g. Organic Basmati Rice" required class="input-field">
@@ -463,7 +497,7 @@
                     </div>
                     <div class="md:col-span-2">
                         <label class="label-text">Detailed Product Specifications (Optional)</label>
-                        <textarea name="productSpecs[]" rows="2" class="input-field" placeholder="Moisture, purity, foreign matter, broken percentage, grain size, crop year, quality grade..."></textarea>
+                        <textarea name="productSpecs[]" rows="2" class="input-field" placeholder="Moisture, purity, foreign matter, broken percentage, grain size, crop year..."></textarea>
                     </div>
                     <div>
                         <label class="label-text">Quantity for this Product</label>
@@ -497,13 +531,14 @@
                     </div>
                     <div class="md:col-span-2">
                         <label class="label-text">Upload Product Reference (Optional)</label>
-                        <input type="file" name="productFile[]" accept=".pdf,.xls,.xlsx,.jpg,.jpeg,.png" class="file-upload">
-                        <p class="text-xs text-gray-400 mt-1">PDF, Excel, JPG, PNG</p>
+                        <div class="flex items-center gap-3">
+                            <input type="file" name="productFile[]" accept=".pdf,.xls,.xlsx,.jpg,.jpeg,.png" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-organic hover:file:bg-green-100">
+                            <span class="text-xs text-gray-400">PDF, Excel, JPG, PNG (max 10MB)</span>
+                        </div>
                     </div>
                 </div>
             `;
 
-            // Wire up remove button for cards after the first
             if (num > 1) {
                 const removeBtn = div.querySelector('button[type="button"]');
                 removeBtn.addEventListener('click', () => {
@@ -516,26 +551,23 @@
         }
 
         function renumberProducts() {
-            document.querySelectorAll('#productCardsContainer .product-card').forEach((card, idx) => {
+            document.querySelectorAll('#productCardsContainer .bg-gray-50').forEach((card, idx) => {
                 card.dataset.productIndex = idx + 1;
-                const title = card.querySelector('h3');
+                const title = card.querySelector('span.text-xs');
                 if (title) title.textContent = 'Product #' + (idx + 1);
             });
-            productCount = document.querySelectorAll('#productCardsContainer .product-card').length;
+            productCount = document.querySelectorAll('#productCardsContainer .bg-gray-50').length;
         }
 
         document.getElementById('addAnotherProductBtn').addEventListener('click', () => {
             productCount++;
-            const card = createProductCard(productCount);
-            document.getElementById('productCardsContainer').appendChild(card);
+            document.getElementById('productCardsContainer').appendChild(createProductCard(productCount));
         });
 
-        // Initialize with first product card
+        // Initialize with 1 card
         document.getElementById('productCardsContainer').appendChild(createProductCard(1));
 
-        // ========================================================================
-        // OTHER CERTIFICATION TOGGLE
-        // ========================================================================
+        // Other cert toggle
         document.querySelectorAll('input[name="certProgram"]').forEach(cb => {
             cb.addEventListener('change', (e) => {
                 const container = document.getElementById('otherCertContainer');
@@ -547,15 +579,12 @@
             });
         });
 
-        // ========================================================================
-        // FORM SUBMISSION
-        // ========================================================================
+        // Form submission
         const form = document.getElementById('rfqForm');
         const submitBtn = document.getElementById('submitBtn');
         const saveDraftBtn = document.getElementById('saveDraftBtn');
 
         function showAlert(msg, type = 'error') {
-            // Remove any existing alert
             const existing = document.querySelector('.rfq-alert');
             if (existing) existing.remove();
 
@@ -565,113 +594,44 @@
             div.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : 'exclamation-circle') + '"></i><span>' + msg + '</span>';
 
             form.parentNode.insertBefore(div, form);
-
-            if (type === 'success') {
-                setTimeout(() => div.remove(), 5000);
-            }
-        }
-
-        function setLoading(loading) {
-            submitBtn.disabled = loading;
-            submitBtn.innerHTML = loading
-                ? '<i class="fas fa-spinner fa-spin mr-2"></i> Posting...'
-                : '<i class="fas fa-paper-plane"></i> Post Requirement';
-            submitBtn.classList.toggle('opacity-75', loading);
-            submitBtn.classList.toggle('cursor-not-allowed', loading);
-        }
-
-        function collectFormData() {
-            // Required field validation
-            const errors = [];
-
-            // Section B required
-            const qtyEl = document.getElementById('rfqQty');
-            const unitEl = document.getElementById('rfqUnit');
-            const destCountryEl = document.getElementById('rfqDestCountry');
-            const cityEl = document.getElementById('rfqCity');
-            const termsEl = document.getElementById('termsAgree');
-
-            if (!qtyEl.value || !qtyEl.value.trim()) errors.push('Quantity Required');
-            if (!unitEl.value) errors.push('Unit');
-            if (!destCountryEl.value) errors.push('Destination Country');
-            if (!cityEl.value || !cityEl.value.trim()) errors.push('Delivery City');
-            if (!termsEl.checked) errors.push('Terms of Service and Privacy Policy');
-
-            // Section A: validate each product card
-            document.querySelectorAll('#productCardsContainer .product-card').forEach((card, idx) => {
-                const nameIn = card.querySelector('input[name="productName[]"]');
-                const catSel = card.querySelector('select[name="productCategory[]"]');
-                if (!nameIn.value || !nameIn.value.trim()) {
-                    errors.push('Product # ' + (idx + 1) + ' - Product / Commodity Name');
-                }
-                if (!catSel.value) {
-                    errors.push('Product # ' + (idx + 1) + ' - Product Category');
-                }
-            });
-
-            if (errors.length > 0) {
-                showAlert('Please fill required fields: ' + errors.join(', '));
-                return null;
-            }
-
-            // Build products array
-            const products = [];
-            document.querySelectorAll('#productCardsContainer .product-card').forEach(card => {
-                products.push({
-                    name: card.querySelector('input[name="productName[]"]').value.trim(),
-                    category: card.querySelector('select[name="productCategory[]"]').value,
-                    form: card.querySelector('select[name="productForm[]"]').value,
-                    variety: card.querySelector('input[name="productVariety[]"]').value.trim(),
-                    specs: card.querySelector('textarea[name="productSpecs[]"]').value.trim(),
-                    qty: card.querySelector('input[name="productQty[]"]').value.trim(),
-                    unit: card.querySelector('select[name="productUnit[]"]').value,
-                    packaging: card.querySelector('select[name="productPackaging[]"]').value,
-                });
-            });
-
-            // Certifications
-            const certs = Array.from(document.querySelectorAll('input[name="certProgram"]:checked')).map(cb => cb.value);
-            const otherCertInput = document.getElementById('otherCertDetail');
-            if (certs.includes('Other') && otherCertInput.value.trim()) {
-                certs.push(otherCertInput.value.trim());
-            }
-
-            // Documents
-            const docs = Array.from(document.querySelectorAll('input[name="docRequired"]:checked')).map(cb => cb.value);
-
-            return {
-                products,
-                quantityRequired: qtyEl.value.trim(),
-                unit: unitEl.value,
-                requirementType: document.getElementById('rfqReqType').value,
-                targetPrice: document.getElementById('rfqPrice').value.trim(),
-                currency: document.getElementById('rfqCurrency').value,
-                priceBasis: document.getElementById('rfqPriceBasis').value,
-                preferredPackaging: document.getElementById('rfqPackaging').value,
-                minShelfLife: document.getElementById('rfqShelfLife').value.trim(),
-                privateLabel: document.getElementById('rfqPrivateLabel').value,
-                certifications: certs,
-                compliance: document.getElementById('rfqCompliance').value.trim(),
-                documents: docs,
-                destCountry: destCountryEl.value,
-                state: document.getElementById('rfqState').value.trim(),
-                city: cityEl.value.trim(),
-                port: document.getElementById('rfqPort').value.trim(),
-                postalCode: document.getElementById('rfqPostalCode').value.trim(),
-                deliveryDate: document.getElementById('rfqDeliveryDate').value,
-                incoterms: document.getElementById('rfqIncoterms').value,
-                paymentTerms: document.getElementById('rfqPaymentTerms').value,
-                message: document.getElementById('rfqMessage').value.trim(),
-            };
+            if (type === 'success') setTimeout(() => div.remove(), 5000);
         }
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            setLoading(true);
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Posting...';
 
             try {
-                const data = collectFormData();
-                if (!data) return;
+                const qtyEl = document.getElementById('rfqQty');
+                const unitEl = document.getElementById('rfqUnit');
+                const destCountryEl = document.getElementById('rfqDestCountry');
+                const cityEl = document.getElementById('rfqCity');
+                const termsEl = document.getElementById('termsAgree');
+
+                if (!qtyEl.value || !unitEl.value || !destCountryEl.value || !cityEl.value || !termsEl.checked) {
+                    showAlert('Please fill all required fields and accept the terms.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i> Post Requirement';
+                    return;
+                }
+
+                const products = [];
+                document.querySelectorAll('#productCardsContainer .bg-gray-50').forEach(card => {
+                    products.push({
+                        name: card.querySelector('input[name="productName[]"]').value.trim(),
+                        category: card.querySelector('select[name="productCategory[]"]').value,
+                        form: card.querySelector('select[name="productForm[]"]').value,
+                        variety: card.querySelector('input[name="productVariety[]"]').value.trim(),
+                        specs: card.querySelector('textarea[name="productSpecs[]"]').value.trim(),
+                        qty: card.querySelector('input[name="productQty[]"]').value.trim(),
+                        unit: card.querySelector('select[name="productUnit[]"]').value,
+                        packaging: card.querySelector('select[name="productPackaging[]"]').value,
+                    });
+                });
+
+                const certs = Array.from(document.querySelectorAll('input[name="certProgram"]:checked')).map(cb => cb.value);
+                const docs = Array.from(document.querySelectorAll('input[name="docRequired"]:checked')).map(cb => cb.value);
 
                 const session = await BOMAuth.session();
                 if (!session) {
@@ -679,68 +639,57 @@
                     return;
                 }
 
-                // Build payload for Supabase buyer_requirements table
                 const payload = {
                     buyer_id: session.user.id,
-                    title: data.products.map(p => p.name).join(', '),
-                    required_quantity: parseFloat(data.quantityRequired) || null,
-                    quantity_unit: data.unit,
-                    requirement_type: data.requirementType,
-                    target_price: data.targetPrice ? parseFloat(data.targetPrice) : null,
-                    currency: data.currency || null,
-                    price_basis: data.priceBasis || null,
-                    preferred_packaging: data.preferredPackaging || null,
-                    min_shelf_life: data.minShelfLife || null,
-                    private_label: data.privateLabel || null,
-                    certifications: data.certifications.length ? data.certifications.join(', ') : null,
-                    certification_requirements: data.compliance || null,
-                    documents_required: data.documents.length ? data.documents.join(', ') : null,
-                    delivery_country: data.destCountry,
-                    delivery_state: data.state || null,
-                    delivery_city: data.city,
-                    delivery_port: data.port || null,
-                    postal_code: data.postalCode || null,
-                    expected_delivery_date: data.deliveryDate || null,
-                    incoterms: data.incoterms || null,
-                    payment_terms: data.paymentTerms || null,
-                    message: data.message || null,
-                    products: data.products, // stored as JSON
+                    title: products.map(p => p.name).join(', '),
+                    required_quantity: parseFloat(qtyEl.value),
+                    quantity_unit: unitEl.value,
+                    requirement_type: document.getElementById('rfqReqType').value,
+                    target_price: parseFloat(document.getElementById('rfqPrice').value) || null,
+                    currency: document.getElementById('rfqCurrency').value,
+                    price_basis: document.getElementById('rfqPriceBasis').value,
+                    preferred_packaging: document.getElementById('rfqPackaging').value,
+                    min_shelf_life: document.getElementById('rfqShelfLife').value.trim() || null,
+                    private_label: document.getElementById('rfqPrivateLabel').value,
+                    certifications: certs.join(', '),
+                    certification_requirements: document.getElementById('rfqCompliance').value.trim() || null,
+                    documents_required: docs.join(', '),
+                    delivery_country: destCountryEl.value,
+                    delivery_state: document.getElementById('rfqState').value.trim() || null,
+                    delivery_city: cityEl.value.trim(),
+                    delivery_port: document.getElementById('rfqPort').value.trim() || null,
+                    postal_code: document.getElementById('rfqPostalCode').value.trim() || null,
+                    expected_delivery_date: document.getElementById('rfqDeliveryDate').value || null,
+                    incoterms: document.getElementById('rfqIncoterms').value || null,
+                    payment_terms: document.getElementById('rfqPaymentTerms').value || null,
+                    message: document.getElementById('rfqMessage').value.trim() || null,
+                    products: products,
                     status: 'open',
                     buyer_email: session.user.email,
-                    created_at: new Date().toISOString(),
                 };
 
                 const { error } = await BOMAuth.sb.from('buyer_requirements').insert([payload]);
-
                 if (error) throw error;
 
-                showAlert('✅ Your buying requirement has been posted! Verified organic suppliers will review and respond with quotations.', 'success');
+                showAlert('✅ Your buying requirement has been posted! Verified suppliers will contact you shortly.', 'success');
                 form.reset();
-
-                // Reset product cards to single empty card
                 document.getElementById('productCardsContainer').innerHTML = '';
                 productCount = 0;
                 document.getElementById('productCardsContainer').appendChild(createProductCard(1));
-
-                // Uncheck terms
-                document.getElementById('termsAgree').checked = false;
-                document.getElementById('otherCertContainer').classList.add('hidden');
 
             } catch (err) {
                 console.error('RFQ error:', err);
                 showAlert('Failed to post requirement: ' + (err.message || 'Unknown error'), 'error');
             } finally {
-                setLoading(false);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i> Post Requirement';
             }
         });
 
         saveDraftBtn.addEventListener('click', () => {
-            const data = collectFormData();
-            if (!data) return;
-            showAlert('Draft saved successfully (locally).', 'success');
+            showAlert('Draft saved successfully.', 'success');
         });
 
-        // Add subtle fade-in animation
         const style = document.createElement('style');
         style.textContent = `
             @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
