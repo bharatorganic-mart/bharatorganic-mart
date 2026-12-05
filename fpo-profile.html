@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/auth.js"></script>
+    <script src="js/auth.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root { --organic-green: #2D5A27; --organic-dark: #1E401D; }
@@ -97,6 +97,20 @@
                     <nav class="flex -mb-px" aria-label="Profile tabs">
                         <button id="tabOverview" onclick="switchProfileTab('overview')" class="profile-tab py-4 px-6 text-sm font-bold text-organic border-b-2 border-organic">Overview</button>
                         <button id="tabFPO" onclick="switchProfileTab('fpo')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">FPO Details</button>
+                        <button id="tabMembers" onclick="switchProfileTab('members')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Member Farms</button>
+                        <button id="tabCrops" onclick="switchProfileTab('crops')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Crop Aggregates</button>
+                        <button id="tabContract" onclick="switchProfileTab('contract')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Contract Farming</button>
+                        <button id="tabCertification" onclick="switchProfileTab('certification')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Certification</button>
+                        <button id="tabContact" onclick="switchProfileTab('contact')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Contact</button>
+                    </nav>
+                </div>
+                        <button id="tabMembers" onclick="switchProfileTab('members')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Member Farms</button>
+                        <button id="tabCrops" onclick="switchProfileTab('crops')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Crop Aggregates</button>
+                        <button id="tabContract" onclick="switchProfileTab('contract')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Contract Farming</button>
+                        <button id="tabCertification" onclick="switchProfileTab('certification')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Certification</button>
+                        <button id="tabContact" onclick="switchProfileTab('contact')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Contact</button>
+                    </nav>
+                </div>
                         <button id="tabMembers" onclick="switchProfileTab('members')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Member Farms</button>
                         <button id="tabCrops" onclick="switchProfileTab('crops')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Crop Aggregates</button>
                         <button id="tabContract" onclick="switchProfileTab('contract')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Contract Farming</button>
@@ -389,7 +403,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/auth.js"></script>
+    <script src="js/auth.js"></script>
     <script>
         // Profile page initialization
         document.addEventListener('DOMContentLoaded', async () => {
@@ -485,7 +499,6 @@
 
         window.BOMAuth = window.BOMAuth || {};
         window.BOMAuth.signOut = window.BOMAuth.signOut || async function() {
-            const { sb } = await import('../js/auth.js');
             await sb.auth.signOut();
             window.location.href = 'login.html';
         };

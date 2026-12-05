@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/auth.js"></script>
+    <script src="js/auth.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root { --organic-green: #2D5A27; --organic-dark: #1E401D; }
@@ -71,7 +71,7 @@
                                 <i class="fas fa-percentage"></i>
                                 <span id="completionPercent">0%</span> Complete
                             </div>
-                            <button onclick="window.location.href='ics-profile-edit.html'" class="bg-white text-[#1E401D] px-5 py-2.5 rounded-full font-bold text-sm hover:bg-green-50 transition shadow-lg">
+                            <button id="editProfileBtn" onclick="toggleEditMode()" class="bg-white text-[#1E401D] px-5 py-2.5 rounded-full font-bold text-sm hover:bg-green-50 transition shadow-lg">
                                 Edit Profile
                             </button>
                         </div>
@@ -388,7 +388,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/auth.js"></script>
+    <script src="js/auth.js"></script>
     <script>
         // Profile page initialization
         document.addEventListener('DOMContentLoaded', async () => {
@@ -484,7 +484,6 @@
 
         window.BOMAuth = window.BOMAuth || {};
         window.BOMAuth.signOut = window.BOMAuth.signOut || async function() {
-            const { sb } = await import('../js/auth.js');
             await sb.auth.signOut();
             window.location.href = 'login.html';
         };

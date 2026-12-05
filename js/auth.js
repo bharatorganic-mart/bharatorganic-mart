@@ -424,8 +424,18 @@ class AuthHeaderManager {
   }
 
   getAccountType() {
-    if (!this.currentProfile) return this.currentUser?.user_metadata?.account_type || 'operator';
-    return this.currentProfile.account_type || this.currentProfile.role || 'operator';
+    if (!this.currentProfile) {
+      // Check both account_type and role in user metadata
+      return this.currentUser?.user_metadata?.account_type
+        || this.currentUser?.user_metadata?.role
+        || 'buyer'; // Default to buyer instead of operator for better fallback
+    }
+    // Check profile fields in order of reliability
+    return this.currentProfile.account_type
+      || this.currentProfile.role
+      || this.currentUser?.user_metadata?.account_type
+      || this.currentUser?.user_metadata?.role
+      || 'buyer';
   }
 
   getProfileCompletion() {

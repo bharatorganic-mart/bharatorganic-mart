@@ -368,7 +368,7 @@
                     <!-- Right Column - Buttons (35%) -->
                     <div class="lg:col-span-4 flex justify-end mt-14 lg:mt-64">
                         <div class="flex items-center gap-4">
-                            <a href="rfq-post.html" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-base font-bold text-[var(--organic-green)] bg-white hover:bg-green-50 transition shadow-sm whitespace-nowrap flex-shrink-0">
+                            <a href="#" onclick="handlePostRequirementClick(event)" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-base font-bold text-[var(--organic-green)] bg-white hover:bg-green-50 transition shadow-sm whitespace-nowrap flex-shrink-0">
                                 <i class="fas fa-file-alt mr-2"></i> Post Requirement <i class="fas fa-arrow-right ml-2"></i>
                             </a>
                             <a href="post-listing.html" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-base font-bold text-[var(--organic-green)] bg-white hover:bg-green-50 transition shadow-sm whitespace-nowrap flex-shrink-0">
@@ -1067,6 +1067,28 @@
                 console.error('Hero stats unavailable:', err);
                 ['statOperators', 'statProducts', 'statStates', 'statScopes']
                     .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '0'; });
+            }
+        }
+
+        // Handle Post Requirement button click
+        async function handlePostRequirementClick(e) {
+            e.preventDefault();
+
+            try {
+                const session = await BOMAuth.session();
+
+                if (!session) {
+                    // Not logged in - redirect to login with next parameter
+                    window.location.href = 'login.html?next=rfq-post.html';
+                    return;
+                }
+
+                // Logged in - redirect directly to RFQ page
+                window.location.href = 'rfq-post.html';
+            } catch (err) {
+                console.error('Auth check failed:', err);
+                // Fallback: redirect to login
+                window.location.href = 'login.html?next=rfq-post.html';
             }
         }
 

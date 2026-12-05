@@ -149,6 +149,23 @@
     </footer>
 
     <script>
+        // Check authentication on page load
+        async function checkAuth() {
+            try {
+                const session = await BOMAuth.session();
+                if (!session) {
+                    window.location.href = 'login.html?next=rfq-post.html';
+                    return;
+                }
+            } catch (err) {
+                console.error('Auth check failed:', err);
+                window.location.href = 'login.html?next=rfq-post.html';
+            }
+        }
+
+        // Run auth check immediately
+        checkAuth();
+
         const form = document.getElementById('rfqForm');
         const statusBox = document.getElementById('rfqStatus');
         const submitBtn = document.getElementById('rfqSubmitBtn');

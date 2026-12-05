@@ -360,12 +360,18 @@
                     return;
                 }
 
-                // Logged in — redirect to dashboard based on role
-                const profile = await BOMAuth.profile().catch(() => null);
-                const role = profile?.role || user.user_metadata?.role || 'operator';
-                const target = BOMAuth.dashboardForRole(role);
+                // Logged in — redirect to intended destination or dashboard based on role
+                const params = new URLSearchParams(window.location.search);
+                const next = params.get('next');
 
-                window.location.replace(target);
+                if (next) {
+                    window.location.href = next;
+                } else {
+                    const profile = await BOMAuth.profile().catch(() => null);
+                    const role = profile?.role || user.user_metadata?.role || 'operator';
+                    const target = BOMAuth.dashboardForRole(role);
+                    window.location.replace(target);
+                }
             } catch (err) {
                 const msg = err.message || 'Login failed';
                 showError('loginError', msg);
@@ -424,10 +430,17 @@
                     return;
                 }
 
-                // Auto-confirmed — go to dashboard
-                const role = ACCOUNT_TYPE_ROLE[accountType] || 'operator';
-                const target = BOMAuth.dashboardForRole(role);
-                window.location.replace(target);
+                // Auto-confirmed — go to intended destination or dashboard
+                const params = new URLSearchParams(window.location.search);
+                const next = params.get('next');
+
+                if (next) {
+                    window.location.href = next;
+                } else {
+                    const role = ACCOUNT_TYPE_ROLE[accountType] || 'operator';
+                    const target = BOMAuth.dashboardForRole(role);
+                    window.location.replace(target);
+                }
             } catch (err) {
                 const msg = err.message || 'Registration failed';
                 showError('registerError', msg);

@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/auth.js"></script>
+    <script src="js/auth.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root { --organic-green: #2D5A27; --organic-dark: #1E401D; }
@@ -102,6 +102,374 @@
                         <button id="tabContact" onclick="switchProfileTab('contact')" class="profile-tab py-5 text-center text-sm font-bold text-gray-500 hover:text-organic hover:bg-gray-50 transition">Contact</button>
                     </nav>
                 </div>
+
+                <!-- Tab Panels -->
+                <div class="p-6">
+                    <!-- Overview Tab -->
+                    <div id="panelOverview" class="profile-panel space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 rounded-xl p-6">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-building text-organic"></i> Business Overview</h3>
+                                <dl class="space-y-3 text-sm">
+                                    <div class="flex justify-between"><dt class="text-gray-500">Organization Name</dt><dd class="font-medium text-gray-900" id="bizName">—</dd></div>
+                                    <div class="flex justify-between"><dt class="text-gray-500">Account Type</dt><dd class="font-medium text-gray-900" id="bizType">—</dd></div>
+                                    <div class="flex justify-between"><dt class="text-gray-500">Account Status</dt><dd class="font-medium text-green-600" id="bizStatus">Active</dd></div>
+                                    <div class="flex justify-between"><dt class="text-gray-500">Member Since</dt><dd class="font-medium text-gray-900" id="memberSince">—</dd></div>
+                                </dl>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-6">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-user text-organic"></i> Personal Information</h3>
+                                <dl class="space-y-3 text-sm">
+                                    <div class="flex justify-between"><dt class="text-gray-500">Full Name</dt><dd class="font-medium text-gray-900" id="personalName">—</dd></div>
+                                    <div class="flex justify-between"><dt class="text-gray-500">Email</dt><dd class="font-medium text-gray-900" id="personalEmail">—</dd></div>
+                                    <div class="flex justify-between"><dt class="text-gray-500">Phone</dt><dd class="font-medium text-gray-900" id="personalPhone">—</dd></div>
+                                    <div class="flex justify-between"><dt class="text-gray-500">Account Type</dt><dd class="font-medium text-gray-900" id="accountType">Supplier</dd></div>
+                                </dl>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 border border-green-100 rounded-xl p-6">
+                            <h3 class="text-lg font-bold text-organic mb-3 flex items-center gap-2"><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                                <div class="bg-white rounded-lg p-4"><div class="text-2xl font-bold text-organic" id="statListings">0</div><p class="text-xs text-gray-500 mt-1">Listings</p></div>
+                                <div class="bg-white rounded-lg p-4"><div class="text-2xl font-bold text-organic" id="statEnquiries">0</div><p class="text-xs text-gray-500 mt-1">Enquiries</p></div>
+                                <div class="bg-white rounded-lg p-4"><div class="text-2xl font-bold text-organic" id="statQuotes">0</div><p class="text-xs text-gray-500 mt-1">Quotes</p></div>
+                                <div class="bg-white rounded-lg p-4"><div class="text-2xl font-bold text-organic" id="statLeads">0</div><p class="text-xs text-gray-500 mt-1">Leads</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Info Tab -->
+                <div id="panelBusiness" class="profile-panel hidden space-y-6">
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-building text-organic"></i> Business / Organization Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Organization Name</label>
+                                <input type="text" id="bizNameInput" placeholder="Your organization name" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">GSTIN</label>
+                                <input type="text" id="gstinInput" placeholder="GSTIN (optional)" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">PAN</label>
+                                <input type="text" id="panInput" placeholder="PAN (optional)" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Business Type</label>
+                                <select id="bizTypeInput" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" disabled>
+                                    <option value="">Select Business Type</option>
+                                    <option value="supplier">Supplier / Trader</option>
+                                    <option value="processor">Processor</option>
+                                    <option value="manufacturer">Manufacturer</option>
+                                    <option value="exporter">Exporter</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Website</label>
+                                <input type="url" id="websiteInput" placeholder="https://yourwebsite.com" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Products / Services</label>
+                                <textarea id="productsInput" rows="3" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly placeholder="e.g., Organic rice, pulses, spices, certified organic fruits"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-map-marker-alt text-organic"></i> Business Address</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Address Line 1</label>
+                                <input type="text" id="addr1Input" placeholder="Building, Street, Area" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Address Line 2</label>
+                                <input type="text" id="addr2Input" placeholder="Floor, Building, Landmark (optional)" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">City</label>
+                                <input type="text" id="cityInput" placeholder="City" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">State</label>
+                                <select id="stateInput" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" disabled>
+                                    <option value="">Select State</option>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="tamil_nadu">Tamil Nadu</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="rajasthan">Rajasthan</option>
+                                    <option value="madhya_pradesh">Madhya Pradesh</option>
+                                    <option value="uttar_pradesh">Uttar Pradesh</option>
+                                    <option value="west_bengal">West Bengal</option>
+                                    <option value="punjab">Punjab</option>
+                                    <option value="haryana">Haryana</option>
+                                    <option value="kerala">Kerala</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Postal Code</label>
+                                <input type="text" id="postalInput" placeholder="PIN Code" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Country</label>
+                                <input type="text" id="countryInput" value="India" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div id="panelProducts" class="profile-panel hidden space-y-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold text-gray-900">My Product Listings</h3>
+                        <a href="post-listing.html" class="bg-organic text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-green-800 transition flex items-center gap-2">
+                            <i class="fas fa-plus"></i> Add New Product
+                        </a>
+                    </div>
+                    <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <div class="p-6 border-b border-gray-100">
+                            <p class="text-gray-500 text-sm">No product listings yet. Click "Add New Product" to create your first listing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certification Tab -->
+                <div id="panelCertification" class="profile-panel hidden space-y-6">
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-certificate text-organic"></i> Organic Certification Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Certification Standard</label>
+                                <select id="certStandardInput" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                                    <option value="">Select Standard</option>
+                                    <option value="npop">NPOP (India)</option>
+                                    <option value="nop">USDA NOP (USA)</option>
+                                    <option value="eu">EU Organic</option>
+                                    <option value="pgs">PGS-India</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Certification Body</label>
+                                <input type="text" id="certBodyInput" placeholder="e.g., Control Union, Ecocert, OneCert" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Certificate Number</label>
+                                <input type="text" id="certNumberInput" placeholder="Certificate No." class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Scope</label>
+                                <input type="text" id="certScopeInput" placeholder="e.g., Crop Production, Processing, Trading" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Issue Date</label>
+                                <input type="date" id="certIssueInput" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Expiry Date</label>
+                                <input type="date" id="certExpiryInput" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Certificate File</label>
+                                <input type="file" id="certFileInput" accept=".pdf,.jpg,.jpeg,.png" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" disabled>
+                                <p class="text-xs text-gray-500 mt-1">Upload certificate copy (PDF/JPG/PNG, max 5MB)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Verification Status</h3>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">Under Review</p>
+                                <p class="text-sm text-gray-500">Your certification documents are being verified. This usually takes 3-5 business days.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Tab -->
+                <div id="panelContact" class="profile-panel hidden space-y-6">
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-address-book text-organic"></i> Contact Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Contact Person</label>
+                                <input type="text" id="contactPersonInput" placeholder="Primary contact person" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Designation</label>
+                                <input type="text" id="designationInput" placeholder="e.g., Purchase Manager, Director" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Email</label>
+                                <input type="email" id="contactEmailInput" placeholder="contact@company.com" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Phone</label>
+                                <input type="tel" id="contactPhoneInput" placeholder="+91 XXXXX XXXXX" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Alternate Phone</label>
+                                <input type="tel" id="altPhoneInput" placeholder="+91 XXXXX XXXXX (optional)" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Preferred Contact Method</label>
+                                <select id="prefContactInput" class="w-full border border-gray-300 rounded-lg pl-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" readonly>
+                                    <option value="email">Email</option>
+                                    <option value="phone">Phone</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-bell text-organic"></i> Notification Preferences</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded text-organic focus:ring-organic" checked disabled>
+                                <span class="text-sm text-gray-700">Email notifications for new buyer enquiries</span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded text-organic focus:ring-organic" checked disabled>
+                                <span class="text-sm text-gray-700">Email notifications for new RFQ matches</span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded text-organic focus:ring-organic" disabled>
+                                <span class="text-sm text-gray-700">SMS notifications for urgent enquiries</span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded text-organic focus:ring-organic" disabled>
+                                <span class="text-sm text-gray-700">Weekly marketplace digest email</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 BHARAT ORGANIC MART. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Profile page initialization
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Initialize auth header
+            if (window.headerManager) {
+                await headerManager.init();
+            }
+
+            // Load profile data
+            await loadProfileData();
+
+            // Initialize tabs
+            initProfileTabs();
+        });
+
+        async function loadProfileData() {
+            try {
+                const profile = await BOMAuth.profile();
+                if (!profile) return;
+
+                const user = await BOMAuth.currentUser();
+                if (!user) return;
+
+                // Update header info
+                document.getElementById('profileName').textContent = profile.full_name || user.email?.split('@')[0] || 'User';
+                document.getElementById('profileEmail').textContent = user.email || '—';
+                document.getElementById('bizName').textContent = profile.company_name || '—';
+                document.getElementById('bizType').textContent = profile.account_type || 'Supplier';
+                document.getElementById('memberSince').textContent = profile.created_at ? new Date(profile.created_at).toLocaleDateString('en-IN', {year: 'numeric', month: 'long'}) : '—';
+                document.getElementById('companyName').textContent = profile.company_name || '—';
+                document.getElementById('accountType').textContent = profile.account_type || 'Supplier';
+                document.getElementById('contactPerson').textContent = profile.contact_person || '—';
+                document.getElementById('companyPhone').textContent = profile.phone || '—';
+                document.getElementById('bizNameInput').value = profile.company_name || '';
+                document.getElementById('gstinInput').value = profile.gstin || '';
+                document.getElementById('panInput').value = profile.pan || '';
+                document.getElementById('bizTypeInput').value = profile.account_type || 'supplier';
+                document.getElementById('websiteInput').value = profile.website || '';
+                document.getElementById('productsInput').value = profile.products || '';
+                document.getElementById('addr1Input').value = profile.address || '';
+                document.getElementById('cityInput').value = profile.city || '';
+                document.getElementById('stateInput').value = profile.state || '';
+                document.getElementById('postalInput').value = profile.postal_code || '';
+                document.getElementById('contactPersonInput').value = profile.contact_person || '';
+                document.getElementById('contactEmailInput').value = user.email || '';
+                document.getElementById('contactPhoneInput').value = profile.phone || '';
+
+                // Calculate profile completion
+                const fields = ['full_name', 'company_name', 'phone', 'address', 'city', 'state', 'business_description', 'products', 'certification_details'];
+                const filled = fields.filter(f => profile[f]).length;
+                const completion = Math.round((filled / fields.length) * 100);
+                document.getElementById('completionPercent').textContent = completion + '%';
+                document.getElementById('completionPercentDisplay').textContent = completion + '%';
+                document.getElementById('completionBar').style.width = completion + '%';
+                document.getElementById('completionPercentDisplay').textContent = completion + '%';
+
+                // Load stats from localStorage or API
+                loadStats();
+            } catch (err) {
+                console.error('Error loading profile:', err);
+            }
+        }
+
+        function loadStats() {
+            // Mock stats - replace with actual API calls
+            document.getElementById('statListings').textContent = localStorage.getItem('statListings') || '0';
+            document.getElementById('statEnquiries').textContent = localStorage.getItem('statEnquiries') || '0';
+            document.getElementById('statQuotes').textContent = localStorage.getItem('statQuotes') || '0';
+            document.getElementById('statLeads').textContent = localStorage.getItem('statLeads') || '0';
+        }
+
+        function initProfileTabs() {
+            const tabs = ['overview', 'business', 'products', 'certification', 'contact'];
+
+            window.switchProfileTab = function(tab) {
+                tabs.forEach(t => {
+                    document.getElementById('panel' + t.charAt(0).toUpperCase() + t.slice(1)).classList.add('hidden');
+                    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove('border-organic', 'text-organic');
+                    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.add('text-gray-500', 'hover:text-organic', 'hover:bg-gray-50');
+                });
+
+                document.getElementById('panel' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
+                document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('border-organic', 'text-organic');
+                document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('text-gray-500', 'hover:text-organic', 'hover:bg-gray-50');
+            };
+        }
+
+        // Initialize auth header
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.headerManager) {
+                await headerManager.init();
+            }
+            await loadProfileData();
+            initProfileTabs();
+        });
+
+        // Make sure BOMAuth is available
+        window.BOMAuth = window.BOMAuth || {};
+        window.BOMAuth.signOut = window.BOMAuth.signOut || async function() {
+            await sb.auth.signOut();
+            window.location.href = 'login.html';
+        };
+    </script>
+</body>
+</html>
 
                 <!-- Tab Panels -->
                 <div class="p-6">
@@ -358,7 +726,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/auth.js"></script>
+    <script src="js/auth.js"></script>
     <script>
         // Profile page initialization
         document.addEventListener('DOMContentLoaded', async () => {
@@ -458,7 +826,6 @@
         // Make sure BOMAuth is available
         window.BOMAuth = window.BOMAuth || {};
         window.BOMAuth.signOut = window.BOMAuth.signOut || async function() {
-            const { sb } = await import('../js/auth.js');
             await sb.auth.signOut();
             window.location.href = 'login.html';
         };
