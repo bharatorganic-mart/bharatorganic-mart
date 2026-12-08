@@ -26,26 +26,19 @@
         };
     </script>
     <style type="text/css">
-        body {
-            background-color: #FAFAFA;
-        }
         .input-field {
             width: 100%;
             border: 1px solid #E2E8F0;
             border-radius: 0.5rem;
             padding: 0.625rem 0.875rem;
             font-size: 0.875rem;
-            background-color: #FFFFFF;
-            color: #1E293B;
-            transition: border-color 0.15s ease-in-out;
-        }
-        .input-field::placeholder {
-            color: #94A3B8;
+            background-color: white;
+            transition: all 0.15s ease-in-out;
         }
         .input-field:focus {
             outline: none;
             border-color: #2D5A27;
-            box-shadow: 0 0 0 2px rgba(45, 90, 39, 0.1);
+            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
         }
         .label-text {
             display: block;
@@ -54,26 +47,40 @@
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #64748B;
-            margin-bottom: 0.375rem;
+            margin-bottom: 0.5rem;
         }
         .section-badge {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             padding: 0.25rem 0.6rem;
             background-color: #2D5A27;
             color: white;
             border-radius: 4px;
-            font-size: 0.875rem;
+            font-size: 0.85rem;
             font-weight: 700;
             line-height: 1;
+        }
+        .form-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            border: 1px solid #F1F5F9;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .form-section {
+            background-color: white;
+            border-radius: 1rem;
+            border: 1px solid #F1F5F9;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
         }
         .product-card {
             background-color: #F8FAFC;
             border-radius: 0.75rem;
             border: 1px solid #E2E8F0;
             padding: 1.5rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
         }
         .animate-fade-in {
             animation: fadeIn 0.3s ease-out;
@@ -84,10 +91,10 @@
         }
     </style>
 </head>
-<body class="bg-[#FAFAFA] font-sans text-slate-900 min-h-screen flex flex-col">
+<body class="bg-[#F8FAFC] font-sans text-slate-900 min-h-screen flex flex-col">
 
     <!-- HEADER -->
-    <header class="bg-white py-4 border-b border-gray-200">
+    <header class="bg-white py-4 border-b">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
             <div class="flex items-center justify-start w-full md:w-1/4">
                 <a href="index.html">
@@ -103,15 +110,28 @@
     </header>
 
     <main class="flex-grow">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-            <!-- Section Title Header -->
-            <div class="flex items-center gap-3 mb-6">
-                <span class="section-badge">A</span>
-                <h2 class="text-xl font-bold text-slate-900">Product & Specifications</h2>
+            <!-- PAGE HEADER -->
+            <div class="mb-8 animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-organic text-sm font-semibold border border-green-100 mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Verified Organic B2B Marketplace</span>
+                </div>
+                <h1 class="text-3xl font-bold text-slate-900 mb-2">Post a Buying Requirement</h1>
+                <p class="text-slate-600 text-lg max-w-3xl">
+                    Tell verified organic suppliers what you need. Receive competitive quotations from relevant certified organic suppliers across India and international markets.
+                </p>
             </div>
 
-            <form id="rfqForm" class="space-y-6">
+            <form id="rfqForm" class="form-card space-y-10">
+
+                <!-- SECTION A: Product & Specifications -->
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="section-badge">A</span>
+                    <h2 class="text-xl font-bold text-slate-900">Product & Specifications</h2>
+                </div>
+
                 <div id="productCardsContainer" class="space-y-6">
                     <!-- First Product Card -->
                     <div class="product-card" data-product-index="1">
@@ -205,11 +225,219 @@
                     </div>
                 </div>
 
-                <div class="pt-2">
+                <div class="pt-2 mb-10">
                     <button type="button" id="addAnotherProductBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E401D] text-white font-semibold text-sm hover:bg-[#152e14] transition-all shadow-sm">
                         <i class="fas fa-plus text-xs"></i> Add Another Product
                     </button>
                 </div>
+
+                <!-- SECTION B: Quantity & Commercial Details -->
+                <section class="form-section">
+                    <div class="flex items-center gap-3 mb-8">
+                        <span class="section-badge">B</span>
+                        <h2 class="text-xl font-bold text-slate-900">Quantity & Commercial Details</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div>
+                            <label class="label-text">Total Quantity Required <span class="text-red-500">*</span></label>
+                            <input type="number" id="rfqTotalQty" placeholder="e.g., 100" required step="any" class="input-field">
+                        </div>
+                        <div>
+                            <label class="label-text">Unit <span class="text-red-500">*</span></label>
+                            <select id="rfqTotalUnit" required class="input-field">
+                                <option value="">-- Select Unit --</option>
+                                <option value="MT">Metric Tonne (MT)</option>
+                                <option value="KG">Kilogram (KG)</option>
+                                <option value="Quintal">Quintal</option>
+                                <option value="Pieces">Pieces</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label-text">Requirement Type</label>
+                            <select id="rfqType" class="input-field">
+                                <option value="one_time">One-time Purchase</option>
+                                <option value="monthly">Monthly Requirement</option>
+                                <option value="quarterly">Quarterly Requirement</option>
+                                <option value="annual">Annual Contract</option>
+                                <option value="regular">Regular Supply</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label-text">Target Price (Optional)</label>
+                            <input type="number" id="rfqPrice" placeholder="0.00" step="any" class="input-field">
+                        </div>
+                        <div>
+                            <label class="label-text">Currency</label>
+                            <select id="rfqCurrency" class="input-field">
+                                <option value="INR">INR</option>
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label-text">Price Basis</label>
+                            <select id="rfqPriceBasis" class="input-field">
+                                <option value="per_kg">Per KG</option>
+                                <option value="per_mt">Per MT</option>
+                                <option value="per_unit">Per Unit</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label-text">Preferred Packaging</label>
+                            <select id="rfqPackaging" class="input-field">
+                                <option value="">-- Select --</option>
+                                <option value="25kg">25 KG Bags</option>
+                                <option value="50kg">50 KG Bags</option>
+                                <option value="bulk">Bulk</option>
+                                <option value="retail">Retail Ready</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label-text">Minimum Shelf Life (Optional)</label>
+                            <input type="text" id="rfqShelfLife" placeholder="e.g., 12 months" class="input-field">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="label-text">Private Label / Custom Branding</label>
+                            <select id="rfqPrivateLabel" class="input-field">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                                <option value="not_required">Not Required</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION C: Required Organic Certifications -->
+                <section class="form-section">
+                    <div class="flex items-center gap-3 mb-8">
+                        <span class="section-badge">C</span>
+                        <h2 class="text-xl font-bold text-slate-900">Required Organic Certifications</h2>
+                    </div>
+                    <p class="text-sm text-slate-500 mb-6">Select all applicable certifications for your requirement.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
+                            <input type="checkbox" name="certs" value="NPOP" class="rounded text-organic focus:ring-organic w-5 h-5">
+                            <span class="text-sm text-slate-700">NPOP (India Organic)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
+                            <input type="checkbox" name="certs" value="USDA" class="rounded text-organic focus:ring-organic w-5 h-5">
+                            <span class="text-sm text-slate-700">USDA-NOP (USA)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
+                            <input type="checkbox" name="certs" value="EU" class="rounded text-organic focus:ring-organic w-5 h-5">
+                            <span class="text-sm text-slate-700">EU Organic</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
+                            <input type="checkbox" name="certs" value="COR" class="rounded text-organic focus:ring-organic w-5 h-5">
+                            <span class="text-sm text-slate-700">COR (Canada)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
+                            <input type="checkbox" name="certs" value="JAS" class="rounded text-organic focus:ring-organic w-5 h-5">
+                            <span class="text-sm text-slate-700">JAS Organic (Japan)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
+                            <input type="checkbox" name="certs" value="PGS" class="rounded text-organic focus:ring-organic w-5 h-5">
+                            <span class="text-sm text-slate-700">PGS-India</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
+                            <input type="checkbox" name="certs" value="Other" class="rounded text-organic focus:ring-organic w-5 h-5">
+                            <span class="text-sm text-slate-700">Other Certification</span>
+                        </label>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="label-text">Additional Regulatory / Market Compliance (Optional)</label>
+                        <textarea id="rfqCompliance" rows="3" class="input-field" placeholder="FSSAI compliance, Jaivik Bharat requirements, etc..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="label-text mb-4">Additional Documents Required (Optional)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="TC" class="rounded text-organic"> Transaction Certificate</label>
+                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="COI" class="rounded text-organic"> Certificate of Inspection</label>
+                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="COA" class="rounded text-organic"> Certificate of Analysis</label>
+                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="Pesticide" class="rounded text-organic"> Pesticide Residue Report</label>
+                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="Micro" class="rounded text-organic"> Microbiological Report</label>
+                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="HeavyMetal" class="rounded text-organic"> Heavy Metal Report</label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION D: Delivery & Trade Requirements -->
+                <section class="form-section">
+                    <div class="flex items-center gap-3 mb-8">
+                        <span class="section-badge">D</span>
+                        <h2 class="text-xl font-bold text-slate-900">Delivery & Trade Requirements</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="label-text">Destination Country <span class="text-red-500">*</span></label>
+                            <select id="rfqDestCountry" required class="input-field">
+                                <option value="India">India</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label-text">State / Province</label>
+                            <input type="text" id="rfqState" placeholder="e.g., Maharashtra" class="input-field">
+                        </div>
+                        <div>
+                            <label class="label-text">Delivery City <span class="text-red-500">*</span></label>
+                            <input type="text" id="rfqCity" placeholder="e.g., Mumbai" required class="input-field">
+                        </div>
+                        <div>
+                            <label class="label-text">Delivery Port (Optional)</label>
+                            <input type="text" id="rfqPort" placeholder="e.g., JNPT, Mumbai" class="input-field">
+                        </div>
+                        <div>
+                            <label class="label-text">Postal Code (Optional)</label>
+                            <input type="text" id="rfqPostalCode" placeholder="e.g., 400001" class="input-field">
+                        </div>
+                        <div>
+                            <label class="label-text">Expected Delivery Date</label>
+                            <input type="date" id="rfqDate" class="input-field">
+                        </div>
+                        <div>
+                            <label class="label-text">Preferred Incoterms</label>
+                            <select id="rfqIncoterms" class="input-field">
+                                <option value="">-- Select --</option>
+                                <option value="FOB">FOB</option>
+                                <option value="CIF">CIF</option>
+                                <option value="EXW">EXW</option>
+                                <option value="DDP">DDP</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label-text">Preferred Payment Terms</label>
+                            <select id="rfqPayment" class="input-field">
+                                <option value="">-- Select --</option>
+                                <option value="Advance">Advance</option>
+                                <option value="LC">Letter of Credit (LC)</option>
+                                <option value="TT">TT</option>
+                                <option value="Credit">Credit Terms</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="label-text">Additional Message to Suppliers</label>
+                            <textarea id="rfqMessage" rows="4" class="input-field" placeholder="Describe quality expectations, packaging, documentation needs..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="terms" required class="rounded text-organic w-5 h-5 focus:ring-organic">
+                            <span class="text-sm text-slate-500">I agree to the <span class="text-organic font-bold">Terms of Service</span> and <span class="text-organic font-bold">Privacy Policy</span></span>
+                        </label>
+                        <div class="flex items-center gap-4 w-full md:w-auto">
+                            <button type="button" class="flex-1 md:flex-none px-8 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 transition-colors">Save as Draft</button>
+                            <button type="submit" id="submitBtn" class="flex-1 md:flex-none px-10 py-3 rounded-xl bg-organic text-white font-bold text-lg hover:bg-organic-dark transition-all shadow-lg hover:shadow-organic/40 flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i> Post Requirement
+                            </button>
+                        </div>
+                    </div>
+                </section>
             </form>
         </div>
     </main>
