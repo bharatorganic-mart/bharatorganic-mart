@@ -26,20 +26,18 @@
         };
     </script>
     <style type="text/css">
+        body { background-color: #FAFAFA; }
         .input-field {
             width: 100%;
             border: 1px solid #E2E8F0;
             border-radius: 0.5rem;
             padding: 0.625rem 0.875rem;
             font-size: 0.875rem;
-            background-color: white;
-            transition: all 0.15s ease-in-out;
+            background-color: #FFFFFF;
+            color: #1E293B;
+            transition: border-color 0.15s ease-in-out;
         }
-        .input-field:focus {
-            outline: none;
-            border-color: #2D5A27;
-            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
-        }
+        .input-field:focus { outline: none; border-color: #2D5A27; box-shadow: 0 0 0 2px rgba(45, 90, 39, 0.1); }
         .label-text {
             display: block;
             font-size: 11px;
@@ -47,59 +45,52 @@
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #64748B;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.375rem;
         }
         .section-badge {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             padding: 0.25rem 0.6rem;
             background-color: #2D5A27;
             color: white;
             border-radius: 4px;
-            font-size: 0.85rem;
+            font-size: 0.875rem;
             font-weight: 700;
             line-height: 1;
         }
         .form-card {
             background-color: white;
-            border-radius: 1.5rem;
-            border: 1px solid #F1F5F9;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-            padding: 2rem;
-            margin-bottom: 2rem;
+            border-radius: 1rem;
+            border: 1px solid #E2E8F0;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
         }
         .form-section {
             background-color: white;
             border-radius: 1rem;
-            border: 1px solid #F1F5F9;
-            padding: 1.25rem;
-            margin-bottom: 1.25rem;
+            border: 1px solid #E2E8F0;
+            padding: 1rem;
+            margin-bottom: 1rem;
         }
         .product-card {
             background-color: #F8FAFC;
             border-radius: 0.75rem;
             border: 1px solid #E2E8F0;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
         }
-        .animate-fade-in {
-            animation: fadeIn 0.3s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+        textarea.input-field {
+            min-height: 80px;
         }
     </style>
 </head>
-<body class="bg-[#F8FAFC] font-sans text-slate-900 min-h-screen flex flex-col">
+<body class="bg-[#FAFAFA] font-sans text-slate-900 min-h-screen flex flex-col">
 
-    <!-- HEADER -->
-    <header class="bg-white py-4 border-b">
+    <header class="bg-white py-4 border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
             <div class="flex items-center justify-start w-full md:w-1/4">
-                <a href="index.html">
-                    <img src="Logo 1.png" alt="BHARAT ORGANIC MART Logo" class="h-14 w-auto object-contain">
-                </a>
+                <a href="index.html"><img src="Logo 1.png" alt="BHARAT ORGANIC MART Logo" class="h-14 w-auto object-contain"></a>
             </div>
             <div class="w-full md:w-2/4 text-center">
                 <a href="index.html"><h1 class="text-2xl md:text-3xl font-bold text-organic leading-tight uppercase tracking-tight">BHARAT ORGANIC MART</h1></a>
@@ -110,331 +101,104 @@
     </header>
 
     <main class="flex-grow">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-            <!-- PAGE HEADER -->
-            <div class="mb-8 animate-fade-in">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-organic text-sm font-semibold border border-green-100 mb-4">
-                    <i class="fas fa-shield-alt"></i>
-                    <span>Verified Organic B2B Marketplace</span>
-                </div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <div class="mb-6 flex flex-col items-center">
                 <h1 class="text-3xl font-bold text-slate-900 mb-2">Post a Buying Requirement</h1>
-                <p class="text-slate-600 text-lg max-w-3xl">
-                    Tell verified organic suppliers what you need. Receive competitive quotations from relevant certified organic suppliers across India and international markets.
-                </p>
+                <p class="text-slate-600 text-base max-w-2xl mb-4">Tell verified organic suppliers what you need. Receive competitive quotations from relevant certified organic suppliers across India and international markets.</p>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-50 border border-green-100 text-organic text-sm font-semibold">
+                    <i class="fas fa-shield-alt"></i> Verified Organic B2B Marketplace
+                </div>
             </div>
 
-            <form id="rfqForm" class="form-card space-y-10">
-
-                <!-- SECTION A: Product & Specifications -->
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="section-badge">A</span>
-                    <h2 class="text-xl font-bold text-slate-900">Product & Specifications</h2>
-                </div>
-
-                <div id="productCardsContainer" class="space-y-6">
-                    <!-- First Product Card -->
-                    <div class="product-card" data-product-index="1">
-                        <div class="mb-5">
-                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">PRODUCT ITEM #1</span>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <div>
-                                <label class="label-text">PRODUCT / COMMODITY NAME <span class="text-red-500">*</span></label>
-                                <input type="text" name="productName[]" placeholder="e.g., Organic Basmati Rice" required class="input-field">
-                            </div>
-                            <div>
-                                <label class="label-text">PRODUCT CATEGORY <span class="text-red-500">*</span></label>
-                                <select name="productCategory[]" required class="input-field">
-                                    <option value="">-- Select Category --</option>
-                                    <option value="grains">Cereals & Grains</option>
-                                    <option value="pulses">Pulses & Legumes</option>
-                                    <option value="oilseeds">Oil Seeds</option>
-                                    <option value="oils">Edible Oils</option>
-                                    <option value="spices">Spices & Herbs</option>
-                                    <option value="sweeteners">Sweeteners</option>
-                                    <option value="ingredients">Organic Ingredients</option>
-                                    <option value="rte">Ready-to-Eat Foods</option>
-                                    <option value="frozen">Frozen Foods</option>
-                                    <option value="processed">Processed Foods</option>
-                                    <option value="seeds">Seeds</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="label-text">PRODUCT FORM / GRADE</label>
-                                <select name="productForm[]" class="input-field">
-                                    <option value="">-- Select --</option>
-                                    <option value="whole">Whole</option>
-                                    <option value="split">Split</option>
-                                    <option value="polished">Polished</option>
-                                    <option value="unpolished">Unpolished</option>
-                                    <option value="raw">Raw</option>
-                                    <option value="processed">Processed</option>
-                                    <option value="powder">Powder</option>
-                                    <option value="flakes">Flakes</option>
-                                    <option value="custom">Custom</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="label-text">VARIETY / SPECIFICATION (OPTIONAL)</label>
-                                <input type="text" name="productVariety[]" placeholder="e.g., Sharbati, 1121" class="input-field">
-                            </div>
-                            <div class="md:col-span-2">
-                                <label class="label-text">DETAILED PRODUCT SPECIFICATIONS (OPTIONAL)</label>
-                                <textarea name="productSpecs[]" rows="3" class="input-field" placeholder="Moisture, purity, foreign matter, broken percentage, grain size, crop year, quality grade, residue requirements..."></textarea>
-                            </div>
-                            <div>
-                                <label class="label-text">QUANTITY FOR THIS PRODUCT</label>
-                                <input type="number" name="productQty[]" placeholder="e.g., 50" step="any" class="input-field">
-                            </div>
-                            <div>
-                                <label class="label-text">UNIT FOR THIS PRODUCT</label>
-                                <select name="productUnit[]" class="input-field">
-                                    <option value="MT">Metric Tonne (MT)</option>
-                                    <option value="KG">Kilogram (KG)</option>
-                                    <option value="Quintal">Quintal</option>
-                                    <option value="g">Gram</option>
-                                    <option value="L">Litre</option>
-                                    <option value="pieces">Pieces</option>
-                                    <option value="bags">Bags</option>
-                                    <option value="containers">Containers</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            <div class="md:col-span-2">
-                                <label class="label-text">PREFERRED PACKAGING FOR THIS PRODUCT</label>
-                                <select name="productPackaging[]" class="input-field">
-                                    <option value="">-- Select --</option>
-                                    <option value="25kg">25 KG Bags</option>
-                                    <option value="50kg">50 KG Bags</option>
-                                    <option value="bulk">Bulk Packaging</option>
-                                    <option value="retail">Retail Packaging</option>
-                                    <option value="custom">Customized Packaging</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            <div class="md:col-span-2">
-                                <label class="label-text">UPLOAD PRODUCT REFERENCE (OPTIONAL)</label>
-                                <div class="border border-slate-200 rounded-lg p-2 bg-white">
-                                    <input type="file" name="productFile[]" class="block w-full text-sm text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-slate-50 file:text-slate-700 hover:file:bg-slate-100 transition-colors">
-                                </div>
-                                <p class="text-[11px] text-slate-400 mt-1.5">PDF, Excel, JPG, PNG. Max 10MB.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-2 mb-10">
-                    <button type="button" id="addAnotherProductBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E401D] text-white font-semibold text-sm hover:bg-[#152e14] transition-all shadow-sm">
-                        <i class="fas fa-plus text-xs"></i> Add Another Product
-                    </button>
-                </div>
-
-                <!-- SECTION B: Quantity & Commercial Details -->
+            <form id="rfqForm" class="space-y-4 text-left">
+                <!-- SECTION A -->
                 <section class="form-section">
-                    <div class="flex items-center gap-3 mb-8">
-                        <span class="section-badge">B</span>
-                        <h2 class="text-xl font-bold text-slate-900">Quantity & Commercial Details</h2>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="section-badge">A</span>
+                        <h2 class="text-xl font-bold text-slate-900">Product & Specifications</h2>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <div>
-                            <label class="label-text">Total Quantity Required <span class="text-red-500">*</span></label>
-                            <input type="number" id="rfqTotalQty" placeholder="e.g., 100" required step="any" class="input-field">
+                    <div id="productCardsContainer" class="space-y-4">
+                        <div class="product-card" data-product-index="1">
+                            <div class="mb-3"><span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">PRODUCT ITEM #1</span></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label class="label-text">PRODUCT / COMMODITY NAME <span class="text-red-500">*</span></label><input type="text" name="productName[]" placeholder="e.g., Organic Basmati Rice" required class="input-field"></div>
+                                <div><label class="label-text">PRODUCT CATEGORY <span class="text-red-500">*</span></label><select name="productCategory[]" required class="input-field">
+                                    <option value="">-- Select Category --</option><option value="grains">Cereals & Grains</option><option value="pulses">Pulses & Legumes</option><option value="oilseeds">Oil Seeds</option><option value="oils">Edible Oils</option><option value="spices">Spices & Herbs</option><option value="sweeteners">Sweeteners</option><option value="ingredients">Organic Ingredients</option><option value="rte">Ready-to-Eat Foods</option><option value="frozen">Frozen Foods</option><option value="processed">Processed Foods</option><option value="seeds">Seeds</option><option value="other">Other</option></select></div>
+                                <div><label class="label-text">PRODUCT FORM / GRADE</label><select name="productForm[]" class="input-field">
+                                    <option value="">-- Select --</option><option value="whole">Whole</option><option value="split">Split</option><option value="polished">Polished</option><option value="unpolished">Unpolished</option><option value="raw">Raw</option><option value="processed">Processed</option><option value="powder">Powder</option><option value="flakes">Flakes</option><option value="custom">Custom</option></select></div>
+                                <div><label class="label-text">VARIETY / SPECIFICATION (OPTIONAL)</label><input type="text" name="productVariety[]" placeholder="e.g., Sharbati, 1121" class="input-field"></div>
+                                <div class="md:col-span-2"><label class="label-text">DETAILED PRODUCT SPECIFICATIONS (OPTIONAL)</label><textarea name="productSpecs[]" rows="3" class="input-field" placeholder="Moisture, purity, foreign matter, broken percentage, grain size, crop year..."></textarea></div>
+                                <div><label class="label-text">QUANTITY FOR THIS PRODUCT</label><input type="number" name="productQty[]" placeholder="e.g., 50" step="any" class="input-field"></div>
+                                <div><label class="label-text">UNIT FOR THIS PRODUCT</label><select name="productUnit[]" class="input-field"><option value="MT">Metric Tonne (MT)</option><option value="KG">Kilogram (KG)</option><option value="Quintal">Quintal</option><option value="g">Gram</option><option value="L">Litre</option><option value="pieces">Pieces</option><option value="bags">Bags</option><option value="containers">Containers</option><option value="other">Other</option></select></div>
+                                <div class="md:col-span-2"><label class="label-text">PREFERRED PACKAGING FOR THIS PRODUCT</label><select name="productPackaging[]" class="input-field"><option value="">-- Select --</option><option value="25kg">25 KG Bags</option><option value="50kg">50 KG Bags</option><option value="bulk">Bulk Packaging</option><option value="retail">Retail Packaging</option><option value="custom">Customized Packaging</option><option value="other">Other</option></select></div>
+                                <div class="md:col-span-2"><label class="label-text">UPLOAD PRODUCT REFERENCE (OPTIONAL)</label><input type="file" name="productFile[]" class="block w-full text-sm text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-slate-50 file:text-slate-700 hover:file:bg-slate-100 transition-colors"></div>
+                            </div>
                         </div>
-                        <div>
-                            <label class="label-text">Unit <span class="text-red-500">*</span></label>
-                            <select id="rfqTotalUnit" required class="input-field">
-                                <option value="">-- Select Unit --</option>
-                                <option value="MT">Metric Tonne (MT)</option>
-                                <option value="KG">Kilogram (KG)</option>
-                                <option value="Quintal">Quintal</option>
-                                <option value="Pieces">Pieces</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="label-text">Requirement Type</label>
-                            <select id="rfqType" class="input-field">
-                                <option value="one_time">One-time Purchase</option>
-                                <option value="monthly">Monthly Requirement</option>
-                                <option value="quarterly">Quarterly Requirement</option>
-                                <option value="annual">Annual Contract</option>
-                                <option value="regular">Regular Supply</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="label-text">Target Price (Optional)</label>
-                            <input type="number" id="rfqPrice" placeholder="0.00" step="any" class="input-field">
-                        </div>
-                        <div>
-                            <label class="label-text">Currency</label>
-                            <select id="rfqCurrency" class="input-field">
-                                <option value="INR">INR</option>
-                                <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
-                                <option value="GBP">GBP</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="label-text">Price Basis</label>
-                            <select id="rfqPriceBasis" class="input-field">
-                                <option value="per_kg">Per KG</option>
-                                <option value="per_mt">Per MT</option>
-                                <option value="per_unit">Per Unit</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="label-text">Preferred Packaging</label>
-                            <select id="rfqPackaging" class="input-field">
-                                <option value="">-- Select --</option>
-                                <option value="25kg">25 KG Bags</option>
-                                <option value="50kg">50 KG Bags</option>
-                                <option value="bulk">Bulk</option>
-                                <option value="retail">Retail Ready</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="label-text">Minimum Shelf Life (Optional)</label>
-                            <input type="text" id="rfqShelfLife" placeholder="e.g., 12 months" class="input-field">
-                        </div>
-                        <div class="md:col-span-2">
-                            <label class="label-text">Private Label / Custom Branding</label>
-                            <select id="rfqPrivateLabel" class="input-field">
-                                <option value="no">No</option>
-                                <option value="yes">Yes</option>
-                                <option value="not_required">Not Required</option>
-                            </select>
+                    </div>
+                    <div class="pt-2"><button type="button" id="addAnotherProductBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1E401D] text-white font-semibold text-sm hover:bg-[#152e14] transition-all shadow-sm"><i class="fas fa-plus text-xs"></i> Add Another Product</button></div>
+                </section>
+
+                <!-- SECTION B -->
+                <section class="form-section">
+                    <div class="flex items-center gap-3 mb-4"><span class="section-badge">B</span><h2 class="text-xl font-bold text-slate-900">Quantity & Commercial Details</h2></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div><label class="label-text">TOTAL QUANTITY REQUIRED <span class="text-red-500">*</span></label><input type="number" id="rfqTotalQty" placeholder="e.g., 100" required step="any" class="input-field"></div>
+                        <div><label class="label-text">UNIT <span class="text-red-500">*</span></label><select id="rfqTotalUnit" required class="input-field"><option value="">-- Select Unit --</option><option value="MT">Metric Tonne (MT)</option><option value="KG">Kilogram (KG)</option><option value="Quintal">Quintal</option><option value="Pieces">Pieces</option></select></div>
+                        <div><label class="label-text">REQUIREMENT TYPE</label><select id="rfqType" class="input-field"><option value="one_time">One-time Purchase</option><option value="monthly">Monthly Requirement</option><option value="quarterly">Quarterly Requirement</option><option value="annual">Annual Contract</option><option value="regular">Regular Supply</option></select></div>
+                        <div><label class="label-text">TARGET PRICE (OPTIONAL)</label><input type="number" id="rfqPrice" placeholder="0.00" step="any" class="input-field"></div>
+                        <div><label class="label-text">CURRENCY</label><select id="rfqCurrency" class="input-field"><option value="INR">INR</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select></div>
+                        <div><label class="label-text">PRICE BASIS</label><select id="rfqPriceBasis" class="input-field"><option value="per_kg">Per KG</option><option value="per_mt">Per MT</option><option value="per_unit">Per Unit</option></select></div>
+                        <div><label class="label-text">PREFERRED PACKAGING</label><select id="rfqPackaging" class="input-field"><option value="">-- Select --</option><option value="25kg">25 KG Bags</option><option value="50kg">50 KG Bags</option><option value="bulk">Bulk</option><option value="retail">Retail Ready</option></select></div>
+                        <div><label class="label-text">MINIMUM SHELF LIFE (OPTIONAL)</label><input type="text" id="rfqShelfLife" placeholder="e.g., 12 months" class="input-field"></div>
+                        <div class="md:col-span-2"><label class="label-text">PRIVATE LABEL / CUSTOM BRANDING</label><select id="rfqPrivateLabel" class="input-field"><option value="no">No</option><option value="yes">Yes</option><option value="not_required">Not Required</option></select></div>
+                    </div>
+                </section>
+
+                <!-- SECTION C -->
+                <section class="form-section">
+                    <div class="flex items-center gap-3 mb-4"><span class="section-badge">C</span><h2 class="text-xl font-bold text-slate-900">Required Organic Certifications</h2></div>
+                    <p class="text-sm text-slate-500 mb-3">Select all applicable certifications for your requirement.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg border border-slate-200 hover:border-[#2D5A27] text-xs"><input type="checkbox" name="certs" value="NPOP" class="rounded text-organic w-3.5 h-3.5"> NPOP</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg border border-slate-200 hover:border-[#2D5A27] text-xs"><input type="checkbox" name="certs" value="USDA" class="rounded text-organic w-3.5 h-3.5"> USDA-NOP</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg border border-slate-200 hover:border-[#2D5A27] text-xs"><input type="checkbox" name="certs" value="EU" class="rounded text-organic w-3.5 h-3.5"> EU Organic</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg border border-slate-200 hover:border-[#2D5A27] text-xs"><input type="checkbox" name="certs" value="COR" class="rounded text-organic w-3.5 h-3.5"> COR</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg border border-slate-200 hover:border-[#2D5A27] text-xs"><input type="checkbox" name="certs" value="JAS" class="rounded text-organic w-3.5 h-3.5"> JAS</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg border border-slate-200 hover:border-[#2D5A27] text-xs"><input type="checkbox" name="certs" value="PGS" class="rounded text-organic w-3.5 h-3.5"> PGS-India</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg border border-slate-200 hover:border-[#2D5A27] text-xs"><input type="checkbox" name="certs" value="Other" class="rounded text-organic w-3.5 h-3.5"> Other</label>
+                    </div>
+                    <div class="mb-3"><label class="label-text">ADDITIONAL REGULATORY / MARKET COMPLIANCE (OPTIONAL)</label><textarea id="rfqCompliance" rows="2" class="input-field" placeholder="FSSAI compliance, Jaivik Bharat requirements, etc..."></textarea></div>
+                    <div><label class="label-text mb-2">ADDITIONAL DOCUMENTS REQUIRED (OPTIONAL)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs text-slate-600">
+                            <label class="flex items-center gap-1.5"><input type="checkbox" name="docs" value="TC" class="rounded text-organic"> TC</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" name="docs" value="COI" class="rounded text-organic"> COI</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" name="docs" value="COA" class="rounded text-organic"> COA</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" name="docs" value="Pesticide" class="rounded text-organic"> Pesticide Report</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" name="docs" value="Micro" class="rounded text-organic"> Microbiological</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" name="docs" value="HeavyMetal" class="rounded text-organic"> Heavy Metal</label>
                         </div>
                     </div>
                 </section>
 
-                <!-- SECTION C: Required Organic Certifications -->
+                <!-- SECTION D -->
                 <section class="form-section">
-                    <div class="flex items-center gap-3 mb-8">
-                        <span class="section-badge">C</span>
-                        <h2 class="text-xl font-bold text-slate-900">Required Organic Certifications</h2>
+                    <div class="flex items-center gap-3 mb-4"><span class="section-badge">D</span><h2 class="text-xl font-bold text-slate-900">Delivery & Trade Requirements</h2></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="label-text">DESTINATION COUNTRY <span class="text-red-500">*</span></label><select id="rfqDestCountry" required class="input-field"><option value="India">India</option><option value="Other">Other</option></select></div>
+                        <div><label class="label-text">STATE / PROVINCE</label><input type="text" id="rfqState" placeholder="e.g., Maharashtra" class="input-field"></div>
+                        <div><label class="label-text">DELIVERY CITY <span class="text-red-500">*</span></label><input type="text" id="rfqCity" placeholder="e.g., Mumbai" required class="input-field"></div>
+                        <div><label class="label-text">DELIVERY PORT (OPTIONAL)</label><input type="text" id="rfqPort" placeholder="e.g., JNPT, Mumbai" class="input-field"></div>
+                        <div><label class="label-text">POSTAL CODE (OPTIONAL)</label><input type="text" id="rfqPostalCode" placeholder="e.g., 400001" class="input-field"></div>
+                        <div><label class="label-text">EXPECTED DELIVERY DATE</label><input type="date" id="rfqDate" class="input-field"></div>
+                        <div><label class="label-text">PREFERRED INCOTERMS</label><select id="rfqIncoterms" class="input-field"><option value="">-- Select --</option><option value="FOB">FOB</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="DDP">DDP</option></select></div>
+                        <div><label class="label-text">PREFERRED PAYMENT TERMS</label><select id="rfqPayment" class="input-field"><option value="">-- Select --</option><option value="Advance">Advance</option><option value="LC">Letter of Credit (LC)</option><option value="TT">TT</option><option value="Credit">Credit Terms</option></select></div>
+                        <div class="md:col-span-2"><label class="label-text">ADDITIONAL MESSAGE TO SUPPLIERS</label><textarea id="rfqMessage" rows="2" class="input-field" placeholder="Describe quality expectations, packaging, documentation needs..."></textarea></div>
                     </div>
-                    <p class="text-sm text-slate-500 mb-6">Select all applicable certifications for your requirement.</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
-                            <input type="checkbox" name="certs" value="NPOP" class="rounded text-organic focus:ring-organic w-5 h-5">
-                            <span class="text-sm text-slate-700">NPOP (India Organic)</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
-                            <input type="checkbox" name="certs" value="USDA" class="rounded text-organic focus:ring-organic w-5 h-5">
-                            <span class="text-sm text-slate-700">USDA-NOP (USA)</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
-                            <input type="checkbox" name="certs" value="EU" class="rounded text-organic focus:ring-organic w-5 h-5">
-                            <span class="text-sm text-slate-700">EU Organic</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
-                            <input type="checkbox" name="certs" value="COR" class="rounded text-organic focus:ring-organic w-5 h-5">
-                            <span class="text-sm text-slate-700">COR (Canada)</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
-                            <input type="checkbox" name="certs" value="JAS" class="rounded text-organic focus:ring-organic w-5 h-5">
-                            <span class="text-sm text-slate-700">JAS Organic (Japan)</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
-                            <input type="checkbox" name="certs" value="PGS" class="rounded text-organic focus:ring-organic w-5 h-5">
-                            <span class="text-sm text-slate-700">PGS-India</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-green-50 transition-colors">
-                            <input type="checkbox" name="certs" value="Other" class="rounded text-organic focus:ring-organic w-5 h-5">
-                            <span class="text-sm text-slate-700">Other Certification</span>
-                        </label>
-                    </div>
-
-                    <div class="mb-8">
-                        <label class="label-text">Additional Regulatory / Market Compliance (Optional)</label>
-                        <textarea id="rfqCompliance" rows="3" class="input-field" placeholder="FSSAI compliance, Jaivik Bharat requirements, etc..."></textarea>
-                    </div>
-
-                    <div>
-                        <label class="label-text mb-4">Additional Documents Required (Optional)</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="TC" class="rounded text-organic"> Transaction Certificate</label>
-                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="COI" class="rounded text-organic"> Certificate of Inspection</label>
-                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="COA" class="rounded text-organic"> Certificate of Analysis</label>
-                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="Pesticide" class="rounded text-organic"> Pesticide Residue Report</label>
-                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="Micro" class="rounded text-organic"> Microbiological Report</label>
-                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="docs" value="HeavyMetal" class="rounded text-organic"> Heavy Metal Report</label>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- SECTION D: Delivery & Trade Requirements -->
-                <section class="form-section">
-                    <div class="flex items-center gap-3 mb-8">
-                        <span class="section-badge">D</span>
-                        <h2 class="text-xl font-bold text-slate-900">Delivery & Trade Requirements</h2>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="label-text">Destination Country <span class="text-red-500">*</span></label>
-                            <select id="rfqDestCountry" required class="input-field">
-                                <option value="India">India</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="label-text">State / Province</label>
-                            <input type="text" id="rfqState" placeholder="e.g., Maharashtra" class="input-field">
-                        </div>
-                        <div>
-                            <label class="label-text">Delivery City <span class="text-red-500">*</span></label>
-                            <input type="text" id="rfqCity" placeholder="e.g., Mumbai" required class="input-field">
-                        </div>
-                        <div>
-                            <label class="label-text">Delivery Port (Optional)</label>
-                            <input type="text" id="rfqPort" placeholder="e.g., JNPT, Mumbai" class="input-field">
-                        </div>
-                        <div>
-                            <label class="label-text">Postal Code (Optional)</label>
-                            <input type="text" id="rfqPostalCode" placeholder="e.g., 400001" class="input-field">
-                        </div>
-                        <div>
-                            <label class="label-text">Expected Delivery Date</label>
-                            <input type="date" id="rfqDate" class="input-field">
-                        </div>
-                        <div>
-                            <label class="label-text">Preferred Incoterms</label>
-                            <select id="rfqIncoterms" class="input-field">
-                                <option value="">-- Select --</option>
-                                <option value="FOB">FOB</option>
-                                <option value="CIF">CIF</option>
-                                <option value="EXW">EXW</option>
-                                <option value="DDP">DDP</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="label-text">Preferred Payment Terms</label>
-                            <select id="rfqPayment" class="input-field">
-                                <option value="">-- Select --</option>
-                                <option value="Advance">Advance</option>
-                                <option value="LC">Letter of Credit (LC)</option>
-                                <option value="TT">TT</option>
-                                <option value="Credit">Credit Terms</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2">
-                            <label class="label-text">Additional Message to Suppliers</label>
-                            <textarea id="rfqMessage" rows="4" class="input-field" placeholder="Describe quality expectations, packaging, documentation needs..."></textarea>
-                        </div>
-                    </div>
-
-                    <div class="mt-8 border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
-                        <label class="flex items-center gap-3 cursor-pointer">
-                            <input type="checkbox" id="terms" required class="rounded text-organic w-5 h-5 focus:ring-organic">
-                            <span class="text-sm text-slate-500">I agree to the <span class="text-organic font-bold">Terms of Service</span> and <span class="text-organic font-bold">Privacy Policy</span></span>
-                        </label>
-                        <div class="flex items-center gap-4 w-full md:w-auto">
-                            <button type="button" class="flex-1 md:flex-none px-8 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 transition-colors">Save as Draft</button>
-                            <button type="submit" id="submitBtn" class="flex-1 md:flex-none px-10 py-3 rounded-xl bg-organic text-white font-bold text-lg hover:bg-organic-dark transition-all shadow-lg hover:shadow-organic/40 flex items-center justify-center gap-2">
-                                <i class="fas fa-paper-plane"></i> Post Requirement
-                            </button>
+                    <div class="mt-5 border-t border-slate-100 pt-5 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-500"><input type="checkbox" id="terms" required class="rounded text-organic w-4 h-4"> I agree to the <span class="text-organic font-bold">Terms of Service</span> and <span class="text-organic font-bold">Privacy Policy</span></label>
+                        <div class="flex items-center gap-3 w-full md:w-auto">
+                            <button type="button" class="flex-1 md:flex-none px-6 py-2 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200">Save Draft</button>
+                            <button type="submit" id="submitBtn" class="flex-1 md:flex-none px-6 py-2 rounded-lg bg-[#2D5A27] text-white font-bold text-sm hover:bg-[#1E401D] flex items-center justify-center gap-2"><i class="fas fa-paper-plane text-xs"></i> Post Requirement</button>
                         </div>
                     </div>
                 </section>
@@ -442,113 +206,34 @@
         </div>
     </main>
 
-    <footer class="bg-white border-t py-8 mt-12">
-        <div class="max-w-7xl mx-auto px-6 text-center text-slate-400 text-sm">
-            <p>&copy; 2026 BHARAT ORGANIC MART. All rights reserved.</p>
-        </div>
+    <footer class="bg-white border-t py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-slate-400 text-xs"><p>&copy; 2026 BHARAT ORGANIC MART. All rights reserved.</p></div>
     </footer>
 
     <script>
         let productCount = 1;
-
         function createProductCard(num) {
             const div = document.createElement('div');
             div.className = 'product-card animate-fade-in';
             div.innerHTML = `
-                <div class="flex justify-between items-center mb-5">
-                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">PRODUCT ITEM #${num}</span>
-                    <button type="button" onclick="this.parentElement.parentElement.remove(); renumberProducts();" class="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1">
-                        <i class="fas fa-trash"></i> REMOVE
-                    </button>
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">PRODUCT ITEM #${num}</span>
+                    <button type="button" onclick="this.parentElement.parentElement.remove(); renumberProducts();" class="text-red-500 hover:text-red-700 text-[10px] font-bold flex items-center gap-1"><i class="fas fa-trash"></i> REMOVE</button>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div>
-                        <label class="label-text">PRODUCT / COMMODITY NAME <span class="text-red-500">*</span></label>
-                        <input type="text" name="productName[]" placeholder="e.g., Organic Basmati Rice" required class="input-field">
-                    </div>
-                    <div>
-                        <label class="label-text">PRODUCT CATEGORY <span class="text-red-500">*</span></label>
-                        <select name="productCategory[]" required class="input-field">
-                            <option value="">-- Select Category --</option>
-                            <option value="grains">Cereals & Grains</option>
-                            <option value="pulses">Pulses & Legumes</option>
-                            <option value="oilseeds">Oil Seeds</option>
-                            <option value="oils">Edible Oils</option>
-                            <option value="spices">Spices & Herbs</option>
-                            <option value="sweeteners">Sweeteners</option>
-                            <option value="ingredients">Organic Ingredients</option>
-                            <option value="rte">Ready-to-Eat Foods</option>
-                            <option value="frozen">Frozen Foods</option>
-                            <option value="processed">Processed Foods</option>
-                            <option value="seeds">Seeds</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="label-text">PRODUCT FORM / GRADE</label>
-                        <select name="productForm[]" class="input-field">
-                            <option value="">-- Select --</option>
-                            <option value="whole">Whole</option>
-                            <option value="split">Split</option>
-                            <option value="polished">Polished</option>
-                            <option value="unpolished">Unpolished</option>
-                            <option value="raw">Raw</option>
-                            <option value="processed">Processed</option>
-                            <option value="powder">Powder</option>
-                            <option value="flakes">Flakes</option>
-                            <option value="custom">Custom</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="label-text">VARIETY / SPECIFICATION (OPTIONAL)</label>
-                        <input type="text" name="productVariety[]" placeholder="e.g., Sharbati, 1121" class="input-field">
-                    </div>
-                    <div class="md:col-span-2">
-                        <label class="label-text">DETAILED PRODUCT SPECIFICATIONS (OPTIONAL)</label>
-                        <textarea name="productSpecs[]" rows="3" class="input-field" placeholder="Moisture, purity, foreign matter, broken percentage, grain size, crop year, quality grade, residue requirements..."></textarea>
-                    </div>
-                    <div>
-                        <label class="label-text">QUANTITY FOR THIS PRODUCT</label>
-                        <input type="number" name="productQty[]" placeholder="e.g., 50" step="any" class="input-field">
-                    </div>
-                    <div>
-                        <label class="label-text">UNIT FOR THIS PRODUCT</label>
-                        <select name="productUnit[]" class="input-field">
-                            <option value="MT">Metric Tonne (MT)</option>
-                            <option value="KG">Kilogram (KG)</option>
-                            <option value="Quintal">Quintal</option>
-                            <option value="g">Gram</option>
-                            <option value="L">Litre</option>
-                            <option value="pieces">Pieces</option>
-                            <option value="bags">Bags</option>
-                            <option value="containers">Containers</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="md:col-span-2">
-                        <label class="label-text">PREFERRED PACKAGING FOR THIS PRODUCT</label>
-                        <select name="productPackaging[]" class="input-field">
-                            <option value="">-- Select --</option>
-                            <option value="25kg">25 KG Bags</option>
-                            <option value="50kg">50 KG Bags</option>
-                            <option value="bulk">Bulk Packaging</option>
-                            <option value="retail">Retail Packaging</option>
-                            <option value="custom">Customized Packaging</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="md:col-span-2">
-                        <label class="label-text">UPLOAD PRODUCT REFERENCE (OPTIONAL)</label>
-                        <div class="border border-slate-200 rounded-lg p-2 bg-white">
-                            <input type="file" name="productFile[]" class="block w-full text-sm text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-slate-50 file:text-slate-700 hover:file:bg-slate-100 transition-colors">
-                        </div>
-                        <p class="text-[11px] text-slate-400 mt-1.5">PDF, Excel, JPG, PNG. Max 10MB.</p>
-                    </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="label-text">PRODUCT / COMMODITY NAME <span class="text-red-500">*</span></label><input type="text" name="productName[]" placeholder="e.g., Organic Basmati Rice" required class="input-field"></div>
+                    <div><label class="label-text">PRODUCT CATEGORY <span class="text-red-500">*</span></label><select name="productCategory[]" required class="input-field"><option value="">-- Select Category --</option><option value="grains">Cereals & Grains</option><option value="pulses">Pulses & Legumes</option><option value="oilseeds">Oil Seeds</option><option value="oils">Edible Oils</option><option value="spices">Spices & Herbs</option><option value="sweeteners">Sweeteners</option><option value="ingredients">Organic Ingredients</option><option value="rte">Ready-to-Eat Foods</option><option value="frozen">Frozen Foods</option><option value="processed">Processed Foods</option><option value="seeds">Seeds</option><option value="other">Other</option></select></div>
+                    <div><label class="label-text">PRODUCT FORM / GRADE</label><select name="productForm[]" class="input-field"><option value="">-- Select --</option><option value="whole">Whole</option><option value="split">Split</option><option value="polished">Polished</option><option value="unpolished">Unpolished</option><option value="raw">Raw</option><option value="processed">Processed</option><option value="powder">Powder</option><option value="flakes">Flakes</option><option value="custom">Custom</option></select></div>
+                    <div><label class="label-text">VARIETY / SPECIFICATION (OPTIONAL)</label><input type="text" name="productVariety[]" placeholder="e.g., Sharbati, 1121" class="input-field"></div>
+                    <div class="md:col-span-2"><label class="label-text">DETAILED PRODUCT SPECIFICATIONS (OPTIONAL)</label><textarea name="productSpecs[]" rows="3" class="input-field" placeholder="Moisture, purity, foreign matter, broken percentage, grain size, crop year..."></textarea></div>
+                    <div><label class="label-text">QUANTITY FOR THIS PRODUCT</label><input type="number" name="productQty[]" placeholder="e.g., 50" step="any" class="input-field"></div>
+                    <div><label class="label-text">UNIT FOR THIS PRODUCT</label><select name="productUnit[]" class="input-field"><option value="MT">Metric Tonne (MT)</option><option value="KG">Kilogram (KG)</option><option value="Quintal">Quintal</option><option value="g">Gram</option><option value="L">Litre</option><option value="pieces">Pieces</option><option value="bags">Bags</option><option value="containers">Containers</option><option value="other">Other</option></select></div>
+                    <div class="md:col-span-2"><label class="label-text">PREFERRED PACKAGING FOR THIS PRODUCT</label><select name="productPackaging[]" class="input-field"><option value="">-- Select --</option><option value="25kg">25 KG Bags</option><option value="50kg">50 KG Bags</option><option value="bulk">Bulk Packaging</option><option value="retail">Retail Packaging</option><option value="custom">Customized Packaging</option><option value="other">Other</option></select></div>
+                    <div class="md:col-span-2"><label class="label-text">UPLOAD PRODUCT REFERENCE (OPTIONAL)</label><input type="file" name="productFile[]" class="block w-full text-sm text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-slate-50 file:text-slate-700 hover:file:bg-slate-100 transition-colors"></div>
                 </div>
             `;
             return div;
         }
-
         function renumberProducts() {
             const cards = document.querySelectorAll('#productCardsContainer > div');
             cards.forEach((card, idx) => {
@@ -557,13 +242,10 @@
             });
             productCount = cards.length;
         }
-
         document.getElementById('addAnotherProductBtn').addEventListener('click', () => {
             productCount++;
             document.getElementById('productCardsContainer').appendChild(createProductCard(productCount));
         });
-
-        // Auth & Init
         (async function init() {
             if (window.BOMAuth) {
                 const session = await BOMAuth.session();

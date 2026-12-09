@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Centre | BHARAT ORGANIC MART</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --organic-green: #2D5A27; }
+        .bg-organic { background-color: var(--organic-green); }
+        .text-organic { color: var(--organic-green); }
+        .border-organic { border-color: var(--organic-green); }
+        .article-content h2 { color: var(--organic-green); font-weight: 700; font-size: 1.75rem; margin-top: 3rem; margin-bottom: 1.5rem; border-left: 5px solid var(--organic-green); padding-left: 1.25rem; }
+        .article-content h3 { color: var(--organic-green); font-weight: 600; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem; }
+        .article-content p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
+        .article-content ul, .article-content ol { margin-bottom: 1.5rem; margin-left: 1.5rem; }
+        .article-content li { margin-bottom: 0.75rem; color: #374151; line-height: 1.6; }
+        .sticky-toc { position: sticky; top: 120px; }
+        .section-badge { display: inline-flex; align-items: center; padding: 0.35rem 0.85rem; background-color: #2D5A27; color: #fff; border-radius: 6px; font-size: 0.85rem; font-weight: 700; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900">
+    <!-- Header -->
+    <header class="bg-white py-6 border-b">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <a href="../index.html"><img src="../Logo 1.png" alt="Logo" class="h-16 w-auto object-contain"></a>
+            <h1 class="text-3xl font-bold text-organic uppercase tracking-tight">BHARAT ORGANIC MART</h1>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <div class="flex flex-col lg:flex-row gap-12">
+            <aside class="hidden lg:block w-1/4">
+                <div class="sticky-toc bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+                    <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider">Table of Contents</h4>
+                    <ul class="space-y-2 text-sm border-l-2 border-gray-100 pl-4" id="toc-list"></ul>
+                </div>
+            </aside>
+            <article class="w-full lg:w-3/4 bg-white p-12 rounded-2xl shadow-sm border article-content" id="article-body">
+                <header class="mb-12">
+                    <span class="section-badge mb-4" id="category-badge">Category</span>
+                    <h1 class="text-5xl font-extrabold text-organic mb-6 leading-tight" id="article-title">Article Title</h1>
+                    <p class="text-xl text-gray-500 leading-relaxed" id="article-intro">Intro text here...</p>
+                </header>
+                <div id="content-body"></div>
+            </article>
+        </div>
+    </main>
+    <footer class="bg-gray-100 border-t py-12 mt-20 text-center text-gray-500 text-sm">
+        &copy; 2026 BHARAT ORGANIC MART. All rights reserved.
+    </footer>
+</body>
+</html>
