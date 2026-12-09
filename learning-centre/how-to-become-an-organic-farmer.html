@@ -52,7 +52,18 @@
         .article-content h4 { font-weight: 700; color: #374151; margin-top: 1.5rem; margin-bottom: 0.75rem; }
         .article-content p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
         .article-content ul, .article-content ol { margin-bottom: 1.5rem; margin-left: 1.5rem; }
+        .article-content img { max-width: 100%; height: auto; border-radius: 0.75rem; margin-bottom: 2rem; }
         .article-content li { margin-bottom: 0.75rem; color: #374151; line-height: 1.6; }
+
+        
+        .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .mobile-toc { display: none; }
+        @media (max-width: 1023px) {
+            .mobile-toc { display: block; margin-bottom: 2rem; }
+            .mobile-toc details { background: white; padding: 1rem; border-radius: 0.5rem; border: 1px solid #e5e7eb; }
+            .mobile-toc summary { font-weight: 700; color: var(--organic-green); cursor: pointer; }
+            .mobile-toc ul { margin-top: 1rem; margin-left: 1rem; }
+        }
 
         .sticky-toc { position: sticky; top: 120px; max-height: calc(100vh - 150px); overflow-y: auto; }
         .faq-accordion .faq-content { display: none; }
@@ -65,7 +76,15 @@
 
         .process-card { background: white; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
         .step-number { background: var(--organic-green); color: white; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 1rem; }
-    </style>
+    
+        @media (max-width: 767px) {
+            .article-content { padding: 1.5rem !important; }
+            .article-content h1 { font-size: 2rem !important; }
+            .article-content h2 { font-size: 1.5rem !important; margin-top: 2.5rem !important; }
+            .article-content h3 { font-size: 1.25rem !important; }
+            .article-content p { font-size: 1rem !important; }
+        }
+        </style>
 </head>
 <body class="bg-gray-50 font-sans text-gray-900">
 
@@ -423,7 +442,7 @@
                     <h2>4. Conversion Planning</h2>
                     <p>The conversion period is usually 3 years for perennial crops and 2-3 years for annual crops. During this time, the soil "cleanses" itself of chemical residues.</p>
                     <div class="overflow-x-auto">
-                        <table>
+                        <div class="table-container"><table>
                             <thead>
                                 <tr>
                                     <th>Phase</th>
@@ -448,7 +467,7 @@
                                     <td>Full "India Organic" or "PGS-India" labeling allowed.</td>
                                 </tr>
                             </tbody>
-                        </table>
+                        </table></div>
                     </div>
                 </section>
 
