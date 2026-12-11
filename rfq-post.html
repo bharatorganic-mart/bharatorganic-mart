@@ -176,11 +176,38 @@
             statusBox.classList.remove('hidden');
         }
 
+        let isSubmitting = false;
+
         function setLoading(loading) {
+            isSubmitting = loading;
             submitBtn.disabled = loading;
-            submitBtn.textContent = loading ? 'Posting...' : 'Post Requirement';
+            submitBtn.innerHTML = loading
+                ? '<i class="fas fa-spinner fa-spin mr-2"></i> Posting...'
+                : '<i class="fas fa-paper-plane mr-2"></i> Post Requirement';
             submitBtn.classList.toggle('opacity-75', loading);
         }
+
+        // Map form category display names -> commodity_categories.code (see migrations/001)
+        const CATEGORY_CODE_MAP = {
+            'Grains & Cereals': 'grains_cereals',
+            'Pulses': 'pulses',
+            'Spices': 'spices',
+            'Oilseeds': 'oilseeds',
+            'Millets': 'millets',
+            'Fruits': 'fruits',
+            'Vegetables': 'vegetables',
+            'Organic Seeds': 'organic_seeds',
+            'Other': 'organic_inputs'
+        };
+
+        // Map form certification values -> certification_programs.code (see migrations/001)
+        const CERT_CODE_MAP = {
+            'NPOP': 'NPOP',
+            'NOP': 'NOP',
+            'EU': 'EU_ORGANIC',
+            'PGS': 'PGS_INDIA',
+            'FSSAI': 'FSSAI_ORGANIC'
+        };
 
         // Toggle "Other" certification input
         document.getElementById('otherCertCheck').addEventListener('change', function () {
@@ -191,6 +218,18 @@
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (isSubmitting) return;
+
+            // --- Validation (before any DB call) ---
+            const title = document.getElementById('rfqTitle').value.trim();
+            const categoryName = document.getElementById('rfqCategory').value;
+            const qtyRaw = document.getElementById('rfqQty').value;
+            const qty = parseFloat(qtyRaw);
+
+            if (!title) { showAlert('Please enter the product / commodity name.', 'error'); document.getElementById('rfqTitle').focus(); return; }
+            if (!categoryName) { showAlert('Please select a category.', 'error'); document.getElementById('rfqCategory').focus(); return; }
+            if (!qtyRaw || isNaN(qty) || qty <= 0) { showAlert('Please enter a valid quantity greater than 0.', 'error'); document.getElementById('rfqQty').focus(); return; }
+
             setLoading(true);
 
             try {
@@ -200,32 +239,80 @@
                     return;
                 }
 
-                // Collect selected certifications (checkboxes)
-                const certs = Array.from(document.querySelectorAll('.cert-check:checked'))
+                // Collect selected certifications (checkboxes) — no defaults forced.
+                const certValues = Array.from(document.querySelectorAll('.cert-check:checked'))
                     .map(cb => cb.value);
-                // Include custom "Other" value if checked
-                if (document.getElementById('otherCertCheck').checked && document.getElementById('otherCertInput').value.trim()) {
-                    certs.push(document.getElementById('otherCertInput').value.trim());
+                const otherCert = document.getElementById('otherCertInput').value.trim();
+                if (document.getElementById('otherCertCheck').checked && otherCert) {
+                    certValues.push(otherCert);
+                }
+                const certDisplay = certValues.map(v => v === 'NOP' ? 'USDA NOP' : v).join(', ') || null;
+
+                // --- Resolve FK ids from lookup tables (existing schema, no new tables) ---
+                const categoryCode = CATEGORY_CODE_MAP[categoryName];
+                const unitCode = document.getElementById('rfqUnit').value;
+
+                const { data: catRow, error: catErr } = await BOMAuth.sb
+                    .from('commodity_categories').select('id').eq('code', categoryCode).single();
+                if (catErr) throw new Error('Category lookup failed (' + categoryName + '): ' + catErr.message);
+
+                const { data: unitRow, error: unitErr } = await BOMAuth.sb
+                    .from('quantity_units').select('id').eq('code', unitCode).single();
+                if (unitErr) throw new Error('Unit lookup failed (' + unitCode + '): ' + unitErr.message);
+
+                let certificationProgramId = null;
+                const firstCertCode = certValues.length ? CERT_CODE_MAP[certValues[0]] : null;
+                if (firstCertCode) {
+                    const { data: certRow, error: certErr } = await BOMAuth.sb
+                        .from('certification_programs').select('id').eq('code', firstCertCode).single();
+                    if (certErr) throw new Error('Certification lookup failed (' + firstCertCode + '): ' + certErr.message);
+                    certificationProgramId = certRow.id;
                 }
 
-                const { error } = await BOMAuth.sb.from('buyer_requirements').insert([{
-                    title: document.getElementById('rfqTitle').value.trim(),
-                    category: document.getElementById('rfqCategory').value,
-                    required_quantity: parseFloat(document.getElementById('rfqQty').value),
-                    quantity_unit: document.getElementById('rfqUnit').value,
-                    certification_required: certs.length ? certs.join(', ') : null,
-                    delivery_destination: document.getElementById('rfqDest').value.trim(),
-                    target_price: parseFloat(document.getElementById('rfqPrice').value) || null,
-                    expected_delivery_date: document.getElementById('rfqDate').value || null,
-                    message: document.getElementById('rfqMessage').value.trim(),
-                    buyer_email: session.user.email,
-                    buyer_name: session.user.user_metadata?.full_name || session.user.email,
+                // Preserve target price range verbatim — schema has no numeric price column.
+                const priceRaw = document.getElementById('rfqPrice').value.trim();
+                const priceNote = priceRaw ? ('Target Price: ₹' + priceRaw + '/kg') : null;
+
+                const message = document.getElementById('rfqMessage').value.trim();
+                const qualitySpecs = [message, priceNote].filter(Boolean).join('\n\n') || null;
+
+                // Delivery date: use form value if set; otherwise default to today + 45 days
+                // (the "within 45 days" requirement). Verified: 2026-12-11 + 45d = 2027-01-25.
+                let deliveryDate = document.getElementById('rfqDate').value || null;
+                if (!deliveryDate) {
+                    const d = new Date();
+                    d.setDate(d.getDate() + 45);
+                    deliveryDate = d.toISOString().split('T')[0];
+                }
+
+                const payload = {
+                    buyer_id: session.user.id,
+                    commodity_category_id: catRow.id,
+                    quantity_unit_id: unitRow.id,
+                    title: title,
+                    required_quantity: qty,
+                    certification_program_id: certificationProgramId,
+                    certification_requirements: certDisplay,
+                    delivery_destination: document.getElementById('rfqDest').value.trim() || null,
+                    quality_specs: qualitySpecs,
+                    expected_delivery_date: deliveryDate,
+                    contact_details: {
+                        email: session.user.email,
+                        name: session.user.user_metadata?.full_name || session.user.email,
+                        target_price: priceRaw ? ('₹' + priceRaw + '/kg') : null,
+                        certifications: certDisplay
+                    },
                     status: 'open'
-                }]);
+                };
+
+                const { data: inserted, error } = await BOMAuth.sb
+                    .from('buyer_requirements').insert([payload]).select('id').single();
 
                 if (error) throw error;
 
-                showAlert('✅ Your requirement has been posted! Verified suppliers will contact you shortly.', 'success');
+                const refSuffix = (inserted.id || '').replace(/-/g, '').slice(-8).toUpperCase();
+                const rfqRef = refSuffix ? ('BOM-RFQ-' + refSuffix) : inserted.id;
+                showAlert('✅ Your requirement has been posted! Reference: ' + rfqRef + '. Verified suppliers will contact you shortly.', 'success');
                 form.reset();
             } catch (err) {
                 console.error('RFQ error:', err);
