@@ -102,7 +102,7 @@
                 <div class="p-6 border-b">
                     <h3 class="text-lg font-bold text-gray-900">Your Recent Activity</h3>
                 </div>
-                <div class="p-6">
+                <div class="p-6" id="rfqActivity">
                     <div class="text-center py-12 text-gray-500">
                         <i class="fas fa-clipboard-list text-3xl mb-3 text-gray-300"></i>
                         <p>No recent activity yet.</p>
@@ -124,16 +124,20 @@
         // ========================================================================
         // Auth Guard for Buyer Dashboard
         // ========================================================================
+        let currentSession = null;
+
         async function requireBuyerAuth() {
             const session = await BOMAuth.session();
             if (!session) {
                 window.location.replace('login.html');
                 return false;
             }
+            currentSession = session;
 
             // Only allow buyers (and admins for testing)
             const role = session.user.user_metadata?.role || 'operator';
             if (['buyer', 'admin', 'super_admin'].includes(role)) {
+                loadMyRfqs();
                 return true;
             }
 
@@ -143,8 +147,61 @@
 
         window.onload = requireBuyerAuth;
 
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c =>
+                ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // Load the buyer's own posted RFQs (buyer_requirements rows)
+        async function loadMyRfqs() {
+            if (!currentSession) return;
+            const container = document.getElementById('rfqActivity');
+            const statEl = document.getElementById('statRfqs');
+            try {
+                const { data, error } = await BOMAuth.sb
+                    .from('buyer_requirements')
+                    .select('id,title,required_quantity,status,created_at,expected_delivery_date')
+                    .eq('buyer_id', currentSession.user.id)
+                    .order('created_at', { ascending: false })
+                    .limit(10);
+                if (error) throw error;
+
+                const rows = data || [];
+                if (statEl) statEl.textContent = rows.length;
+
+                if (!rows.length) {
+                    container.innerHTML = `
+                        <div class="text-center py-12 text-gray-500">
+                            <i class="fas fa-clipboard-list text-3xl mb-3 text-gray-300"></i>
+                            <p>No recent activity yet.</p>
+                            <p class="text-sm mt-2">Start by posting a Request for Quotation (RFQ) to connect with organic suppliers.</p>
+                        </div>`;
+                    return;
+                }
+
+                container.innerHTML = '<div class="divide-y">' + rows.map(r => {
+                    const ref = 'BOM-RFQ-' + (r.id || '').replace(/-/g, '').slice(-8).toUpperCase();
+                    const date = r.created_at ? new Date(r.created_at).toLocaleDateString('en-IN') : '';
+                    const statusPill = r.status === 'open'
+                        ? '<span class="text-xs font-bold px-2 py-1 rounded bg-green-100 text-green-800">Open</span>'
+                        : '<span class="text-xs font-bold px-2 py-1 rounded bg-gray-100 text-gray-700">' + escapeHtml(r.status) + '</span>';
+                    return `
+                        <div class="py-4 flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                            <div class="flex-1 min-w-0">
+                                <div class="font-bold text-gray-900">${escapeHtml(r.title)}</div>
+                                <div class="text-xs text-gray-500">${ref}${r.required_quantity ? ' · Qty ' + escapeHtml(r.required_quantity) : ''}${date ? ' · ' + date : ''}</div>
+                            </div>
+                            ${statusPill}
+                        </div>`;
+                }).join('') + '</div>';
+            } catch (err) {
+                console.error('Failed to load RFQs:', err);
+                container.innerHTML = '<p class="text-sm text-red-600">Could not load your RFQs: ' + escapeHtml(err.message || err) + '</p>';
+            }
+        }
+
         function postRfq() {
-            alert('Feature coming soon: Post your Request for Quotation (RFQ) for organic products.');
+            window.location.href = 'rfq-post.html';
         }
 
         function browseSuppliers() {

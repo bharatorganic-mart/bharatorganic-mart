@@ -1,0 +1,1676 @@
+{
+ "page": "/Users/garry/Documents/GitHub/bharatorganic-mart/index.html",
+ "url": "http://127.0.0.1:5200/index.html",
+ "at": "2026-12-12T16:22:29.278Z",
+ "out": "/Users/garry/Documents/GitHub/bharatorganic-mart/.taste-skill/gate/consistency",
+ "widths": [
+  {
+   "width": 1440,
+   "height": 900,
+   "screens": 7,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "hero-fill",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-8:nth-of-type(2)",
+     "text": "Latest Marketplace Listings",
+     "msg": "the next section shows on the first screen: it starts at 785px on a 900px screen (the hero ends at 785px)",
+     "stop": 0,
+     "crop": "1440-01-hero-fill.jpg",
+     "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load"
+    },
+    {
+     "check": "row-gap",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(9)",
+     "text": "Export Documentation Support Assistance with org",
+     "msg": "fills 24% of its grid row and leaves 76% of it empty on the right",
+     "stop": 5,
+     "crop": "1440-32-row-gap.jpg",
+     "fix": "fill the row at this width: span the columns, or stack the split"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-8:nth-of-type(2)",
+     "text": "Latest Marketplace Listings",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 1,
+     "crop": "1440-17-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5)",
+     "text": "Find Organic Partners",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 3,
+     "crop": "1440-25-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(7)",
+     "text": "Organic Certification & Business Services",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 5,
+     "crop": "1440-33-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "div#homepageListings",
+     "text": "Listing Image INDIVIDUAL FARMERS Demo Farmer – G",
+     "msg": "8 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 1,
+     "crop": "1440-18-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-8:nth-of-type(3) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > div.grid.grid-cols-1",
+     "text": "DISCOVER ORGANIC GROWERS & PRODUCERS Find organi",
+     "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 2,
+     "crop": "1440-22-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1",
+     "text": "Organic Farmers Individual certified organic far",
+     "msg": "8 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 4,
+     "crop": "1440-26-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1",
+     "text": "Organic Certification Support Guidance and resou",
+     "msg": "9 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 5,
+     "crop": "1440-34-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "(one screen)",
+     "text": "",
+     "stop": 0,
+     "msg": "3 button styles on one screen: pill, fill #ffffff (\"Post Requirement\"); pill, fill #f3f4f6, outline #e5e7eb (\"Login\"); pill, fill #8b4513, outline #8b4513 (\"Join Free\"); the odd one out: \"Join Free\"",
+     "crop": "1440-02-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "(the page)",
+     "text": "",
+     "stop": 0,
+     "msg": "4 button styles on the page: pill, fill #f3f4f6, outline #e5e7eb x1 (\"Login\"); pill, fill #8b4513, outline #8b4513 x1 (\"Join Free\"); pill, fill #ffffff x4 (\"Post Requirement\"); soft, fill #2d5a27 x8 (\"View Details\")",
+     "crop": "1440-03-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > div.flex.justify-end > div.flex.items-center > a.inline-flex.items-center:nth-of-type(1)",
+     "text": "Post Requirement",
+     "stop": 0,
+     "msg": "one button style (pill, fill #ffffff) in 3 heights: 32, 48, 56px (\"Post Requirement\" 56px, \"Join Bharat Organic Mart\" 32px)",
+     "crop": "1440-04-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "main > section.bg-gray-50.py-7:nth-of-type(8)",
+     "text": "Learn. Grow. Trade Organic.",
+     "msg": "the last section before the footer ends with no button",
+     "stop": 6,
+     "crop": "1440-42-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "div.max-w-7xl.mx-auto > div.flex.flex-col > div > h2.text-2xl.font-bold",
+     "text": "Latest Marketplace Listings",
+     "msg": "an h2 at 30px, as large as the h1 (30px) or larger (and 1 more like it: \"Why Partner with Bharat \")",
+     "stop": 0,
+     "crop": "1440-05-heading-scale.jpg",
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "div#statOperators",
+     "text": "34",
+     "msg": "the figure \"34\" is set at 48px, larger than the h1 (30px) (and 1 more like it: \"52\")",
+     "fix": "set figures below the h1: a stat reads as data, not as the headline",
+     "stop": 0,
+     "crop": "1440-06-heading-scale.jpg"
+    },
+    {
+     "check": "contrast",
+     "sev": "FAIL",
+     "sel": "div.relative.max-w-7xl > div.mt-10.pt-8 > div.text-center:nth-of-type(1) > div.mt-2.text-xs",
+     "text": "OPERATORS LISTED",
+     "stop": 0,
+     "msg": "body text over a effect reads at 4.4:1 at its worst tenth (needs 4.5:1) (and 3 more like it: \"ORGANIC PRODUCTS\", \"STATES COVERED\", \"CERTIFICATION PROGRAMS\")",
+     "crop": "1440-07-contrast.jpg",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#homepageListings > div.bg-white.rounded-xl:nth-of-type(1) > div.h-35.bg-gray-100",
+     "text": "Listing Image",
+     "stop": 1,
+     "msg": "a caption, label or muted line in #9ca3af on #f3f4f6 reads 2.31:1 (needs 4.5:1); 8 like it, like \"Listing Image\", \"Listing Image\", \"Listing Image\"",
+     "crop": "1440-19-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "footer.bg-gray-100.border-t > div.max-w-7xl.mx-auto > p",
+     "text": "© 2026 BHARAT ORGANIC MART. All rights reserved.",
+     "stop": 6,
+     "msg": "a caption, label or muted line in #6b7280 on #f3f4f6 reads 4.39:1 (needs 4.5:1)",
+     "crop": "1440-43-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "nav#mainNav > div.max-w-7xl.mx-auto > a.w-full.text-center",
+     "text": "HOME",
+     "msg": "\"HOME\" goes to \"#\", nowhere",
+     "stop": 0,
+     "crop": "1440-08-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(3) > ul.space-y-3.text-sm > li:nth-of-type(2) > a.text-gray-600.block",
+     "text": "2. USDA Accredited Certifiers",
+     "msg": "\"2. USDA Accredited Certifiers\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(1) > a.text-gray-600.block",
+     "text": "1. Domestic Buyers",
+     "msg": "\"1. Domestic Buyers\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(2) > a.text-gray-600.block",
+     "text": "2. International Buyers",
+     "msg": "\"2. International Buyers\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(3) > a.text-gray-600.block",
+     "text": "3. Trade Enquiries",
+     "msg": "\"3. Trade Enquiries\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.group.w-full:nth-of-type(2) > div.mega-menu.text-left > div.max-w-7xl.mx-auto:nth-of-type(2) > a.text-xs.font-bold",
+     "text": "Explore All Marketplace Categories →",
+     "msg": "\"Explore All Marketplace Categories →\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > ul.space-y-3.text-sm > li:nth-of-type(1) > a.text-gray-600.block",
+     "text": "1. NPOP Directory",
+     "msg": "\"1. NPOP Directory\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > ul.space-y-3.text-sm > li:nth-of-type(2) > a.text-gray-600.block",
+     "text": "2. USDA NOP Directory",
+     "msg": "\"2. USDA NOP Directory\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > ul.space-y-3.text-sm > li:nth-of-type(3) > a.text-gray-600.block",
+     "text": "3. PGS-India Resources",
+     "msg": "\"3. PGS-India Resources\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > ul.space-y-3.text-sm > li:nth-of-type(4) > a.text-gray-600.block",
+     "text": "4. Certification Status Search",
+     "msg": "\"4. Certification Status Search\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(1) > a.text-gray-600.block",
+     "text": "1. How to Get Certified",
+     "msg": "\"1. How to Get Certified\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(2) > a.text-gray-600.block",
+     "text": "2. ICS & Grower Group Certification",
+     "msg": "\"2. ICS & Grower Group Certification\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(3) > a.text-gray-600.block",
+     "text": "3. Certification Documents",
+     "msg": "\"3. Certification Documents\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(4) > a.text-gray-600.block",
+     "text": "4. Scope & Certificate Guidance",
+     "msg": "\"4. Scope & Certificate Guidance\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.group.w-full:nth-of-type(3) > div.mega-menu.text-left > div.max-w-7xl.mx-auto:nth-of-type(2) > a.text-xs.font-bold",
+     "text": "Explore Certification Resources →",
+     "msg": "\"Explore Certification Resources →\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.group.w-full:nth-of-type(4) > div.mega-menu.text-left > div.max-w-7xl.mx-auto:nth-of-type(2) > a.text-xs.font-bold",
+     "text": "Visit Learning Centre →",
+     "msg": "\"Visit Learning Centre →\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > ul.space-y-3.text-sm > li:nth-of-type(1) > a.text-gray-600.block",
+     "text": "1. Certification Consultants",
+     "msg": "\"1. Certification Consultants\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > ul.space-y-3.text-sm > li:nth-of-type(2) > a.text-gray-600.block",
+     "text": "2. Testing Laboratories",
+     "msg": "\"2. Testing Laboratories\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > ul.space-y-3.text-sm > li:nth-of-type(3) > a.text-gray-600.block",
+     "text": "3. Inspection Services",
+     "msg": "\"3. Inspection Services\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > ul.space-y-3.text-sm > li:nth-of-type(4) > a.text-gray-600.block",
+     "text": "4. Organic Experts",
+     "msg": "\"4. Organic Experts\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(1) > a.text-gray-600.block",
+     "text": "1. Logistics Partners",
+     "msg": "\"1. Logistics Partners\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(2) > a.text-gray-600.block",
+     "text": "2. Packaging Suppliers",
+     "msg": "\"2. Packaging Suppliers\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(3) > a.text-gray-600.block",
+     "text": "3. Organic Inputs & Seeds Suppliers",
+     "msg": "\"3. Organic Inputs & Seeds Suppliers\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > ul.space-y-3.text-sm > li:nth-of-type(4) > a.text-gray-600.block",
+     "text": "4. Processing Facilities",
+     "msg": "\"4. Processing Facilities\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.group.w-full:nth-of-type(5) > div.mega-menu.text-left > div.max-w-7xl.mx-auto:nth-of-type(2) > a.text-xs.font-bold",
+     "text": "Explore All Services →",
+     "msg": "\"Explore All Services →\" goes to \"#\", nowhere",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > div.flex.justify-end > div.flex.items-center > a.inline-flex.items-center:nth-of-type(1)",
+     "text": "Post Requirement",
+     "msg": "\"Post Requirement\" goes to \"#\", nowhere",
+     "stop": 0,
+     "crop": "1440-09-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(1)",
+     "text": "Organic Certification Support Guidance a",
+     "msg": "\"Organic Certification Support Guidance a\" goes to \"#\", nowhere",
+     "stop": 4,
+     "crop": "1440-27-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(3)",
+     "text": "USDA-NOP Certification Guidance USDA Nat",
+     "msg": "\"USDA-NOP Certification Guidance USDA Nat\" goes to \"#\", nowhere",
+     "stop": 4,
+     "crop": "1440-28-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(4)",
+     "text": "EU Organic Certification European Union ",
+     "msg": "\"EU Organic Certification European Union \" goes to \"#\", nowhere",
+     "stop": 4,
+     "crop": "1440-29-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(5)",
+     "text": "Private Label Manufacturing Private labe",
+     "msg": "\"Private Label Manufacturing Private labe\" goes to \"#\", nowhere",
+     "stop": 5,
+     "crop": "1440-35-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(6)",
+     "text": "Contract Manufacturing & Packing Contrac",
+     "msg": "\"Contract Manufacturing & Packing Contrac\" goes to \"#\", nowhere",
+     "stop": 5,
+     "crop": "1440-36-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(7)",
+     "text": "Testing & Inspection Services Approved t",
+     "msg": "\"Testing & Inspection Services Approved t\" goes to \"#\", nowhere",
+     "stop": 5,
+     "crop": "1440-37-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(8)",
+     "text": "Organic Seeds & Inputs Certified organic",
+     "msg": "\"Organic Seeds & Inputs Certified organic\" goes to \"#\", nowhere",
+     "stop": 5,
+     "crop": "1440-38-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(9)",
+     "text": "Export Documentation Support Assistance ",
+     "msg": "\"Export Documentation Support Assistance \" goes to \"#\", nowhere",
+     "stop": 5,
+     "crop": "1440-39-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-gray-50.py-7:nth-of-type(8) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(2)",
+     "text": "FARMING PRACTICES Organic Farming Practi",
+     "msg": "\"FARMING PRACTICES Organic Farming Practi\" goes to \"#\", nowhere",
+     "stop": 5,
+     "crop": "1440-40-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-gray-50.py-7:nth-of-type(8) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(3)",
+     "text": "EXPORT REQUIREMENTS International Organi",
+     "msg": "\"EXPORT REQUIREMENTS International Organi\" goes to \"#\", nowhere",
+     "stop": 5,
+     "crop": "1440-41-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-gray-50.py-7:nth-of-type(8) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(4)",
+     "text": "COMPLIANCE Organic Food Regulations & Co",
+     "msg": "\"COMPLIANCE Organic Food Regulations & Co\" goes to \"#\", nowhere",
+     "stop": 6,
+     "crop": "1440-44-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section.bg-gray-50.py-7:nth-of-type(8) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(5)",
+     "text": "BUSINESS Organic Business Opportunities ",
+     "msg": "\"BUSINESS Organic Business Opportunities \" goes to \"#\", nowhere",
+     "stop": 6,
+     "crop": "1440-45-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "section-tile",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(7)",
+     "text": "Organic Certification & Business Service",
+     "shows": "main > section.bg-gray-50.py-7:nth-of-type(8)",
+     "msg": "the section is 727px tall (0.81 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 656px of it and 173px of the next section, its heading \"Learn. Grow. Trade Organic.\" on screen",
+     "stop": 13,
+     "crop": "1440-52-section-tile.jpg",
+     "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb"
+    },
+    {
+     "check": "no-visual",
+     "sev": "WARN",
+     "sel": "main > section.bg-white.py-8:nth-of-type(3)",
+     "text": "Why Partner with Bharat Organic Mart?",
+     "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 2,
+     "crop": "1440-23-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "copy-headings",
+     "sev": "WARN",
+     "sel": "div#homepageListings > div.bg-white.rounded-xl:nth-of-type(1) > div.p-4.flex > h3.text-base.font-bold",
+     "text": "Demo Farmer – Gagan",
+     "msg": "the card title \"Demo Farmer – Gagan\" names no product, part, place or section (13 card titles like it) (and 12 more like it: \"Demo Grower Group – Sari\", \"Demo Contract Farming – \", \"Demo Farmer – Gagan\", \"GROW YOUR BUSINESS & REA\", ...)",
+     "stop": 1,
+     "crop": "1440-20-copy-headings.jpg",
+     "fix": "name the thing in every heading: the product, a part, the place or a section noun"
+    },
+    {
+     "check": "copy-buttons",
+     "sev": "WARN",
+     "sel": "div#auth-buttons > div.hidden.items-center > a.inline-flex.items-center:nth-of-type(1)",
+     "text": "Login",
+     "msg": "\"Login\" does not start with a verb (book, buy, try, start, get, see...) (and 2 more like it: \"Post Requirement\", \"Post a Buy Requirement\")",
+     "stop": 0,
+     "crop": "1440-10-copy-buttons.jpg",
+     "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")"
+    },
+    {
+     "check": "copy-actions",
+     "sev": "WARN",
+     "sel": "div:nth-of-type(1) > div.flex.justify-end > div.flex.items-center > a.inline-flex.items-center:nth-of-type(2)",
+     "text": "Start Selling",
+     "msg": "2 labels for one target /post-listing.html: \"Start Selling\", \"Join Bharat Organic Mart\"",
+     "stop": 0,
+     "crop": "1440-11-copy-actions.jpg",
+     "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+    },
+    {
+     "check": "copy-actions",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the main action \"Post Requirement\" does not read word for word the same in the closing section",
+     "stop": null,
+     "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "div.max-w-7xl.mx-auto > div.flex.flex-col > div > h2.text-2xl.font-bold",
+     "text": "Latest Marketplace Listings",
+     "msg": "h2 headings in 2 sizes, 24px (\"Showcase. Connect. Grow.\") to 30px (x1.25)",
+     "stop": 0,
+     "crop": "1440-12-heading-scale.jpg",
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "div:nth-of-type(1) > div.min-w-0 > div.mb-6 > div.block.whitespace-nowrap:nth-of-type(1)",
+     "text": "India's Trusted Marketplace",
+     "msg": "3 lines of plain text set larger than the section headings (60px against h2 24px)",
+     "stop": 0,
+     "crop": "1440-13-heading-scale.jpg",
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "body-size",
+     "sev": "WARN",
+     "sel": "div.grid.grid-cols-1 > div.grid.grid-cols-1 > div.bg-white.border:nth-of-type(1) > p.text-gray-600.text-sm",
+     "text": "Find organic farmers, growers, FPOs, ICS groups,",
+     "stop": 2,
+     "msg": "4 of 5 paragraphs of running text are set under 16px (14px)",
+     "crop": "1440-24-body-size.jpg",
+     "fix": "set running text at 16px or more"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.relative.overflow-hidden:nth-of-type(1) / main > section.bg-white.py-8:nth-of-type(2)",
+     "text": "",
+     "stop": 0,
+     "msg": "48px between these sections, -44% against the median 85px",
+     "crop": "1440-14-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5) / main > section.relative.bg-gradient-to-br",
+     "text": "",
+     "stop": 4,
+     "msg": "40px between these sections, -53% against the median 85px",
+     "crop": "1440-30-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.relative.bg-gradient-to-br / main > section.bg-white.py-7:nth-of-type(7)",
+     "text": "",
+     "stop": 4,
+     "msg": "42px between these sections, -51% against the median 85px",
+     "crop": "1440-31-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "div#auth-buttons > div.hidden.items-center > a.inline-flex.items-center:nth-of-type(1)",
+     "text": "Login",
+     "msg": "its label sits 22px off-centre (39px of room at the left, 17px at the right) (and 9 more like it: \"View Details\", \"View Details\", \"View Details\", \"View Details\", ...)",
+     "stop": 0,
+     "crop": "1440-15-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
+    },
+    {
+     "check": "stranded-action",
+     "sev": "WARN",
+     "sel": "div:nth-of-type(1) > div.flex.justify-end > div.flex.items-center > a.inline-flex.items-center:nth-of-type(2)",
+     "text": "Start Selling",
+     "msg": "stands 427px across from the nearest text of its block (\"Connecting certified organic f\")",
+     "stop": 0,
+     "crop": "1440-16-stranded-action.jpg",
+     "fix": "put the button under or beside the text it belongs to"
+    },
+    {
+     "check": "one-screen",
+     "sev": "WARN",
+     "sel": "main > section.bg-white.py-8:nth-of-type(2)",
+     "text": "Latest Marketplace Listings",
+     "msg": "5 sections are shorter than the screen, so the next one's heading or picture shows with them: \"Latest Marketplace Listings\" is 706px of the 829px under the nav, and \"Why Partner with Bharat Organi\" shows below it (\"Why Partner with Bha\", \"Explore Organic Prod\", \"Find Organic Partner\")",
+     "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+     "stop": 1,
+     "crop": "1440-21-one-screen.jpg"
+    },
+    {
+     "check": "moment-none",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+     "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+     "stop": null
+    },
+    {
+     "check": "skip-link",
+     "sev": "WARN",
+     "sel": "header.bg-white.py-4 > div.max-w-7xl.mx-auto > div.flex.items-center:nth-of-type(1) > a",
+     "text": "BHARAT ORGANIC MART Logo",
+     "msg": "the first Tab stop is \"BHARAT ORGANIC MART Logo\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+     "stop": null,
+     "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>"
+    },
+    {
+     "check": "page-meta",
+     "sev": "WARN",
+     "sel": "head",
+     "text": "BHARAT ORGANIC MART | India's Organic Supply Marketplace",
+     "msg": "no <meta name=\"description\">: a search result and a shared link show a scrap of the page instead",
+     "stop": null,
+     "fix": "write a <title> \"Name: what it is for whom or where\" and a one-sentence description in other words (starter.html)"
+    },
+    {
+     "check": "share-meta",
+     "sev": "WARN",
+     "sel": "head",
+     "text": "",
+     "msg": "the head lacks og:title, og:description, og:image, twitter:card, theme-color: a shared link shows no picture or title of its own",
+     "stop": null,
+     "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)"
+    },
+    {
+     "check": "hero-screen",
+     "sev": "FAIL",
+     "sel": "main > section.relative.overflow-hidden:nth-of-type(1)",
+     "text": "Verified Organic B2B Marketplace India's",
+     "msg": "the hero ends at 785px on a 900px screen, 115px above the fold: it ends at the fold, 1px either way (SR-1)",
+     "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+     "rule": "SR-1 T1",
+     "crop": "1440-rhythm-01-hero-screen.jpg"
+    },
+    {
+     "check": "hero-screen",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-8:nth-of-type(2)",
+     "text": "Latest Marketplace Listings Verified org",
+     "msg": "115px of the next section shows on the first screen (from 785px on a 900px screen): nothing below the hero shows at load (SR-1)",
+     "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+     "rule": "SR-1 T2"
+    },
+    {
+     "check": "hero-screen",
+     "sev": "FAIL",
+     "sel": "main > section.relative.overflow-hidden:nth-of-type(1)",
+     "text": "Verified Organic B2B Marketplace India's",
+     "msg": "the hero's content is 87px taller than the hero (scrollHeight 708, clientHeight 621): it spills out or scrolls inside it (SR-1)",
+     "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+     "rule": "SR-1 T3"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.bg-gray-100.border-t",
+     "text": "© 2026 BHARAT ORGANIC MART. All rights r",
+     "msg": "the section is 121px tall (0.1 screens), 779px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height",
+     "crop": "1440-rhythm-02-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "main > section.relative.bg-gradient-to-br",
+     "text": "Looking for Organic Products? Tell us wh",
+     "msg": "the section is 280px tall (0.3 screens), 620px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5)",
+     "text": "Find Organic Partners Connect with busin",
+     "msg": "the section is 535px tall (0.6 screens), 365px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 5 more like it: \"Why Partner with Bharat \", \"Explore Organic Products\", \"Latest Marketplace Listi\") (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.bg-gray-100.border-t",
+     "text": "© 2026 BHARAT ORGANIC MART. All rights r",
+     "msg": "the section starts at 5057px, 343px above the screen grid (6 x 900px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-8:nth-of-type(3)",
+     "text": "Why Partner with Bharat Organic Mart? Co",
+     "msg": "the section starts at 1491px, 309px above the screen grid (2 x 900px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "main > section.bg-gray-50.py-7:nth-of-type(4)",
+     "text": "Explore Organic Products Discover organi",
+     "msg": "the section starts at 2097px, 297px below the screen grid (2 x 900px): sections start on whole screens (and 5 more like it: \"Looking for Organic Prod\", \"Learn. Grow. Trade Organ\", \"Verified Organic B2B Mar\") (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5)",
+     "text": "Find Organic Partners Connect with busin",
+     "msg": "the section's content does not fit it: its lowest content ends 495px below its top, past 463px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "main > section.relative.bg-gradient-to-br",
+     "text": "Looking for Organic Products? Tell us wh",
+     "msg": "the section's content does not fit it: its content is 428px taller than the section (scrollHeight 708, clientHeight 280); its lowest content ends 240px below its top, past 208px (the section less 72px of bottom padding) (and 6 more like it: \"Explore Organic Products\", \"Learn. Grow. Trade Organ\", \"Organic Certification & \") (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit"
+    },
+    {
+     "check": "section-air",
+     "sev": "WARN",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5) / main > section.relative.bg-gradient-to-br",
+     "text": "",
+     "msg": "82px of air between the content of these two sections: 128-480px (64-600px WARN) (every gap out of the band at 1440px, top to bottom: 113px after \"Latest Marketplace L\", 111px after \"Why Partner with Bha\", 83px after \"Explore Organic Prod\", 82px after \"Find Organic Partner\", 82px after \"Looking for Organic \", 85px after \"Organic Certificatio\") (SR-3)",
+     "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+     "rule": "SR-3 T-gap",
+     "crop": "1440-rhythm-08-section-air.jpg"
+    },
+    {
+     "check": "section-air",
+     "sev": "WARN",
+     "sel": "main > section.relative.bg-gradient-to-br / main > section.bg-white.py-7:nth-of-type(7)",
+     "text": "",
+     "msg": "82px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+     "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+     "rule": "SR-3 T-gap"
+    },
+    {
+     "check": "section-air",
+     "sev": "WARN",
+     "sel": "main > section.bg-gray-50.py-7:nth-of-type(4) / main > section.bg-white.py-7:nth-of-type(5)",
+     "text": "",
+     "msg": "83px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+     "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+     "rule": "SR-3 T-gap"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-8:nth-of-type(3) > div.max-w-7xl.mx-auto > div.text-center.mb-6 > h2.text-2xl.font-bold",
+     "text": "Why Partner with Bharat Organic Mart?",
+     "msg": "the screen at scroll 900px (stride 1) shows 309px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views",
+     "crop": "1440-rhythm-03-one-section.jpg"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-8:nth-of-type(3)",
+     "text": "Why Partner with Bharat Organic Mart? Co",
+     "msg": "the screen at scroll 1800px (stride 2) shows 297px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "section.bg-gray-50.py-7:nth-of-type(4) > div.max-w-7xl.mx-auto > div.text-center.mb-6 > h2.text-xl.font-bold",
+     "text": "Explore Organic Products",
+     "msg": "the screen at scroll 1491px (the top of section 3) shows 294px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (and 9 more like it: scroll 2787px, scroll 164px, scroll 2700px) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views"
+    },
+    {
+     "check": "one-heading",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > div.relative.bg-gradient-to-br > div.relative.z-10 > h2.text-lg.font-extrabold",
+     "text": "Showcase. Connect. Grow.",
+     "msg": "the section holds 2 h2 headings: one per section, first in its .wrap (SR-5)",
+     "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+     "rule": "SR-5 T1",
+     "crop": "1440-rhythm-04-one-heading.jpg"
+    },
+    {
+     "check": "one-heading",
+     "sev": "FAIL",
+     "sel": "div.max-w-7xl.mx-auto > div.flex.flex-col > div > h2.text-2xl.font-bold",
+     "text": "Latest Marketplace Listings",
+     "msg": "headings of two sections show whole on one screen at 43 of 86 scroll positions (50%; at scroll 0, 50, 100, 150px), here with \"India's Trusted Marketplace\": at most 3% on a desktop (SR-5)",
+     "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+     "rule": "SR-5 T2"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "header.bg-white.py-4",
+     "text": "BHARAT ORGANIC MART INDIA'S ORGANIC SUPP",
+     "msg": "the nav's content runs 104px from the left and 104px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px (one container, equal margins, 2px either way) (SR-6)",
+     "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+     "rule": "SR-6 T1-margins",
+     "crop": "1440-rhythm-05-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "header.bg-white.py-4",
+     "text": "BHARAT ORGANIC MART INDIA'S ORGANIC SUPP",
+     "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "nav#mainNav",
+     "text": "Home Find Organic Partners Farmers & Pro",
+     "msg": "a <nav> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 16 more like it: \"© 2026 BHARAT ORGANIC MA\", \"Verified Organic B2B Mar\", main > section.relative.overflow-hidden:nth-of-type(1) > video.absolute.inset-0) (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "main > section.relative.overflow-hidden:nth-of-type(1) > div.absolute.inset-0",
+     "text": "",
+     "msg": "a box runs 0-1440px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+     "rule": "SR-6 T2-containment"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "main > section.relative.bg-gradient-to-br > div.absolute.inset-0",
+     "text": "",
+     "msg": "a box runs 0-1440px, outside the container lines of section 6 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+     "rule": "SR-6 T2-containment"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(2) > div.relative.bg-gradient-to-br > div.relative.z-10 > h2.text-lg.font-extrabold",
+     "text": "Showcase. Connect. Grow.",
+     "msg": "the h2 starts 889px right of the container's left: every h1 and h2 starts on it, 2px either way (and 22 more like it: x 599, \"Find Organic Partners\", x 578) (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-8:nth-of-type(3) > div.max-w-7xl.mx-auto > div.text-center.mb-6 > h2.text-2xl.font-bold",
+     "text": "Why Partner with Bharat Organic Mart?",
+     "msg": "\"Why Partner with Bharat Organic \" is set centred across 1232px, over half the 1280px container: text that wide is set left (and 14 more like it: \"Explore Organic Products\", \"Find Organic Partners\", \"Looking for Organic Prod\") (SR-6)",
+     "fix": "set the text left (text-align: start)",
+     "rule": "SR-6 T4-alignment"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "main > section.relative.overflow-hidden:nth-of-type(1) > svg.pointer-events-none.absolute",
+     "text": "",
+     "msg": "a <svg> over half the container wide runs 732-1440px, not on the container's lines at 80-1360px (and 4 more like it: main > section.relative.bg-gradient-to-br > svg.pointer-events-none.absolute, main > section.relative.overflow-hidden:nth-of-type(1) > div.absolute.inset-0, main > section.relative.bg-gradient-to-br > div.absolute.inset-0) (SR-6)",
+     "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+     "rule": "SR-6 T6-right-edges"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-8:nth-of-type(3) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > div.grid.grid-cols-1",
+     "text": "DISCOVER ORGANIC GROWERS & PRODUCERS Fin",
+     "msg": "a row of 2 items: its first item starts at 104px, the container's left line at 80px; its last item ends at 917px, the container's right line at 1360px (2px either way) (SR-7)",
+     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+     "rule": "SR-7 T-rows",
+     "crop": "1440-rhythm-06-row-lines.jpg"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "main > section.relative.overflow-hidden:nth-of-type(1) > div.relative.max-w-7xl > div.mt-10.pt-8",
+     "text": "34 OPERATORS LISTED 52 ORGANIC PRODUCTS ",
+     "msg": "a row of 4 items: its first item starts at 104px, the container's left line at 80px; its last item ends at 1336px, the container's right line at 1360px (2px either way) (SR-7)",
+     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+     "rule": "SR-7 T-rows"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "div#homepageListings",
+     "text": "Listing Image Individual Farmers Demo Fa",
+     "msg": "a row of 4 items: its first item starts at 104px, the container's left line at 80px; its last item ends at 1336px, the container's right line at 1360px (2px either way) (and 4 more like it: \"Organic Grains Premium o\", \"Organic Farmers Individu\", \"Organic Certification Su\") (SR-7)",
+     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+     "rule": "SR-7 T-rows"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-8:nth-of-type(3) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1",
+     "text": "DISCOVER ORGANIC GROWERS & PRODUCERS Fin",
+     "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 941, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+     "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+     "rule": "SR-8 T-pair",
+     "crop": "1440-rhythm-07-split-pair.jpg"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-8:nth-of-type(3) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1",
+     "text": "DISCOVER ORGANIC GROWERS & PRODUCERS Fin",
+     "msg": "the split does not run edge to edge on the container: its left column starts at 104px, the container's left at 80px; its right column ends at 1336px, the container's right at 1360px (SR-8)",
+     "fix": "run the split from the container's left line to its right line",
+     "rule": "SR-8 T-edges"
+    }
+   ],
+   "glAsked": 0
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "screens": 18,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "cut-text",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > div.min-w-0 > div.mb-6 > div.block.whitespace-nowrap:nth-of-type(1)",
+     "text": "India's Trusted Marketplace",
+     "msg": "cut 85px by the right edge of the screen",
+     "stop": 0,
+     "crop": "390-01-cut-text.jpg",
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "cut-text",
+     "sev": "FAIL",
+     "sel": "div.min-w-0 > div.mb-6 > div.block.whitespace-nowrap:nth-of-type(2) > span.text-green-300",
+     "text": "Certified Organic Trade",
+     "msg": "cut 66px at the right by the overflow of main > section.relative.overflow-hidden:nth-of-type(1)",
+     "stop": 0,
+     "crop": "390-02-cut-text.jpg",
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "cut-text",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > div.flex.justify-end > div.flex.items-center > a.inline-flex.items-center:nth-of-type(1)",
+     "text": "Post Requirement",
+     "msg": "cut 84px at the left by the overflow of main > section.relative.overflow-hidden:nth-of-type(1)",
+     "stop": 0,
+     "crop": "390-03-cut-text.jpg",
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-8:nth-of-type(2)",
+     "text": "Latest Marketplace Listings",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 2,
+     "crop": "390-18-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5)",
+     "text": "Find Organic Partners",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 10,
+     "crop": "390-24-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(7)",
+     "text": "Organic Certification & Business Services",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 13,
+     "crop": "390-29-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "div#homepageListings",
+     "text": "Listing Image INDIVIDUAL FARMERS Demo Farmer – G",
+     "msg": "8 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 1,
+     "crop": "390-09-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "section.bg-white.py-8:nth-of-type(3) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1 > div.grid.grid-cols-1",
+     "text": "DISCOVER ORGANIC GROWERS & PRODUCERS Find organi",
+     "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 4,
+     "crop": "390-19-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1",
+     "text": "Organic Farmers Individual certified organic far",
+     "msg": "8 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 10,
+     "crop": "390-25-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "main > section.bg-white.py-7:nth-of-type(7) > div.max-w-7xl.mx-auto > div.grid.grid-cols-1",
+     "text": "Organic Certification Support Guidance and resou",
+     "msg": "9 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 12,
+     "crop": "390-27-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "div:nth-of-type(1) > div.flex.justify-end > div.flex.items-center > a.inline-flex.items-center:nth-of-type(2)",
+     "text": "Start Selling",
+     "stop": 0,
+     "msg": "one button style (pill, fill #ffffff) in 3 heights: 32, 48, 56px (\"Start Selling\" 56px, \"Join Bharat Organic Mart\" 32px)",
+     "crop": "390-04-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "main > section.bg-gray-50.py-7:nth-of-type(8)",
+     "text": "Learn. Grow. Trade Organic.",
+     "msg": "the last section before the footer ends with no button",
+     "stop": 15,
+     "crop": "390-30-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "div.max-w-7xl.mx-auto > div.flex.flex-col > div > h2.text-2xl.font-bold",
+     "text": "Latest Marketplace Listings",
+     "msg": "an h2 at 24px, as large as the h1 (24px) or larger (and 1 more like it: \"Why Partner with Bharat \")",
+     "stop": 1,
+     "crop": "390-10-heading-scale.jpg",
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "div.max-w-7xl.mx-auto > div.flex.flex-col > div > h2.text-2xl.font-bold",
+     "text": "Latest Marketplace Listings",
+     "msg": "h2 headings in 3 sizes, 18px (\"Showcase. Connect. Grow.\") to 24px (x1.33)",
+     "stop": 1,
+     "crop": "390-11-heading-scale.jpg",
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "div#statOperators",
+     "text": "34",
+     "msg": "the figure \"34\" is set at 36px, larger than the h1 (24px) (and 1 more like it: \"52\")",
+     "fix": "set figures below the h1: a stat reads as data, not as the headline",
+     "stop": 0,
+     "crop": "390-05-heading-scale.jpg"
+    },
+    {
+     "check": "contrast",
+     "sev": "FAIL",
+     "sel": "div.relative.max-w-7xl > div.mt-10.pt-8 > div.text-center:nth-of-type(2) > div.mt-2.text-xs",
+     "text": "ORGANIC PRODUCTS",
+     "stop": 0,
+     "msg": "body text over a effect reads at 4.2:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"STATES COVERED\", \"CERTIFICATION PROGRAMS\")",
+     "crop": "390-06-contrast.jpg",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#homepageListings > div.bg-white.rounded-xl:nth-of-type(1) > div.h-35.bg-gray-100",
+     "text": "Listing Image",
+     "stop": 1,
+     "msg": "a caption, label or muted line in #9ca3af on #f3f4f6 reads 2.31:1 (needs 4.5:1); 8 like it, like \"Listing Image\", \"Listing Image\", \"Listing Image\"",
+     "crop": "390-12-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "footer.bg-gray-100.border-t > div.max-w-7xl.mx-auto > p",
+     "text": "© 2026 BHARAT ORGANIC MART. All rights reserved.",
+     "stop": 17,
+     "msg": "a caption, label or muted line in #6b7280 on #f3f4f6 reads 4.39:1 (needs 4.5:1)",
+     "crop": "390-31-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.bg-white.px-6 > button.text-gray-700.ml-2",
+     "text": "",
+     "msg": "a 18x28px tap target: under the 44px a phone needs",
+     "stop": 0,
+     "crop": "390-07-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "section.bg-white.py-8:nth-of-type(2) > div.max-w-7xl.mx-auto > div.flex.flex-col > a.text-sm.font-bold",
+     "text": "View All",
+     "msg": "a 71x20px tap target: under the 44px a phone needs",
+     "stop": 1,
+     "crop": "390-13-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.bg-white.rounded-xl:nth-of-type(1) > div.p-4.flex > div.mt-auto.pt-3 > a.inline-flex.items-center",
+     "text": "View Details",
+     "msg": "a 153x40px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+     "stop": 1,
+     "crop": "390-14-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div:nth-of-type(2) > div.relative.bg-gradient-to-br > div.relative.z-10 > a.inline-flex.items-center",
+     "text": "Join Bharat Organic Mart",
+     "msg": "a 191x32px tap target: under the 44px a phone needs",
+     "stop": 5,
+     "crop": "390-21-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "section.bg-gray-50.py-7:nth-of-type(4) > div.max-w-7xl.mx-auto > div.text-center.mt-6 > a.inline-flex.items-center",
+     "text": "View All Categories",
+     "msg": "a 149x20px tap target: under the 44px a phone needs",
+     "stop": 9,
+     "crop": "390-23-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "no-visual",
+     "sev": "WARN",
+     "sel": "main > section.bg-white.py-8:nth-of-type(3)",
+     "text": "Why Partner with Bharat Organic Mart?",
+     "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 5,
+     "crop": "390-22-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "div:nth-of-type(1) > div.min-w-0 > div.mb-6 > div.block.whitespace-nowrap:nth-of-type(1)",
+     "text": "India's Trusted Marketplace",
+     "msg": "3 lines of plain text set larger than the section headings (36px against h2 20px)",
+     "stop": 0,
+     "crop": "390-08-heading-scale.jpg",
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "body-size",
+     "sev": "WARN",
+     "sel": "div.grid.grid-cols-1 > div.grid.grid-cols-1 > div.bg-white.border:nth-of-type(1) > p.text-gray-600.text-sm",
+     "text": "Find organic farmers, growers, FPOs, ICS groups,",
+     "stop": 4,
+     "msg": "5 of 5 paragraphs of running text are set under 16px (14px)",
+     "crop": "390-20-body-size.jpg",
+     "fix": "set running text at 16px or more"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.relative.overflow-hidden:nth-of-type(1) / main > section.bg-white.py-8:nth-of-type(2)",
+     "text": "",
+     "stop": 1,
+     "msg": "34px between these sections, -44% against the median 61px",
+     "crop": "390-15-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.bg-white.py-7:nth-of-type(5) / main > section.relative.bg-gradient-to-br",
+     "text": "",
+     "stop": 11,
+     "msg": "28px between these sections, -54% against the median 61px",
+     "crop": "390-26-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.relative.bg-gradient-to-br / main > section.bg-white.py-7:nth-of-type(7)",
+     "text": "",
+     "stop": 12,
+     "msg": "30px between these sections, -51% against the median 61px",
+     "crop": "390-28-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.bg-gray-50.py-7:nth-of-type(8) / footer.bg-gray-100.border-t",
+     "text": "",
+     "stop": 17,
+     "msg": "83px between these sections, +36% against the median 61px",
+     "crop": "390-32-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "div.bg-white.rounded-xl:nth-of-type(1) > div.p-4.flex > div.mt-auto.pt-3 > a.inline-flex.items-center",
+     "text": "View Details",
+     "msg": "its label sits 20px off-centre (24px of room at the left, 44px at the right) (and 8 more like it: \"View Details\", \"View Details\", \"View Details\", \"View Details\", ...)",
+     "stop": 1,
+     "crop": "390-16-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
+    },
+    {
+     "check": "visual-caption",
+     "sev": "WARN",
+     "sel": "div.max-w-7xl.mx-auto > div.flex.flex-col > div > p.text-gray-500.text-sm",
+     "text": "Verified organic suppliers and producers",
+     "msg": "a muted 14px line of 1 row sits 32px under the drawing (svg): it reads as a caption: \"Verified organic suppliers and producers\"; no caption or description under any image, render or visual (house rule)",
+     "stop": 1,
+     "crop": "390-17-visual-caption.jpg",
+     "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line"
+    }
+   ],
+   "glAsked": 0
+  }
+ ],
+ "notChecked": [
+  "scroll-linked (stepping)",
+  "scroll-reveal (the reveal walk; IntersectionObserver reveals are read)",
+  "hover-spill",
+  "hidden-visual",
+  "loop-pause",
+  "forms",
+  "reduced-motion",
+  "the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion)",
+  "hover-move"
+ ],
+ "shaders": 0,
+ "hidden": {
+  "screens": 21,
+  "quick": true
+ },
+ "sweep": {
+  "widths": [
+   1280,
+   1152,
+   1024,
+   896,
+   768
+  ],
+  "errors": [],
+  "findings": [
+   {
+    "check": "nav",
+    "sev": "FAIL",
+    "sel": "header.bg-white.py-4 > div.max-w-7xl.mx-auto > div.w-full.text-center > a",
+    "text": "BHARAT ORGANIC MART",
+    "msg": "nav link wraps to a second line",
+    "width": 768,
+    "crop": "sweep-768-01-nav.jpg",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+   }
+  ]
+ },
+ "narrow": {
+  "width": 320,
+  "height": 640,
+  "errors": [],
+  "findings": [
+   {
+    "check": "fold-cut",
+    "sev": "WARN",
+    "sel": "div:nth-of-type(1) > div.flex.justify-end > div.flex.items-center > a.inline-flex.items-center:nth-of-type(1)",
+    "text": "Post Requirement",
+    "msg": "the hero's button \"Post Requirement\" is cut by the bottom of the first screen (20px of its 56px below the fold)",
+    "crop": "narrow-320-01-fold-cut.jpg",
+    "width": 320,
+    "fix": "size the hero so the heading ends above the fold, or starts below it"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div.bg-white.px-6 > button.text-gray-700.ml-2",
+    "text": "",
+    "msg": "a 18x28px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-02-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "section.bg-white.py-8:nth-of-type(2) > div.max-w-7xl.mx-auto > div.flex.flex-col > a.text-sm.font-bold",
+    "text": "View All",
+    "msg": "a 71x20px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-03-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div.bg-white.rounded-xl:nth-of-type(1) > div.p-4.flex > div.mt-auto.pt-3 > a.inline-flex.items-center",
+    "text": "View Details",
+    "msg": "a 153x40px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "crop": "narrow-320-04-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div:nth-of-type(2) > div.relative.bg-gradient-to-br > div.relative.z-10 > a.inline-flex.items-center",
+    "text": "Join Bharat Organic Mart",
+    "msg": "a 191x32px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-05-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "section.bg-gray-50.py-7:nth-of-type(4) > div.max-w-7xl.mx-auto > div.text-center.mt-6 > a.inline-flex.items-center",
+    "text": "View All Categories",
+    "msg": "a 149x20px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-06-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "collide",
+    "sev": "FAIL",
+    "sel": "div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(1) > div.p-3.flex > p.text-gray-600.mb-2",
+    "text": "Complete step-by-step guide to NPOP, PGS-India c",
+    "msg": "the words \"Complete step-by-step guide to N\" lie over \"Read More\": two lines in one place",
+    "width": 320,
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)"
+   },
+   {
+    "check": "collide",
+    "sev": "FAIL",
+    "sel": "div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(2) > div.p-3.flex > p.text-gray-600.mb-2",
+    "text": "Natural cultivation methods, soil health managem",
+    "msg": "the words \"Natural cultivation methods, soi\" lie over \"Read More\": two lines in one place",
+    "width": 320,
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)"
+   },
+   {
+    "check": "collide",
+    "sev": "FAIL",
+    "sel": "div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(3) > div.p-3.flex > p.text-gray-600.mb-2",
+    "text": "Understanding USDA-NOP, EU Organic, COR and othe",
+    "msg": "the words \"Understanding USDA-NOP, EU Organ\" lie over \"Read More\": two lines in one place",
+    "width": 320,
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)"
+   },
+   {
+    "check": "collide",
+    "sev": "FAIL",
+    "sel": "div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(4) > div.p-3.flex > p.text-gray-600.mb-2",
+    "text": "FSSAI organic regulations, labeling requirements",
+    "msg": "the words \"FSSAI organic regulations, label\" lie over \"Read More\": two lines in one place",
+    "width": 320,
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)"
+   },
+   {
+    "check": "collide",
+    "sev": "FAIL",
+    "sel": "div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(5) > div.p-3.flex > p.text-gray-600.mb-2",
+    "text": "Market trends, government schemes, funding oppor",
+    "msg": "the words \"Market trends, government scheme\" lie over \"Read More\": two lines in one place",
+    "width": 320,
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)"
+   },
+   {
+    "check": "collide",
+    "sev": "FAIL",
+    "sel": "div.grid.grid-cols-1 > a.group.bg-white:nth-of-type(6) > div.p-3.flex > p.text-gray-600.mb-2",
+    "text": "Directory of APEDA-accredited certification bodi",
+    "msg": "the words \"Directory of APEDA-accredited ce\" lie over \"Read More\": two lines in one place",
+    "width": 320,
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)"
+   }
+  ]
+ },
+ "counts": {
+  "FAIL": 111,
+  "WARN": 41
+ },
+ "checks": {
+  "assets": "PASS",
+  "shader-lint": "PASS",
+  "gl-fallback": "PASS",
+  "empty-visual": "PASS",
+  "hero-fill": "FAIL",
+  "flush": "PASS",
+  "placeholder": "PASS",
+  "sample-label": "PASS",
+  "caption": "PASS",
+  "credit-wall": "PASS",
+  "nav": "FAIL",
+  "nav-covers": "PASS",
+  "spill": "PASS",
+  "off-viewport": "PASS",
+  "fold-card": "PASS",
+  "hover-spill": "not checked",
+  "overlap-text": "PASS",
+  "collide": "FAIL",
+  "tap-size": "WARN",
+  "row-gap": "FAIL",
+  "cut-text": "FAIL",
+  "fold-cut": "WARN",
+  "marquee": "PASS",
+  "scroll-linked": "not checked",
+  "scroll-reveal": "not checked",
+  "pinned": "PASS",
+  "loop-pause": "not checked",
+  "reduced-motion": "not checked",
+  "hidden-content": "PASS",
+  "webgl": "PASS",
+  "no-visual": "FAIL",
+  "text-only": "PASS",
+  "card-visual": "FAIL",
+  "hidden-visual": "not checked",
+  "card-family": "PASS",
+  "card-layout": "PASS",
+  "nesting": "PASS",
+  "effect-repeat": "PASS",
+  "ui-fit": "PASS",
+  "ui-centre": "PASS",
+  "dark-ground": "PASS",
+  "button-styles": "FAIL",
+  "button-shape": "PASS",
+  "same-action": "PASS",
+  "button-picture": "PASS",
+  "cta": "FAIL",
+  "pricing-tiers": "PASS",
+  "copy-headline": "PASS",
+  "copy-fact": "PASS",
+  "copy-headings": "WARN",
+  "copy-buttons": "WARN",
+  "copy-actions": "WARN",
+  "heading-scale": "FAIL",
+  "stagger": "PASS",
+  "top-stagger": "PASS",
+  "off-grid": "PASS",
+  "col-edge": "PASS",
+  "right-edge": "PASS",
+  "centre-axis": "PASS",
+  "tilt": "PASS",
+  "contrast": "FAIL",
+  "text-contrast": "FAIL",
+  "body-size": "WARN",
+  "busy-ground": "PASS",
+  "section-gaps": "WARN",
+  "proximity": "PASS",
+  "hole": "PASS",
+  "links": "FAIL",
+  "forms": "not checked",
+  "photo-upscale": "PASS",
+  "photo-set": "PASS",
+  "photo-credit": "PASS",
+  "nav-family": "PASS",
+  "nav-labels": "PASS",
+  "link-styles": "PASS",
+  "heading-align": "PASS",
+  "label-centre": "WARN",
+  "fake-button": "PASS",
+  "stranded-action": "WARN",
+  "orphan": "PASS",
+  "unit-break": "PASS",
+  "tab-wrap": "PASS",
+  "effects-fit": "PASS",
+  "fade-cut": "PASS",
+  "photo-weight": "PASS",
+  "copy-length": "PASS",
+  "nav-current": "PASS",
+  "progress-bar": "PASS",
+  "photo-repeat": "PASS",
+  "button-contrast": "PASS",
+  "photo-print": "PASS",
+  "grounds": "PASS",
+  "split-align": "PASS",
+  "fact-agree": "PASS",
+  "fold-action": "PASS",
+  "action-count": "PASS",
+  "one-screen": "WARN",
+  "hover": "not checked",
+  "hover-move": "not checked",
+  "product-shown": "PASS",
+  "same-object": "PASS",
+  "font-load": "PASS",
+  "visual-caption": "WARN",
+  "visual-empty": "PASS",
+  "effect-kind": "PASS",
+  "hero-enter": "PASS",
+  "moment-none": "WARN",
+  "street-number": "PASS",
+  "postcode": "PASS",
+  "coordinates": "PASS",
+  "company-number": "PASS",
+  "phone-number": "PASS",
+  "hero-screen": "FAIL",
+  "section-height": "FAIL",
+  "section-air": "WARN",
+  "one-section": "FAIL",
+  "one-heading": "FAIL",
+  "container-edges": "FAIL",
+  "row-lines": "FAIL",
+  "split-pair": "FAIL",
+  "motion-layer": "PASS",
+  "count-text": "PASS",
+  "loop-cycle": "PASS",
+  "section-tile": "FAIL",
+  "empty-area": "PASS",
+  "a11y-name": "PASS",
+  "img-alt": "PASS",
+  "field-label": "PASS",
+  "heading-order": "PASS",
+  "tabindex": "PASS",
+  "focus-ring": "PASS",
+  "focus-visible": "PASS",
+  "focus-hidden": "PASS",
+  "skip-link": "WARN",
+  "menu-toggle": "PASS",
+  "lang": "PASS",
+  "page-meta": "WARN",
+  "share-meta": "WARN",
+  "action-repeat": "PASS",
+  "map-link": "PASS",
+  "open-now": "PASS",
+  "assumed": "PASS",
+  "run-on": "PASS",
+  "form-fields": "PASS",
+  "form-send": "PASS"
+ }
+}

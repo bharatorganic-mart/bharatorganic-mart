@@ -76,13 +76,11 @@ const ROLE_NAV = {
     { label: 'Certification & Documents', href: 'farmer-dashboard.html#certification', icon: 'fas fa-certificate', roles: ['farmer', 'farmer_group', 'fpo', 'ics_group'] }
   ],
   supplier: [
+    { label: 'My Supplier Dashboard', href: 'supplier-dashboard.html', icon: 'fas fa-tachometer-alt', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
     { label: 'My Business Profile', href: 'supplier-profile.html', icon: 'fas fa-user-tie', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
-    { label: 'My Product Listings', href: 'supplier-dashboard.html#my-listings', icon: 'fas fa-list', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
-    { label: 'Add New Listing', href: 'post-listing.html', icon: 'fas fa-plus', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
-    { label: 'Buyer Enquiries / Leads', href: 'supplier-dashboard.html#enquiries', icon: 'fas fa-inbox', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
-    { label: 'Quotations / Responses', href: 'supplier-dashboard.html#quotations', icon: 'fas fa-file-invoice', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
-    { label: 'Saved Buyers', href: 'supplier-dashboard.html#saved-buyers', icon: 'fas fa-heart', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
-    { label: 'Certification & Documents', href: 'supplier-profile.html#certification', icon: 'fas fa-certificate', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] }
+    { label: 'My Products / Listings', href: 'supplier-dashboard.html#my-listings', icon: 'fas fa-list', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
+    { label: 'Buyer Requirements', href: 'supplier-dashboard.html#buyer-requirements', icon: 'fas fa-search', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] },
+    { label: 'Certification & Documents', href: 'supplier-profile.html#panelCertification', icon: 'fas fa-certificate', roles: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'] }
   ],
   buyer: [
     { label: 'My Buyer Profile', href: 'buyer-profile.html', icon: 'fas fa-user-tie', roles: ['buyer', 'importer'] },
@@ -163,6 +161,9 @@ const ROLE_NAV = {
     { label: 'Supplier Enquiries', href: 'buyer-dashboard.html#enquiries', icon: 'fas fa-search', roles: ['importer', 'buyer'] },
     { label: 'Saved Suppliers', href: 'buyer-dashboard.html#saved', icon: 'fas fa-heart', roles: ['importer', 'buyer'] },
     { label: 'Quotations / Responses', href: 'buyer-dashboard.html#quotations', icon: 'fas fa-file-invoice', roles: ['importer', 'buyer'] },
+  ],
+  operator: [
+    { label: 'My Enquiries', href: 'supplier-dashboard.html#enquiries', icon: 'fas fa-envelope', roles: ['operator'] }
   ]
 };
 
@@ -265,12 +266,16 @@ async function isAdmin() {
 
   const { data, error } = await sb
     .from('admin_users')
-    .select('role')
+    .select('role, is_active')
     .eq('id', user.id)
     .maybeSingle();
 
   if (error && error.code !== 'PGRST116') throw error;
-  return !!data;
+
+  // Explicit role validation - only active admin/super_admin are admins
+  if (!data) return false;
+  if (!data.is_active) return false;
+  return data.role === 'admin' || data.role === 'super_admin';
 }
 
 /* ------------------------------------------------------------------ *
@@ -302,8 +307,30 @@ async function requireAuth({ roles = null, loginPage = 'login.html' } = {}) {
     return null;
   }
 
-  const profile = await getProfile().catch(() => null);
-  const role = profile?.role || session.user.user_metadata?.role || 'operator';
+  let profile;
+  try {
+    profile = await getProfile();
+  } catch (error) {
+    // Network/server error - deny access but do NOT redirect for transient failures
+    // Log error and show access denied message instead of redirecting
+    console.error('[requireAuth] Profile fetch failed:', error);
+    document.body.innerHTML = `
+      <div style="max-width:420px;margin:80px auto;padding:32px;text-align:center;font-family:sans-serif">
+        <h1 style="font-size:24px;font-weight:700">Service temporarily unavailable</h1>
+        <p style="margin-top:8px;color:#666">Unable to verify your account permissions. Please try again in a moment.</p>
+        <button onclick="window.location.reload()" style="margin-top:16px;padding:8px 16px;background:#2D5A27;color:white;border:none;border-radius:4px;cursor:pointer">Retry</button>
+      </div>`;
+    return null;
+  }
+
+  if (!profile) {
+    // Profile not found (PGRST116) - fail closed with redirect
+    console.warn('[requireAuth] Profile not found for user:', session.user.id);
+    window.location.replace(loginPage + '?next=' + encodeURIComponent(window.location.pathname) + '&error=profile_not_found');
+    return null;
+  }
+
+  const role = profile.role; // Authoritative role from verified profile only
 
   if (roles && !roles.includes(role)) {
     document.body.innerHTML = `
@@ -336,8 +363,8 @@ class AuthHeaderManager {
     if (this.initialized) return;
     this.initialized = true;
 
-    // Show loading state initially
-    this.showLoadingState();
+    // Do NOT call showLoadingState() immediately — it wipes existing HTML.
+    // If the header already has buttons, keep them until the session check returns.
 
     // Initialize session
     await this.initSession();
@@ -379,7 +406,7 @@ class AuthHeaderManager {
   }
 
   handleAuthChange(event, session) {
-    if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+    if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') {
       this.currentUser = session?.user || null;
       if (session?.user) {
         this.getProfile(session.user.id).then(profile => {
@@ -424,18 +451,24 @@ class AuthHeaderManager {
   }
 
   getAccountType() {
-    if (!this.currentProfile) {
-      // Check both account_type and role in user metadata
-      return this.currentUser?.user_metadata?.account_type
-        || this.currentUser?.user_metadata?.role
-        || 'buyer'; // Default to buyer instead of operator for better fallback
+    // If profile is still loading, return neutral 'operator' to avoid
+    // stealing the supplier/buyer navigation before role is verified.
+    if (!this.currentProfile && !this.currentUser) {
+      console.warn('[AuthHeaderManager] Account type not yet verified — profile still loading.');
+      return 'operator';
     }
-    // Check profile fields in order of reliability
-    return this.currentProfile.account_type
-      || this.currentProfile.role
-      || this.currentUser?.user_metadata?.account_type
+
+    if (this.currentProfile) {
+      // Profile is the most reliable source of the account type
+      return this.currentProfile.account_type
+        || this.currentProfile.role
+        || 'operator';
+    }
+
+    // Fall back to user metadata when profile is not available yet
+    return this.currentUser?.user_metadata?.account_type
       || this.currentUser?.user_metadata?.role
-      || 'buyer';
+      || 'operator';
   }
 
   getProfileCompletion() {
@@ -447,9 +480,46 @@ class AuthHeaderManager {
 
   buildDropdownItems() {
     const role = this.getAccountType();
-    const navItems = ROLE_NAV[role] || ROLE_NAV.operator;
-    const items = navItems.filter(item => item.roles.includes(this.getAccountType()) || item.roles.includes('all'));
+    const navItems = ROLE_NAV[role];
 
+    // If no navigation for this specific role, try operator fallback
+    // but only if we have a user (not during initial loading)
+    let items = [];
+    if (navItems) {
+      items = navItems;
+    } else if (this.currentUser && role === 'operator') {
+      items = ROLE_NAV.operator || [];
+    }
+
+    if (!navItems && this.currentUser) {
+      console.warn('[AuthHeaderManager] No navigation defined for role:', role);
+    }
+
+    // Build allowed roles map per role type
+    const allowedRolesMap = {
+      supplier: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter'],
+      buyer: ['buyer', 'importer'],
+      operator: ['supplier', 'processor', 'processor_manufacturer', 'trader', 'exporter']
+    };
+
+    const allowedRoles = allowedRolesMap[role] || [];
+
+    const itemsFiltered = items.filter(item => {
+      const itemAllowedRoles = item.roles || [];
+      return itemAllowedRoles.includes(this.getAccountType()) ||
+        itemAllowedRoles.includes('all') ||
+        (allowedRoles.includes(this.getAccountType()));
+    });
+
+    // If we have no items but have a user, show a minimal diagnostic
+    if (!itemsFiltered.length && this.currentUser) {
+      console.debug('[AuthHeaderManager] No matching navigation items for role:', role);
+    }
+
+    return itemsFiltered;
+  }
+
+  buildDropdownHtml(items) {
     const profileCompletion = this.getProfileCompletion();
 
     return `
@@ -500,8 +570,11 @@ class AuthHeaderManager {
     const authContainer = document.getElementById('auth-buttons');
     if (!authContainer) return;
 
+    const isLoginPage = window.location.pathname.endsWith('login.html');
+
     if (this.currentUser) {
-      const dropdownHtml = this.buildDropdownItems();
+      const items = this.buildDropdownItems();
+      const dropdownHtml = this.buildDropdownHtml(items);
       authContainer.innerHTML = `
         <div class="hidden md:flex items-center justify-end gap-3 w-1/4" id="auth-buttons">
           <div class="relative" id="user-menu">
@@ -510,7 +583,7 @@ class AuthHeaderManager {
               <span class="font-medium text-gray-900 truncate max-w-[160px]">${this.getUserDisplayName()}</span>
               <i class="fas fa-chevron-down text-xs text-gray-400"></i>
             </button>
-            ${this.buildDropdownItems()}
+            ${dropdownHtml}
           </div>
         </div>
         <div class="md:hidden flex items-center gap-2">
@@ -520,7 +593,7 @@ class AuthHeaderManager {
               <span class="font-medium text-gray-900 truncate max-w-[100px]">${this.getUserDisplayName()}</span>
               <i class="fas fa-chevron-down text-xs text-gray-400"></i>
             </button>
-            ${this.buildDropdownItems()}
+            ${dropdownHtml}
           </div>
         </div>
       `;
@@ -528,17 +601,21 @@ class AuthHeaderManager {
     } else {
       authContainer.innerHTML = `
         <div class="hidden md:flex items-center justify-end gap-3 w-1/4 min-w-[280px]">
+          ${isLoginPage ? '' : `
           <a href="login.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-gray-700 bg-gray-100 border border-gray-200 hover:bg-gray-200 transition whitespace-nowrap flex-shrink-0">
             <i class="fas fa-sign-in-alt"></i> Login
           </a>
+          `}
           <a href="login.html?tab=register" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-white bg-[#8B4513] border border-[#8B4513] hover:bg-[#7a3d11] transition whitespace-nowrap flex-shrink-0">
             Join Free
           </a>
         </div>
         <div class="md:hidden flex items-center gap-2">
+          ${isLoginPage ? '' : `
           <a href="login.html" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-gray-700 bg-gray-100 border border-gray-200 transition whitespace-nowrap flex-shrink-0">
             <i class="fas fa-sign-in-alt"></i> Login
           </a>
+          `}
           <a href="login.html?tab=register" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-white bg-[#8B4513] border border-[#8B4513] transition whitespace-nowrap flex-shrink-0">
             Join Free
           </a>
@@ -624,8 +701,10 @@ class AuthHeaderManager {
 let headerManager = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
+  console.log('[AuthHeaderManager] DOMContentLoaded - initializing...');
   headerManager = new AuthHeaderManager();
   await headerManager.init();
+  console.log('[AuthHeaderManager] Initialized. Current user:', headerManager.currentUser?.email);
 });
 
 /* Expose for pages that need it */

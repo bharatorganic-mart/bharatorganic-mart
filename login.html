@@ -516,15 +516,25 @@
                 }
             });
 
-            // Already logged in? Go to dashboard (unless mode=reset)
-            if (mode !== 'reset') {
-                const session = await BOMAuth.session();
-                if (session) {
-                    window.location.replace(BOMAuth.dashboardForRole(
-                        session.user?.user_metadata?.role || 'operator'
-                    ));
-                    return; // Don't set tab if redirecting
-                }
+            // Always render the login page. If the user already has a session,
+            // show a note so they can log out / switch accounts instead of being
+            // silently bounced to a dashboard (fixes: clicking Login used to
+            // redirect straight to the supplier dashboard instead of login.html).
+            const session = await BOMAuth.session();
+            if (session && mode !== 'reset') {
+                const role = session.user?.user_metadata?.role || 'operator';
+                const note = document.createElement('div');
+                note.className = 'bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 text-center';
+                note.innerHTML = `
+                    <p class="text-sm text-amber-800 mb-2">
+                        You're already signed in as <span class="font-semibold capitalize">${(session.user.email || '').split('@')[0] || 'User'}</span> (<span class="font-semibold">${BOMAuth.getRoleLabel(role)}</span>).
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2 justify-center sm:justify-end">
+                        <button onclick="BOMAuth.signOut().then(() => location.reload())" class="text-sm text-red-600 hover:underline px-3">Log out</button>
+                        <a href="${BOMAuth.dashboardForRole(role)}" class="text-sm text-organic font-medium hover:underline px-3">Go to dashboard</a>
+                    </div>
+                `;
+                document.querySelector('.bg-white.rounded-2xl').prepend(note);
             }
         })();
 

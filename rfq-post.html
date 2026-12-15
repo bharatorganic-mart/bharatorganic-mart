@@ -314,6 +314,8 @@
                 const rfqRef = refSuffix ? ('BOM-RFQ-' + refSuffix) : inserted.id;
                 showAlert('✅ Your requirement has been posted! Reference: ' + rfqRef + '. Verified suppliers will contact you shortly.', 'success');
                 form.reset();
+                // Take the buyer straight to their dashboard where this RFQ shows in recent activity
+                setTimeout(() => { window.location.href = 'buyer-dashboard.html'; }, 1500);
             } catch (err) {
                 console.error('RFQ error:', err);
                 showAlert('Failed to post requirement: ' + (err.message || 'Unknown error'), 'error');

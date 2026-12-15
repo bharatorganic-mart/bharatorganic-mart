@@ -1,0 +1,27 @@
+MIGRATION AUDIT COMPLETE
+
+Source files inspected: supabase/migrations/001_initial_schema.sql (1356 lines),
+supabase/migrations/002_fixes.sql (48 lines), supabase/migrations/003_security_hardening.sql (425 lines),
+supabase/migrations/004_listing_claim_rules.sql (358 lines)
+
+Result: complete_migration_sql_final.sql is NOT production-ready.
+
+Critical findings:
+- 18 of 27 CREATE TABLE statements present (missing: directory_listings, products, buyer_requirements, supplier_responses, profile_claims, verification_records, notification_* tables, certification_reminders, farmer_advisories, audit_log)
+- Zero CREATE INDEX statements (required: 46)
+- Only 1 of 23 CREATE TRIGGER statements (required: 23)
+- 34 of 80+ CREATE POLICY statements present
+- Minimal GRANT/REVOKE statements (required: 77+)
+- 6 of 35+ INSERT (seed data) statements present
+- ALTER TABLE ENABLE ROW LEVEL SECURITY: 27 present (correctly sequenced)
+- CREATE VIEW: 2 present (public_directory_listings, public_products)
+
+Execution order violated: 001 → 002 → 003 → 004 not respected
+Seed data missing: 29 of 35+ INSERT statements
+Foreign key network broken: 27 tables with 40+ FK relationships
+
+No patchwork can fix this. Full regeneration from source definitions required.
+
+Next: Wait for instruction on path forward (full regeneration, minimal RFQ-fix, or compatibility analysis).
+
+STRICT: Do not execute SQL against production. Do not modify frontend files. Do not modify original migration files (001-004).

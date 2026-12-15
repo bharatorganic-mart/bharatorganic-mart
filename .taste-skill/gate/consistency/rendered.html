@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHARAT ORGANIC MART | India's Organic Supply Marketplace</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --organic-green: #2D5A27; --grey-green: #6B7280; }
+        .bg-organic { background-color: var(--organic-green); }
+        .text-organic { color: var(--organic-green); }
+        .border-organic { border-color: var(--organic-green); }
+
+        /* THE DEFINITIVE MEGA MENU SOLUTION:
+         * 1. Nav container is relative.
+         * 2. Mega menu spans exactly 100% of the viewport width (100vw), anchored to the left of the screen (left: 0).
+         * 3. Inside the mega menu, a centered container (max-w-7xl mx-auto px-6) aligns columns perfectly with the rest of the site header and hero.
+         */
+        body { overflow-x: hidden; }
+        nav { position: relative; }
+
+        .mega-menu {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: calc(100% - 1px);
+            width: 100vw;
+            max-width: 100%;
+            box-sizing: border-box;
+            background: white;
+            border-bottom: 4px solid var(--organic-green);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding-top: 15px;
+            padding-bottom: 30px;
+        }
+
+        /* Active-state highlight is driven by JS via the 'is-open' class */
+        .group.is-open > button {
+            color: var(--organic-green) !important;
+            border-bottom-color: var(--organic-green) !important;
+        }
+
+        .group:hover .mega-menu { display: block; }
+        .group:hover > button {
+            color: var(--organic-green) !important;
+            border-bottom-color: var(--organic-green) !important;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.-right-48{right:-12rem}.-top-48{top:-12rem}.z-50{z-index:50}.z-10{z-index:10}.col-span-full{grid-column:1 / -1}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.ml-2{margin-left:0.5rem}.mt-1{margin-top:0.25rem}.mt-8{margin-top:2rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mr-2{margin-right:0.5rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:0.5rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-10{height:2.5rem}.h-24{height:6rem}.h-28{height:7rem}.h-6{height:1.5rem}.h-full{height:100%}.min-h-\[320px\]{min-height:320px}.w-1\/4{width:25%}.w-auto{width:auto}.w-full{width:100%}.w-10{width:2.5rem}.w-6{width:1.5rem}.min-w-\[280px\]{min-width:280px}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.max-w-2xl{max-width:42rem}.max-w-xl{max-width:36rem}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-1\.5{gap:0.375rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-\[\#8B4513\]{--tw-border-opacity:1;border-color:rgb(139 69 19 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-\[\#8B4513\]{--tw-bg-opacity:1;background-color:rgb(139 69 19 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-\[\#14301a\]{--tw-gradient-from:#14301a var(--tw-gradient-from-position);--tw-gradient-to:rgb(20 48 26 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#14301a\]\/95{--tw-gradient-from:rgb(20 48 26 / 0.95) var(--tw-gradient-from-position);--tw-gradient-to:rgb(20 48 26 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-100{--tw-gradient-from:#fef3c7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 243 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-50{--tw-gradient-from:#fffbeb var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 251 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-50{--tw-gradient-from:#eff6ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 246 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-50{--tw-gradient-from:#f0fdf4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 253 244 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-orange-50{--tw-gradient-from:#fff7ed var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 247 237 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-50{--tw-gradient-from:#faf5ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 245 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-50{--tw-gradient-from:#fef2f2 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 242 242 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-teal-50{--tw-gradient-from:#f0fdfa var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 253 250 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-yellow-50{--tw-gradient-from:#fefce8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 252 232 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#1E401D\]{--tw-gradient-to:rgb(30 64 29 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1E401D var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#2D5A27\]{--tw-gradient-to:#2D5A27 var(--tw-gradient-to-position)}.to-\[\#2D5A27\]\/85{--tw-gradient-to:rgb(45 90 39 / 0.85) var(--tw-gradient-to-position)}.to-amber-100{--tw-gradient-to:#fef3c7 var(--tw-gradient-to-position)}.to-amber-200{--tw-gradient-to:#fde68a var(--tw-gradient-to-position)}.to-blue-100{--tw-gradient-to:#dbeafe var(--tw-gradient-to-position)}.to-emerald-100{--tw-gradient-to:#d1fae5 var(--tw-gradient-to-position)}.to-green-100{--tw-gradient-to:#dcfce7 var(--tw-gradient-to-position)}.to-orange-100{--tw-gradient-to:#ffedd5 var(--tw-gradient-to-position)}.to-purple-100{--tw-gradient-to:#f3e8ff var(--tw-gradient-to-position)}.to-red-100{--tw-gradient-to:#fee2e2 var(--tw-gradient-to-position)}.to-teal-100{--tw-gradient-to:#ccfbf1 var(--tw-gradient-to-position)}.to-yellow-100{--tw-gradient-to:#fef9c3 var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-3{padding:0.75rem}.p-4{padding:1rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.pb-2{padding-bottom:0.5rem}.pt-4{padding-top:1rem}.pb-10{padding-bottom:2.5rem}.pl-5{padding-left:1.25rem}.pr-4{padding-right:1rem}.pt-16{padding-top:4rem}.pt-8{padding-top:2rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-extrabold{font-weight:800}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.leading-\[1\.1\]{line-height:1.1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.tracking-\[0\.15em\]{letter-spacing:0.15em}.tracking-\[0\.28em\]{letter-spacing:0.28em}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#1E401D\]{--tw-text-opacity:1;color:rgb(30 64 29 / var(--tw-text-opacity, 1))}.text-\[var\(--organic-green\)\]{color:var(--organic-green)}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-green-200\/70{color:rgb(187 247 208 / 0.7)}.text-green-300{--tw-text-opacity:1;color:rgb(134 239 172 / var(--tw-text-opacity, 1))}.text-green-50\/70{color:rgb(240 253 244 / 0.7)}.text-green-50\/85{color:rgb(240 253 244 / 0.85)}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.opacity-80{opacity:0.8}.opacity-\[0\.13\]{opacity:0.13}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-\[\#7a3d11\]:hover{--tw-bg-opacity:1;background-color:rgb(122 61 17 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-green-50:hover{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-green-800:hover{--tw-bg-opacity:1;background-color:rgb(22 101 52 / var(--tw-bg-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:gap-1\.5{gap:0.375rem}.group:hover .group-hover\:bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-pink-100{--tw-bg-opacity:1;background-color:rgb(252 231 243 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:justify-between{justify-content:space-between}}@media (min-width: 768px){.md\:mb-8{margin-bottom:2rem}.md\:mt-14{margin-top:3.5rem}.md\:mt-8{margin-top:2rem}.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-1\/4{width:25%}.md\:w-2\/4{width:50%}.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:gap-8{gap:2rem}.md\:space-x-6 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.5rem * var(--tw-space-x-reverse));margin-left:calc(1.5rem * calc(1 - var(--tw-space-x-reverse)))}.md\:p-6{padding:1.5rem}.md\:py-4{padding-top:1rem;padding-bottom:1rem}.md\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.md\:py-12{padding-top:3rem;padding-bottom:3rem}.md\:pb-12{padding-bottom:3rem}.md\:pt-24{padding-top:6rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-sm{font-size:0.875rem;line-height:1.25rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}.md\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:mt-64{margin-top:16rem}.lg\:grid{display:grid}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:items-start{align-items:flex-start}.lg\:gap-6{gap:1.5rem}.lg\:gap-8{gap:2rem}.lg\:p-7{padding:1.75rem}.lg\:text-2xl{font-size:1.5rem;line-height:2rem}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style></head>
+<body class="bg-gray-50 font-sans text-gray-900">
+
+    <!-- 1. HEADER -->
+    <header class="bg-white py-4 border-b">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Left: Logo -->
+            <div class="flex items-center justify-start w-full md:w-1/4">
+                <a href="index.html"><img src="Logo 1.png" alt="BHARAT ORGANIC MART Logo" class="h-14 w-auto object-contain"></a>
+            </div>
+            <!-- Center: Title -->
+            <div class="w-full md:w-2/4 text-center">
+                <a href="index.html"><h1 class="text-2xl md:text-3xl font-bold text-organic leading-tight uppercase tracking-tight">BHARAT ORGANIC MART</h1></a>
+                <p class="text-xs md:text-sm text-gray-500 uppercase tracking-widest mt-1">INDIA'S ORGANIC SUPPLY MARKETPLACE</p>
+            </div>
+            <!-- Right: Auth Buttons Container (managed by AuthHeaderManager) -->
+            <div id="auth-buttons" class="hidden md:flex items-center justify-end gap-3 w-1/4 min-w-[280px]">
+        <div class="hidden md:flex items-center justify-end gap-3 w-1/4 min-w-[280px]">
+          
+          <a href="login.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-gray-700 bg-gray-100 border border-gray-200 hover:bg-gray-200 transition whitespace-nowrap flex-shrink-0">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </a>
+          
+          <a href="login.html?tab=register" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-white bg-[#8B4513] border border-[#8B4513] hover:bg-[#7a3d11] transition whitespace-nowrap flex-shrink-0">
+            Join Free
+          </a>
+        </div>
+        <div class="md:hidden flex items-center gap-2">
+          
+          <a href="login.html" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-gray-700 bg-gray-100 border border-gray-200 transition whitespace-nowrap flex-shrink-0">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </a>
+          
+          <a href="login.html?tab=register" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-white bg-[#8B4513] border border-[#8B4513] transition whitespace-nowrap flex-shrink-0">
+            Join Free
+          </a>
+        </div>
+      </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Toggle Button -->
+    <div class="md:hidden bg-white px-6 py-3 border-b flex justify-between items-center">
+        <span class="text-xs font-bold uppercase text-organic">Menu</span>
+        <div id="auth-buttons-mobile" class="flex items-center gap-2">
+          <!-- Mobile auth buttons will be injected here by AuthHeaderManager -->
+        </div>
+        <button onclick="toggleMobileNav()" class="text-gray-700 focus:outline-none ml-2">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- 2. NAV -->
+    <nav id="mainNav" class="hidden md:block bg-white border-b shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-center md:space-x-6 py-2 md:py-4">
+
+            <!-- HOME -->
+            <a href="#" class="w-full md:w-auto text-center text-sm font-bold uppercase text-gray-700 hover:text-organic border-b-2 border-transparent hover:border-organic transition py-2">Home</a>
+
+            <!-- A. FIND ORGANIC PARTNERS -->
+            <div class="group w-full md:w-auto text-center">
+                <button class="w-full md:w-auto text-sm font-bold uppercase text-gray-700 hover:text-organic border-b-2 border-transparent hover:border-organic transition py-2 flex items-center justify-center gap-1">Find Organic Partners <i class="fas fa-chevron-down text-[10px]"></i></button>
+                <div class="mega-menu text-left">
+                    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Farmers &amp; Producers</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="directory/index.html?type=Individual%20Farmers" class="text-gray-600 hover:text-organic block py-0.5">1. Individual Farmers</a></li>
+                                <li><a href="directory/index.html?type=Grower%20Groups" class="text-gray-600 hover:text-organic block py-0.5">2. Grower Groups</a></li>
+                                <li><a href="directory/index.html?type=FPOs%20%26%20Cooperatives" class="text-gray-600 hover:text-organic block py-0.5">3. FPOs &amp; Cooperatives</a></li>
+                                <li><a href="directory/index.html?type=Contract%20Farming" class="text-gray-600 hover:text-organic block py-0.5">4. Contract Farming</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Businesses</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="directory/index.html?type=Processors%20%26%20Manufacturers" class="text-gray-600 hover:text-organic block py-0.5">1. Processors &amp; Manufacturers</a></li>
+                                <li><a href="directory/index.html?type=Traders" class="text-gray-600 hover:text-organic block py-0.5">2. Traders</a></li>
+                                <li><a href="directory/index.html?type=Exporters" class="text-gray-600 hover:text-organic block py-0.5">3. Exporters</a></li>
+                                <li><a href="directory/index.html?type=Organic%20Suppliers" class="text-gray-600 hover:text-organic block py-0.5">4. Organic Suppliers</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Certification Bodies</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="certification/npop-certification-bodies.html" class="text-gray-600 hover:text-organic block py-0.5">1. NPOP Certification Bodies</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">2. USDA Accredited Certifiers</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-6 border-t mt-8 pt-4 text-right">
+                        <a href="directory/index.html?type=all" class="text-xs font-bold text-organic hover:underline">Explore All Farmers &amp; Producers →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B. MARKETPLACE -->
+            <div class="group w-full md:w-auto text-center">
+                <button class="w-full md:w-auto text-sm font-bold uppercase text-gray-700 hover:text-organic border-b-2 border-transparent hover:border-organic transition py-2 flex items-center justify-center gap-1">Marketplace <i class="fas fa-chevron-down text-[10px]"></i></button>
+                <div class="mega-menu text-left">
+                    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Buy &amp; Sell</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="directory/index.html?type=all" class="text-gray-600 hover:text-organic block py-0.5">1. Browse Organic Products</a></li>
+                                <li><a href="directory/index.html?type=Organic%20Suppliers" class="text-gray-600 hover:text-organic block py-0.5">2. Supplier Listings</a></li>
+                                <li><a href="rfq-post.html" class="text-gray-600 hover:text-organic block py-0.5">3. Buyer Requirements (RFQs)</a></li>
+                                <li><a href="post-listing.html" class="text-gray-600 hover:text-organic block py-0.5">4. Post Your Products</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Trade Network</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">1. Domestic Buyers</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">2. International Buyers</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">3. Trade Enquiries</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-6 border-t mt-8 pt-4 text-right">
+                        <a href="#" class="text-xs font-bold text-organic hover:underline">Explore All Marketplace Categories →</a>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- C. CERTIFICATION -->
+            <div class="group w-full md:w-auto text-center">
+                <button class="w-full md:w-auto text-sm font-bold uppercase text-gray-700 hover:text-organic border-b-2 border-transparent hover:border-organic transition py-2 flex items-center justify-center gap-1">Certification <i class="fas fa-chevron-down text-[10px]"></i></button>
+                <div class="mega-menu text-left">
+                    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Certification Database</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">1. NPOP Directory</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">2. USDA NOP Directory</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">3. PGS-India Resources</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">4. Certification Status Search</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Certification Support</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">1. How to Get Certified</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">2. ICS &amp; Grower Group Certification</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">3. Certification Documents</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">4. Scope &amp; Certificate Guidance</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-6 border-t mt-8 pt-4 text-right">
+                        <a href="#" class="text-xs font-bold text-organic hover:underline">Explore Certification Resources →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D. LEARNING CENTRE -->
+            <div class="group w-full md:w-auto text-center">
+                <button class="w-full md:w-auto text-sm font-bold uppercase text-gray-700 hover:text-organic border-b-2 border-transparent hover:border-organic transition py-2 flex items-center justify-center gap-1">Learning Centre <i class="fas fa-chevron-down text-[10px]"></i></button>
+                <div class="mega-menu text-left">
+                    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Organic Farming</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="learning-centre/how-to-become-an-organic-farmer.html" class="text-gray-600 hover:text-organic block py-0.5">1. How to Become an Organic Farmer</a></li>
+                                <li><a href="learning-centre/organic-farming-methods.html" class="text-gray-600 hover:text-organic block py-0.5">2. Organic Farming Methods</a></li>
+                                <li><a href="learning-centre/organic-fertilizers.html" class="text-gray-600 hover:text-organic block py-0.5">3. Organic Fertilizers</a></li>
+                                <li><a href="learning-centre/organic-pest-management.html" class="text-gray-600 hover:text-organic block py-0.5">4. Pest Management</a></li>
+                                <li><a href="learning-centre/organic-seeds-inputs.html" class="text-gray-600 hover:text-organic block py-0.5">5. Organic Seeds &amp; Inputs</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Organic Farm Management</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="learning-centre/soil-health-management.html" class="text-gray-600 hover:text-organic block py-0.5">1. Soil Health &amp; Management</a></li>
+                                <li><a href="learning-centre/crop-rotation-diversification.html" class="text-gray-600 hover:text-organic block py-0.5">2. Crop Rotation &amp; Diversification</a></li>
+                                <li><a href="learning-centre/organic-farm-planning.html" class="text-gray-600 hover:text-organic block py-0.5">3. Organic Farm Planning</a></li>
+                                <li><a href="learning-centre/conversion-to-organic-farming.html" class="text-gray-600 hover:text-organic block py-0.5">4. Conversion to Organic Farming</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Business &amp; Processing</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="learning-centre/organic-processing-guides.html" class="text-gray-600 hover:text-organic block py-0.5">1. Organic Processing Guides</a></li>
+                                <li><a href="learning-centre/organic-storage-handling.html" class="text-gray-600 hover:text-organic block py-0.5">2. Storage &amp; Handling</a></li>
+                                <li><a href="learning-centre/organic-traceability-recordkeeping.html" class="text-gray-600 hover:text-organic block py-0.5">3. Traceability &amp; Recordkeeping</a></li>
+                                <li><a href="learning-centre/organic-export-guide.html" class="text-gray-600 hover:text-organic block py-0.5">4. Organic Export Guide</a></li>
+                                <li><a href="learning-centre/organic-packaging-labelling.html" class="text-gray-600 hover:text-organic block py-0.5">5. Packaging &amp; Labelling Requirements</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-6 border-t mt-8 pt-4 text-right">
+                        <a href="#" class="text-xs font-bold text-organic hover:underline">Visit Learning Centre →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E. SERVICES -->
+            <div class="group w-full md:w-auto text-center">
+                <button class="w-full md:w-auto text-sm font-bold uppercase text-gray-700 hover:text-organic border-b-2 border-transparent hover:border-organic transition py-2 flex items-center justify-center gap-1">Services <i class="fas fa-chevron-down text-[10px]"></i></button>
+                <div class="mega-menu text-left">
+                    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Professional Services</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">1. Certification Consultants</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">2. Testing Laboratories</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">3. Inspection Services</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">4. Organic Experts</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-organic uppercase mb-4 text-xs tracking-wider border-b pb-2">Supply Chain</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">1. Logistics Partners</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">2. Packaging Suppliers</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">3. Organic Inputs &amp; Seeds Suppliers</a></li>
+                                <li><a href="#" class="text-gray-600 hover:text-organic block py-0.5">4. Processing Facilities</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-6 border-t mt-8 pt-4 text-right">
+                        <a href="#" class="text-xs font-bold text-organic hover:underline">Explore All Services →</a>
+                    </div>
+                </div>
+            </div>
+
+            
+        </div>
+    </nav>
+
+    <!-- Script for mobile toggle + robust hover management -->
+    <script>
+        function toggleMobileNav() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('hidden');
+        }
+
+        (function () {
+            var groups = document.querySelectorAll('.group');
+            var closeTimer = null;
+            var CLOSE_DELAY = 200;
+
+            function clearTimer() {
+                if (closeTimer) {
+                    clearTimeout(closeTimer);
+                    closeTimer = null;
+                }
+            }
+
+            function openMenu(group) {
+                clearTimer();
+                groups.forEach(function (g) {
+                    g.classList.remove('is-open');
+                    var m = g.querySelector('.mega-menu');
+                    if (m) m.style.display = 'none';
+                });
+                group.classList.add('is-open');
+                var menu = group.querySelector('.mega-menu');
+                if (menu) menu.style.display = 'block';
+            }
+
+            function closeMenu(group) {
+                clearTimer();
+                group.classList.remove('is-open');
+                var menu = group.querySelector('.mega-menu');
+                if (menu) menu.style.display = 'none';
+            }
+
+            groups.forEach(function (group) {
+                var trigger = group.querySelector('button, a');
+                var menu = group.querySelector('.mega-menu');
+
+                // Pointer enters the trigger or the dropdown panel -> open
+                group.addEventListener('pointerenter', function () {
+                    clearTimer();
+                    openMenu(group);
+                });
+
+                // Pointer leaves the trigger OR the panel -> schedule close
+                group.addEventListener('pointerleave', function () {
+                    clearTimer();
+                    closeTimer = setTimeout(function () {
+                        closeMenu(group);
+                    }, CLOSE_DELAY);
+                });
+            });
+
+            // Cancel pending close when pointer re-enters the whole nav area
+            document.getElementById('mainNav').addEventListener('pointerenter', function () {
+                clearTimer();
+            });
+        })();
+    </script>
+
+    <!-- 3. HERO -->
+    <main>
+        <section class="relative overflow-hidden text-white">
+            <video autoplay="" muted="" loop="" playsinline="" poster="tractor-working-green-field.jpg" class="absolute inset-0 w-full h-full object-cover">
+                <source src="assets/videos/homepage-hero.mp4" type="video/mp4">
+            </video>
+            <!-- Deep organic-green wash over the video -->
+            <div class="absolute inset-0 bg-gradient-to-br from-[#14301a]/95 via-[#1E401D]/92 to-[#2D5A27]/85"></div>
+            <!-- Subtle concentric rings -->
+            <svg class="pointer-events-none absolute -right-48 -top-48 opacity-[0.13]" width="900" height="900" fill="none" aria-hidden="true">
+                <circle cx="450" cy="450" r="200" stroke="white" stroke-width="1"></circle>
+                <circle cx="450" cy="450" r="320" stroke="white" stroke-width="1"></circle>
+                <circle cx="450" cy="450" r="440" stroke="white" stroke-width="1"></circle>
+            </svg>
+
+            <div class="relative max-w-7xl mx-auto px-6 pt-16 pb-10 md:pt-24 md:pb-12">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start">
+                    <!-- Left Column - Content (65%) -->
+                    <div class="lg:col-span-8 min-w-0">
+                        <span class="inline-flex items-center gap-2 text-[11px] md:text-xs font-bold uppercase tracking-[0.28em] text-green-300 mb-5">
+                            <i class="fas fa-seedling"></i> Verified Organic B2B Marketplace
+                        </span>
+                        <div class="mb-6">
+                            <div class="block whitespace-nowrap text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-white">
+                                India's Trusted Marketplace
+                            </div>
+                            <div class="block whitespace-nowrap text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-green-300">
+                                for <span class="text-green-300">Certified Organic Trade</span>
+                            </div>
+                        </div>
+                        <p class="mt-6 text-base md:text-lg text-green-50/85 max-w-xl leading-relaxed">
+                            Connecting certified organic farmers, FPOs and processors with wholesale buyers across India and around the world.
+                        </p>
+                    </div>
+
+                    <!-- Right Column - Buttons (35%) -->
+                    <div class="lg:col-span-4 flex justify-end mt-14 lg:mt-64">
+                        <div class="flex items-center gap-4">
+                            <a href="#" onclick="handlePostRequirementClick(event)" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-base font-bold text-[var(--organic-green)] bg-white hover:bg-green-50 transition shadow-sm whitespace-nowrap flex-shrink-0">
+                                <i class="fas fa-file-alt mr-2"></i> Post Requirement <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                            <a href="post-listing.html" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-base font-bold text-[var(--organic-green)] bg-white hover:bg-green-50 transition shadow-sm whitespace-nowrap flex-shrink-0">
+                                <i class="fas fa-chart-column mr-2"></i> Start Selling <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIVE PLATFORM STATS -->
+                <div class="mt-10 md:mt-14 pt-8 border-t border-white/20 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                    <div class="text-center">
+                        <div id="statOperators" class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">34</div>
+                        <div class="mt-2 text-xs md:text-sm font-bold uppercase tracking-[0.15em] text-green-200/70">OPERATORS LISTED</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="statProducts" class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">52</div>
+                        <div class="mt-2 text-xs md:text-sm font-bold uppercase tracking-[0.15em] text-green-200/70">ORGANIC PRODUCTS</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="statStates" class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">7</div>
+                        <div class="mt-2 text-xs md:text-sm font-bold uppercase tracking-[0.15em] text-green-200/70">STATES COVERED</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="statScopes" class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">3</div>
+                        <div class="mt-2 text-xs md:text-sm font-bold uppercase tracking-[0.15em] text-green-200/70">CERTIFICATION PROGRAMS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LATEST MARKETPLACE LISTINGS -->
+        <section class="bg-white py-8 md:py-12">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Latest Marketplace Listings</h2>
+                        <p class="text-gray-500 text-sm mt-1">Verified organic suppliers and producers</p>
+                    </div>
+                    <a href="directory/index.html?type=all" class="text-sm font-bold text-organic hover:underline flex items-center gap-1 self-end">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div id="homepageListings" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">Individual Farmers</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">Demo Farmer – Gagan</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Jaipur, Rajasthan
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> Wheat; Mustard
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=1dac8282-9712-49e0-b0d7-0791b4615d10" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">Grower Groups</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">Demo Grower Group – Sarita</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Jaipur, Rajasthan
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> Millets; Pulses
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=bc861480-2c76-400c-9037-d23b462534ce" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">Contract Farming</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">Demo Contract Farming – Grisheen</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Jaipur, Rajasthan
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> Mustard
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=47f31908-37ec-41f4-8ad8-bb804e7f0237" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">Processors &amp; Manufacturers</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">Demo Organic Foods Pvt. Ltd.</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Jaipur, Rajasthan
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> Millet flour; Roasted snacks
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=01dbe566-96e0-46e1-a139-601704203a38" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">FPOs &amp; Cooperatives</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">Demo Farmers Producer Organization</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Ajmer, Rajasthan
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> Chickpea; Cumin
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=33194d8e-7c26-4266-a6b8-c2f19dbc88bf" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">Traders</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">Demo Organic Trading Co.</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Mumbai, Maharashtra
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> Pulses; Spices
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=0bb8b29c-3172-46d4-a0f4-11e347e7a293" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">Organic Suppliers</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">Demo Organic Inputs &amp; Supplies</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Bengaluru, Karnataka
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> Organic-approved bio-inputs (example)
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=3b4fdfe1-1db2-410f-a1dd-7b6a47a955a8" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">Individual Farmers</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">Demo Farmer – Gagan</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Jaipur, Rajasthan
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> Wheat; Mustard
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=22d02d51-3960-4624-a340-8d808c261275" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading state -->
+                <div id="homepageLoading" class="col-span-full text-center py-6 hidden">
+                    <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-organic mx-auto mb-2"></div>
+                    <p class="text-gray-500 text-sm">Loading listings...</p>
+                </div>
+
+                <!-- Empty state -->
+                <div id="homepageEmpty" class="col-span-full text-center py-6 hidden">
+                    <i class="fas fa-inbox text-gray-300 text-2xl mb-2"></i>
+                    <p class="text-gray-500 text-sm">No listings available right now.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. WHY PARTNER WITH BHARAT ORGANIC MART? -->
+        <section class="bg-white py-8 md:py-12">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-6 md:mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Why Partner with Bharat Organic Mart?</h2>
+                    <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">Connecting India's organic supply chain with business opportunities worldwide.</p>
+                </div>
+
+                <!-- Main layout: 68% left (2x2 cards) / 32% right (banner) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
+                    <!-- LEFT SIDE: 2x2 Benefit Cards (8/12 = 66.6%) -->
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Benefit Card 1 -->
+                        <div class="bg-white border border-gray-100 rounded-xl p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                            <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center mb-2 flex-shrink-0">
+                                <i class="fas fa-seedling text-organic text-lg"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">DISCOVER ORGANIC GROWERS &amp; PRODUCERS</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed flex-grow">Find organic farmers, growers, FPOs, ICS groups, crop availability, growing regions and agricultural producers across India. Explore contract farming opportunities and connect directly with potential farming partners.</p>
+                        </div>
+
+                        <!-- Benefit Card 2 -->
+                        <div class="bg-white border border-gray-100 rounded-xl p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                            <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center mb-2 flex-shrink-0">
+                                <i class="fas fa-industry text-organic text-lg"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">CONNECT WITH CERTIFIED ORGANIC BUSINESSES</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed flex-grow">Explore certification information, organic suppliers, processors, manufacturers and supporting services across the supply chain. Connect with third-party labelling, testing and inspection service providers.</p>
+                        </div>
+
+                        <!-- Benefit Card 3 -->
+                        <div class="bg-white border border-gray-100 rounded-xl p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                            <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center mb-2 flex-shrink-0">
+                                <i class="fas fa-handshake text-organic text-lg"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">BUSINESS LEAD GENERATION</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed flex-grow">Discover sourcing requirements, receive enquiries and connect with potential buyers. Find contract manufacturers, private label manufacturers and third-party packing partners to build your own organic brand.</p>
+                        </div>
+
+                        <!-- Benefit Card 4 -->
+                        <div class="bg-white border border-gray-100 rounded-xl p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                            <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center mb-2 flex-shrink-0">
+                                <i class="fas fa-chart-line text-organic text-lg"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">GROW YOUR BUSINESS &amp; REACH MARKETS</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed flex-grow">Connect with domestic and international buyers, discover sourcing requirements, generate enquiries and build business partnerships.</p>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDE: Promotional Banner (4/12 = 33.3%) -->
+                    <div class="lg:col-span-4">
+                        <div class="relative bg-gradient-to-br from-[#14301a] via-[#1E401D] to-[#2D5A27] rounded-xl p-4 md:p-6 lg:p-7 text-white overflow-hidden h-full min-h-[320px] flex flex-col justify-center">
+                            <div class="absolute inset-0 bg-gradient-to-br from-[#14301a]/95 via-[#1E401D]/92 to-[#2D5A27]/85"></div>
+                            <svg class="pointer-events-none absolute -right-48 -top-48 opacity-[0.13]" width="900" height="900" fill="none" aria-hidden="true">
+                                <circle cx="450" cy="450" r="200" stroke="white" stroke-width="1"></circle>
+                                <circle cx="450" cy="450" r="320" stroke="white" stroke-width="1"></circle>
+                                <circle cx="450" cy="450" r="440" stroke="white" stroke-width="1"></circle>
+                            </svg>
+                            <div class="relative z-10 w-full">
+                                <h2 class="text-lg md:text-xl lg:text-2xl font-extrabold leading-tight mb-2">Showcase. Connect. Grow.</h2>
+                                <h3 class="text-sm md:text-base lg:text-lg font-bold text-green-300 mb-3">Take Your Organic Business to New Markets.</h3>
+                                <p class="text-green-50/85 mb-4 leading-relaxed text-sm md:text-base">List your organic products, connect with potential buyers and explore new opportunities across India's organic supply chain and international markets.</p>
+                                <a href="post-listing.html" class="inline-flex items-center gap-2 bg-white text-[#1E401D] px-3 py-2 rounded-full font-bold text-xs hover:bg-green-50 transition shadow-lg">
+                                    Join Bharat Organic Mart <i class="fas fa-arrow-right text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. EXPLORE ORGANIC PRODUCTS -->
+        <section class="bg-gray-50 py-7 md:py-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-6 md:mb-8">
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">Explore Organic Products</h2>
+                    <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto">Discover organic ingredients, agricultural produce and processed products from businesses across India.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <!-- Category 1: Organic Grains -->
+                    <a href="directory/index.html?type=all&amp;category=grains" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-amber-50 to-amber-100 flex items-center justify-center">
+                            <i class="fas fa-seedling text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Grains</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Premium organic rice, wheat, millets and cereals from certified farms.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 2: Pulses and Legumes -->
+                    <a href="directory/index.html?type=all&amp;category=pulses" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-orange-50 to-orange-100 flex items-center justify-center">
+                            <i class="fas fa-pepper-hot text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Pulses &amp; Legumes</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Organic chickpeas, lentils, beans, peas and other legumes.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 3: Spices and Herbs -->
+                    <a href="directory/index.html?type=all&amp;category=spices" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center">
+                            <i class="fas fa-mortar-pestle text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Spices &amp; Herbs</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Authentic organic spices, herbs and seasonings from spice-growing regions.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 4: Oilseeds and Edible Oils -->
+                    <a href="directory/index.html?type=all&amp;category=oilseeds" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-yellow-50 to-yellow-100 flex items-center justify-center">
+                            <i class="fas fa-tint text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Oilseeds &amp; Edible Oils</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Cold-pressed organic oils and premium oilseeds from certified producers.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 5: Fruits and Vegetables -->
+                    <a href="directory/index.html?type=all&amp;category=fruits" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center">
+                            <i class="fas fa-apple-alt text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Fruits &amp; Vegetables</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Fresh organic produce from farms practicing natural cultivation methods.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 6: Organic Sweeteners -->
+                    <a href="directory/index.html?type=all&amp;category=sweeteners" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-amber-50 to-amber-100 flex items-center justify-center">
+                            <i class="fas fa-honey-pot text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Sweeteners</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Natural organic jaggery, honey, stevia and alternative sweeteners.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 7: Nuts and Dried Fruits -->
+                    <a href="directory/index.html?type=all&amp;category=nuts" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center">
+                            <i class="fas fa-seedling text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Nuts &amp; Dried Fruits</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Premium organic almonds, cashews, walnuts, raisins and dried fruits.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 8: Organic Processed Foods -->
+                    <a href="directory/index.html?type=all&amp;category=processed" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
+                            <i class="fas fa-industry text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Processed Foods</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Ready-to-eat organic meals, flours, pasta and value-added products.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 9: Organic Snacks -->
+                    <a href="directory/index.html?type=all&amp;category=snacks" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-purple-50 to-purple-100 flex items-center justify-center">
+                            <i class="fas fa-cookie-bite text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Snacks</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Healthy organic snacks, bars, namkeen and guilt-free treats.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Category 10: Organic Seeds -->
+                    <a href="directory/index.html?type=all&amp;category=seeds" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300">
+                        <div class="h-24 bg-gradient-to-br from-emerald-50 to-emerald-100 flex items-center justify-center">
+                            <i class="fas fa-seedling text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Seeds</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2">Certified organic seeds for farming, gardening and sprouting.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Explore <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="text-center mt-6 md:mt-8">
+                    <a href="directory/index.html?type=all" class="inline-flex items-center gap-1.5 text-sm font-bold text-organic hover:underline">
+                        View All Categories <i class="fas fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FIND ORGANIC PARTNERS -->
+        <section class="bg-white py-7 md:py-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-6 md:mb-8">
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">Find Organic Partners</h2>
+                    <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto">Connect with businesses across every stage of the organic supply chain.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Partner 1: Organic Farmers -->
+                    <a href="directory/index.html?type=Individual%20Farmers" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-green-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-user-tie text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Farmers</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Individual certified organic farmers growing crops with natural methods.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Find Partners <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Partner 2: FPOs -->
+                    <a href="directory/index.html?type=FPOs%20%26%20Cooperatives" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-emerald-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-users text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Farmer Producer Organizations (FPOs)</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Collective farmer organizations with shared certification and marketing.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Find Partners <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Partner 3: ICS Groups -->
+                    <a href="directory/index.html?type=Grower%20Groups" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-teal-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-teal-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-sitemap text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Internal Control System (ICS) Groups</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Farmer groups certified under Internal Control Systems for group certification.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Find Partners <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Partner 4: Organic Suppliers -->
+                    <a href="directory/index.html?type=Organic%20Suppliers" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-amber-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-truck text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Suppliers</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Traders and suppliers of certified organic produce and ingredients.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Find Partners <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Partner 5: Manufacturers & Processors -->
+                    <a href="directory/index.html?type=Processors%20%26%20Manufacturers" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-blue-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-industry text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Manufacturers &amp; Processors</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Certified organic processing units and manufacturing facilities.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Find Partners <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Partner 6: Exporters -->
+                    <a href="directory/index.html?type=Exporters" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-indigo-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-globe-americas text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Exporters</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Certified organic exporters with international market access and compliance.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Find Partners <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Partner 7: Importers -->
+                    <a href="directory/index.html?type=Importers" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-purple-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-ship text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Importers</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">International buyers sourcing certified organic products from India.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Find Partners <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Partner 8: Wholesalers & Distributors -->
+                    <a href="directory/index.html?type=Traders" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-pink-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-pink-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-warehouse text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Wholesalers &amp; Distributors</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Bulk organic traders and distribution networks across India and globally.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Find Partners <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. POST YOUR BUY REQUIREMENT -->
+        <section class="relative bg-gradient-to-br from-[#14301a] via-[#1E401D] to-[#2D5A27] py-7 md:py-10 text-white overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#14301a]/95 via-[#1E401D]/92 to-[#2D5A27]/85"></div>
+            <svg class="pointer-events-none absolute -right-48 -top-48 opacity-[0.13]" width="900" height="900" fill="none" aria-hidden="true">
+                <circle cx="450" cy="450" r="200" stroke="white" stroke-width="1"></circle>
+                <circle cx="450" cy="450" r="320" stroke="white" stroke-width="1"></circle>
+                <circle cx="450" cy="450" r="440" stroke="white" stroke-width="1"></circle>
+            </svg>
+
+            <div class="relative max-w-7xl mx-auto px-6">
+                <div class="text-center mb-6 md:mb-8">
+                    <h2 class="text-xl md:text-2xl font-bold mb-2">Looking for Organic Products?</h2>
+                    <p class="text-sm md:text-base text-green-50/85 max-w-2xl mx-auto mb-4">Tell us what you need and connect with potential organic suppliers.</p>
+                    <p class="text-green-50/70 max-w-2xl mx-auto text-xs md:text-sm">Whether you are sourcing organic raw materials, agricultural produce, certified ingredients or processed organic products, publish your requirement and connect with relevant suppliers.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="rfq-post.html" class="group inline-flex items-center gap-2 bg-white text-[#1E401D] pl-5 pr-4 py-2.5 rounded-full font-bold text-sm hover:bg-green-50 transition">
+                        <span class="flex items-center gap-2"><i class="far fa-file-alt text-lg"></i> Post a Buy Requirement</span>
+                        <i class="fas fa-arrow-right text-[10px] transition group-hover:translate-x-1"></i>
+                    </a>
+                    <a href="directory/index.html?type=Organic%20Suppliers" class="group inline-flex items-center gap-2 bg-white/10 text-white pl-5 pr-4 py-2.5 rounded-full font-bold text-sm border border-white/20 hover:bg-white/20 transition backdrop-blur-sm">
+                        <span class="flex items-center gap-2"><i class="fas fa-search text-base"></i> Browse Organic Suppliers</span>
+                        <i class="fas fa-arrow-right text-[10px] transition group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. ORGANIC CERTIFICATION & BUSINESS SERVICES -->
+        <section class="bg-white py-7 md:py-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-6 md:mb-8">
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">Organic Certification &amp; Business Services</h2>
+                    <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto">Explore services and resources supporting the organic industry.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Service 1: Organic Certification Support -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-green-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-certificate text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Certification Support</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Guidance and resources for organic certification processes and requirements.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Service 2: NPOP Certification Guidance -->
+                    <a href="certification/npop-certification-bodies.html" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-emerald-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-leaf text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">NPOP Certification Guidance</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">India's National Programme for Organic Production certification process and bodies.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Service 3: USDA-NOP Certification Guidance -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-blue-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-flag-usa text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">USDA-NOP Certification Guidance</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">USDA National Organic Program certification for US market access.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Service 4: EU Organic Certification Information -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-purple-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-flag text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">EU Organic Certification</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">European Union organic regulation compliance and certification guidance.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Service 5: Private Label Manufacturing -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-amber-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-industry text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Private Label Manufacturing</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Private label manufacturing services for building your own organic brand.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Service 6: Contract Manufacturing & Packing -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-amber-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-box-open text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Contract Manufacturing &amp; Packing</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Contract manufacturing and packing services for organic products.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Service 7: Testing and Inspection Services -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-amber-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-flask text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Testing &amp; Inspection Services</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Approved testing laboratories and inspection services for organic compliance.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Service 8: Organic Seeds and Inputs -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-teal-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-teal-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-seedling text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Seeds &amp; Inputs</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Certified organic seeds, fertilizers and approved cultivation inputs.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+
+                    <!-- Service 9: Export Documentation Support -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg p-4 hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center mb-2 group-hover:bg-indigo-100 transition-colors flex-shrink-0">
+                            <i class="fas fa-file-export text-organic text-lg"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Export Documentation Support</h3>
+                        <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Assistance with organic export certificates, phytosanitary and compliance docs.</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Learn More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                    </a>
+                </div>
+
+                <p class="text-center text-[11px] text-gray-500 mt-5">Bharat Organic Mart is not an accredited certification body. Certification services are provided by APEDA-accredited and internationally recognized certification agencies.</p>
+            </div>
+        </section>
+
+        <!-- 10. LEARNING CENTRE -->
+        <section class="bg-gray-50 py-7 md:py-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-6 md:mb-8">
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">Learn. Grow. Trade Organic.</h2>
+                    <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto">Knowledge and resources for every stage of the organic industry.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Article 1 -->
+                    <a href="learning-centre/how-to-get-organic-certification-in-india.html" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="h-28 bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-book-open text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3 flex flex-col flex-grow">
+                            <span class="text-[11px] font-bold text-organic uppercase tracking-wider mb-1 block">Certification Guide</span>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">How to Get Organic Certification in India</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Complete step-by-step guide to NPOP, PGS-India certification process, documents, costs and timelines.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Read More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Article 2 -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="h-28 bg-gradient-to-br from-emerald-50 to-emerald-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-seedling text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3 flex flex-col flex-grow">
+                            <span class="text-[11px] font-bold text-organic uppercase tracking-wider mb-1 block">Farming Practices</span>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Farming Practices for Indian Conditions</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Natural cultivation methods, soil health management, pest control and crop rotation for Indian farms.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Read More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Article 3 -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="h-28 bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-globe text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3 flex flex-col flex-grow">
+                            <span class="text-[11px] font-bold text-organic uppercase tracking-wider mb-1 block">Export Requirements</span>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">International Organic Export Requirements</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Understanding USDA-NOP, EU Organic, COR and other international organic standards for export.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Read More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Article 4 -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="h-28 bg-gradient-to-br from-amber-50 to-amber-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-file-contract text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3 flex flex-col flex-grow">
+                            <span class="text-[11px] font-bold text-organic uppercase tracking-wider mb-1 block">Compliance</span>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Food Regulations &amp; Compliance</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">FSSAI organic regulations, labeling requirements, traceability and documentation for organic businesses.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Read More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Article 5 -->
+                    <a href="#" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="h-28 bg-gradient-to-br from-purple-50 to-purple-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-chart-line text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3 flex flex-col flex-grow">
+                            <span class="text-[11px] font-bold text-organic uppercase tracking-wider mb-1 block">Business</span>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">Organic Business Opportunities in India</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Market trends, government schemes, funding opportunities and growth areas in Indian organic sector.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Read More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Article 6 -->
+                    <a href="certification/npop-certification-bodies.html" class="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:border-organic/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+                        <div class="h-28 bg-gradient-to-br from-teal-50 to-teal-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-building text-organic text-2xl opacity-80 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                        <div class="p-3 flex flex-col flex-grow">
+                            <span class="text-[11px] font-bold text-organic uppercase tracking-wider mb-1 block">Certification Bodies</span>
+                            <h3 class="text-sm font-bold text-gray-900 mb-1 group-hover:text-organic transition-colors">NPOP Organic Certification Bodies in India</h3>
+                            <p class="text-gray-600 text-[11px] mb-2 line-clamp-2 flex-grow">Directory of APEDA-accredited certification bodies, accreditation details and contact information.</p>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-organic group-hover:gap-1.5 transition-all">Read More <i class="fas fa-arrow-right text-[9px]"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="text-center mt-6 md:mt-8">
+                    <a href="learning-centre/how-to-get-organic-certification-in-india.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-organic hover:underline">
+                        View All Articles <i class="fas fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Load featured listings from Supabase (same source as the directory page)
+        async function loadHomepageListings() {
+            try {
+                // Featured cards
+                const { data, error } = await sb
+                    .from('directory_listings')
+                    .select('id, operator_type, name, city, state, product_name')
+                    .limit(8);
+
+                if (error) throw error;
+
+                const listings = (data ?? []).map(row => ({
+                    id: row.id,
+                    operatorType: row.operator_type,
+                    name: row.name,
+                    city: row.city,
+                    state: row.state,
+                    productName: row.product_name
+                }));
+
+                const container = document.getElementById('homepageListings');
+                const loading = document.getElementById('homepageLoading');
+
+                loading.classList.add('hidden');
+
+                if (!listings || listings.length === 0) {
+                    document.getElementById('homepageEmpty').classList.remove('hidden');
+                    loadHeroStats();
+                    return;
+                }
+
+                container.innerHTML = listings.map(item => `
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="h-35 bg-gray-100 flex items-center justify-center text-gray-400 text-sm font-medium">
+                            <i class="fas fa-store"></i> Listing Image
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="text-xs font-bold text-organic uppercase tracking-wider mb-1">${item.operatorType}</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-2">${item.name}</h3>
+                            <div class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${item.city || '—'}, ${item.state || '—'}
+                            </div>
+                            <div class="text-xs text-gray-500 mb-3 border-t border-gray-100 pt-3">
+                                <strong class="text-gray-700">Products:</strong> ${item.productName || '—'}
+                            </div>
+                            <div class="mt-auto pt-3">
+                                <a href="listing-detail.html?id=${item.id}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-organic hover:bg-green-800 transition">
+                                    View Details <i class="fas fa-arrow-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                loadHeroStats();
+            } catch (err) {
+                console.error('Failed to load homepage listings:', err);
+                document.getElementById('homepageLoading').classList.add('hidden');
+                document.getElementById('homepageEmpty').classList.remove('hidden');
+                document.getElementById('homepageEmpty').innerHTML = `
+                    <i class="fas fa-exclamation-triangle text-gray-300 text-3xl mb-4"></i>
+                    <p class="text-gray-500 text-lg">Unable to load listings.</p>
+                `;
+                loadHeroStats();
+            }
+        }
+
+        // Live platform stats shown in the hero strip
+        async function loadHeroStats() {
+            try {
+                const { data } = await sb
+                    .from('directory_listings')
+                    .select('state, scope_1, scope_2, scope_3, product_name');
+
+                const rows = data ?? [];
+
+                const products = new Set();
+                rows.forEach(r => {
+                    (r.product_name || '')
+                        .split(/[;,]/)
+                        .map(s => s.trim().toLowerCase())
+                        .filter(Boolean)
+                        .forEach(p => products.add(p));
+                });
+
+                const scopes = new Set();
+                rows.forEach(r => [r.scope_1, r.scope_2, r.scope_3].forEach(s => { if (s) scopes.add(s.trim().toUpperCase()); }));
+
+                const states = new Set(rows.map(r => r.state).filter(Boolean));
+
+                const set = (id, value) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = value;
+                };
+                set('statOperators', rows.length);
+                set('statProducts', products.size);
+                set('statStates', states.size);
+                set('statScopes', scopes.size);
+            } catch (err) {
+                console.error('Hero stats unavailable:', err);
+                ['statOperators', 'statProducts', 'statStates', 'statScopes']
+                    .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '0'; });
+            }
+        }
+
+        // Handle Post Requirement button click
+        async function handlePostRequirementClick(e) {
+            e.preventDefault();
+
+            try {
+                const session = await BOMAuth.session();
+
+                if (!session) {
+                    // Not logged in - redirect to login with next parameter
+                    window.location.href = 'login.html?next=rfq-post.html';
+                    return;
+                }
+
+                // Logged in - redirect directly to RFQ page
+                window.location.href = 'rfq-post.html';
+            } catch (err) {
+                console.error('Auth check failed:', err);
+                // Fallback: redirect to login
+                window.location.href = 'login.html?next=rfq-post.html';
+            }
+        }
+
+        window.onload = loadHomepageListings;
+    </script>
+
+    <footer class="bg-gray-100 border-t py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center text-gray-500">
+            <p>© 2026 BHARAT ORGANIC MART. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+
+
+</body></html>

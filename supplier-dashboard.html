@@ -97,8 +97,38 @@
                 </div>
             </div>
 
+            <!-- OPEN BUYER REQUIREMENTS (RFQs) -->
+            <div id="buyer-requirements" class="bg-white rounded-xl border shadow-sm overflow-hidden mb-8">
+                <div class="p-6 border-b flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-gray-900">Open Buyer Requirements</h3>
+                    <button onclick="loadOpenRfqs()" class="text-organic text-sm font-bold hover:underline"><i class="fas fa-sync-alt mr-1"></i> Refresh</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-xs font-bold text-gray-500 uppercase">Requirement</th>
+                                <th class="px-6 py-3 text-xs font-bold text-gray-500 uppercase">Qty Needed</th>
+                                <th class="px-6 py-3 text-xs font-bold text-gray-500 uppercase">Certification</th>
+                                <th class="px-6 py-3 text-xs font-bold text-gray-500 uppercase">Delivery</th>
+                                <th class="px-6 py-3 text-xs font-bold text-gray-500 uppercase">Posted</th>
+                                <th class="px-6 py-3 text-xs font-bold text-gray-500 uppercase text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rfqTableBody" class="divide-y divide-gray-100">
+                            <tr>
+                                <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                                    <i class="fas fa-spinner fa-spin text-2xl mb-2 text-gray-300"></i>
+                                    <p>Loading open requirements…</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- MY LISTINGS TABLE -->
-            <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+            <div id="my-listings" class="bg-white rounded-xl border shadow-sm overflow-hidden">
                 <div class="p-6 border-b">
                     <h3 class="text-lg font-bold text-gray-900">Your Product Listings</h3>
                 </div>
@@ -134,20 +164,59 @@
         </div>
     </footer>
 
+    <!-- RESPOND TO RFQ MODAL -->
+    <div id="respondModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-900">Respond to Requirement</h3>
+                    <p id="respondModalTitle" class="text-sm text-gray-500"></p>
+                </div>
+                <button onclick="closeRespondModal()" class="text-gray-400 hover:text-gray-600 text-xl leading-none">&times;</button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Your offered quantity</label>
+                    <input type="number" id="respQty" class="w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Your offered price (₹)</label>
+                    <input type="number" step="0.01" id="respPrice" class="w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Message to buyer</label>
+                    <textarea id="respMsg" rows="3" class="w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-organic focus:ring-2 focus:ring-organic/20" placeholder="e.g. We can supply the full quantity within 30 days…"></textarea>
+                </div>
+                <p id="respondStatus" class="text-sm"></p>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button onclick="submitResponse()" id="respSubmitBtn" class="bg-organic text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-green-800 transition flex-1">Submit Response</button>
+                <button onclick="closeRespondModal()" class="border border-gray-200 text-gray-700 px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-gray-50 transition">Cancel</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ========================================================================
         // Auth Guard for Supplier Dashboard
         // ========================================================================
+        let currentSession = null;
+        let currentOperatorListingId = null;
+        let canViewContactFlag = null;
+        let respondingToRequirementId = null;
+
         async function requireSupplierAuth() {
             const session = await BOMAuth.session();
             if (!session) {
                 window.location.replace('login.html');
                 return false;
             }
+            currentSession = session;
 
             // Only allow operators (farmers, processors, suppliers)
             const role = session.user.user_metadata?.role || 'operator';
             if (role === 'operator') {
+                loadOpenRfqs();
                 return true;
             }
 
@@ -157,6 +226,182 @@
 
         window.onload = requireSupplierAuth;
 
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c =>
+                ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function refFor(id) {
+            return 'BOM-RFQ-' + (id || '').replace(/-/g, '').slice(-8).toUpperCase();
+        }
+
+        function isPremiumOnlyRow(r) {
+            return r.is_premium_only === true;
+        }
+
+        // Resolve the supplier's public.directory_listings row (RLS for supplier_responses
+        // keys operator_id off directory_listings.email = auth email).
+        async function resolveOperatorListingId() {
+            if (currentOperatorListingId) return currentOperatorListingId;
+            if (!currentSession?.user?.email) return null;
+            const { data, error } = await BOMAuth.sb
+                .from('directory_listings')
+                .select('id')
+                .eq('email', currentSession.user.email)
+                .limit(1);
+            if (error) { console.error('Failed to resolve operator listing:', error); return null; }
+            currentOperatorListingId = data?.[0]?.id || null;
+            return currentOperatorListingId;
+        }
+
+        async function checkCanViewContact() {
+            if (canViewContactFlag !== null) return canViewContactFlag;
+            if (!currentSession?.user?.id) return false;
+
+            try {
+                const { data, error } = await BOMAuth.sb
+                    .rpc('can_view_contact', { p_user_id: currentSession.user.id });
+
+                if (error) {
+                    // Handle common API errors gracefully (404, 403, 401)
+                    // If the RPC is missing, restricted, or failing, default to false (safe state)
+                    const isExpectedError = ['PGRST301', '42501', 'PGRST202'].includes(error.code) ||
+                                          error.message?.includes('404') ||
+                                          error.status === 404;
+
+                    if (isExpectedError) {
+                        console.warn('Contact authorization RPC unavailable or restricted. Defaulting to hidden contacts.');
+                    } else {
+                        console.error('Contact authorization check failed unexpectedly:', error);
+                    }
+
+                    canViewContactFlag = false;
+                    return false;
+                }
+
+                canViewContactFlag = !!data;
+                return canViewContactFlag;
+            } catch (err) {
+                console.error('Unexpected error during contact authorization check:', err);
+                canViewContactFlag = false;
+                return false;
+            }
+        }
+
+        // List open buyer RFQs (RLS "Premium read buyer_requirements" already filters to
+        // open/non-expired and gates premium-only rows via can_view_premium()).
+        async function loadOpenRfqs() {
+            const tbody = document.getElementById('rfqTableBody');
+            const enqEl = document.getElementById('statEnquiries');
+            if (!tbody) return;
+            tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-gray-500"><i class="fas fa-spinner fa-spin text-2xl mb-2 text-gray-300"></i><p>Loading open requirements…</p></td></tr>`;
+            try {
+                const [rfqRes, contactFlag] = await Promise.all([
+                    BOMAuth.sb.from('buyer_requirements')
+                        .select('id,title,required_quantity,quality_specs,certification_requirements,delivery_destination,contact_details,status,created_at,expected_delivery_date,quantity_units(name)')
+                        .eq('status', 'open')
+                        .order('created_at', { ascending: false })
+                        .limit(50),
+                    checkCanViewContact()
+                ]);
+                if (rfqRes.error) throw rfqRes.error;
+                const rows = rfqRes.data || [];
+                if (enqEl) enqEl.textContent = rows.length;
+
+                if (!rows.length) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-gray-500"><i class="fas fa-inbox text-3xl mb-3 text-gray-300"></i><p>No open buyer requirements right now.</p></td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = rows.map(r => {
+                    const unitName = r.quantity_units?.name || '';
+                    const qty = r.required_quantity ? (escapeHtml(r.required_quantity) + (unitName ? ' ' + escapeHtml(unitName) : '')) : '—';
+                    const cert = r.certification_requirements ? escapeHtml(r.certification_requirements) : '—';
+                    const delivery = escapeHtml(r.delivery_destination || '—');
+                    const posted = r.created_at ? new Date(r.created_at).toLocaleDateString('en-IN') : '—';
+                    const contact = (contactFlag && r.contact_details)
+                        ? escapeHtml(r.contact_details.name || r.contact_details.email || '')
+                        : (r.contact_details ? '<span class="text-gray-400"><i class="fas fa-lock mr-1"></i>Premium</span>' : '—');
+                    const premiumBadge = isPremiumOnlyRow(r)
+                        ? ' <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 align-middle">PREMIUM</span>' : '';
+                    return `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4">
+                                <div class="font-bold text-gray-900">${escapeHtml(r.title)}${premiumBadge}</div>
+                                <div class="text-xs text-gray-500">${refFor(r.id)} · Contact: ${contact}</div>
+                                ${r.quality_specs ? `<div class="text-xs text-gray-500 mt-1">${escapeHtml(String(r.quality_specs).slice(0, 120))}</div>` : ''}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-700 whitespace-nowrap">${qty}</td>
+                            <td class="px-6 py-4 text-sm text-gray-700">${cert}</td>
+                            <td class="px-6 py-4 text-sm text-gray-700">${delivery}</td>
+                            <td class="px-6 py-4 text-sm text-gray-500 whitespace-nowrap">${posted}</td>
+                            <td class="px-6 py-4 text-center">
+                                <button onclick="openRespondModal('${escapeHtml(r.id)}', '${escapeHtml(r.title)}')" class="bg-organic text-white px-4 py-2 rounded-lg font-bold text-xs hover:bg-green-800 transition whitespace-nowrap">Respond</button>
+                            </td>
+                        </tr>`;
+                }).join('');
+            } catch (err) {
+                console.error('Failed to load open RFQs:', err);
+                tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-red-600 text-sm">Could not load requirements: ${escapeHtml(err.message || err)}</td></tr>`;
+            }
+        }
+
+        function openRespondModal(requirementId, title) {
+            respondingToRequirementId = requirementId;
+            document.getElementById('respondModalTitle').textContent = title + ' · ' + refFor(requirementId);
+            document.getElementById('respQty').value = '';
+            document.getElementById('respPrice').value = '';
+            document.getElementById('respMsg').value = '';
+            document.getElementById('respondStatus').textContent = '';
+            document.getElementById('respondModal').classList.remove('hidden');
+        }
+
+        function closeRespondModal() {
+            respondingToRequirementId = null;
+            document.getElementById('respondModal').classList.add('hidden');
+        }
+
+        async function submitResponse() {
+            const statusEl = document.getElementById('respondStatus');
+            const btn = document.getElementById('respSubmitBtn');
+            const qtyRaw = document.getElementById('respQty').value.trim();
+            const priceRaw = document.getElementById('respPrice').value.trim();
+            const msg = document.getElementById('respMsg').value.trim();
+
+            if (!respondingToRequirementId) { statusEl.className = 'text-sm text-red-600'; statusEl.textContent = 'No requirement selected.'; return; }
+
+            btn.disabled = true;
+            statusEl.className = 'text-sm text-gray-500';
+            statusEl.textContent = 'Submitting…';
+            try {
+                const operatorId = await resolveOperatorListingId();
+                if (!operatorId) {
+                    statusEl.className = 'text-sm text-red-600';
+                    statusEl.textContent = 'No directory listing found for your email (' + (currentSession?.user?.email || '') + '). Please claim or create your supplier listing first, then respond.';
+                    return;
+                }
+                const payload = {
+                    requirement_id: respondingToRequirementId,
+                    operator_id: operatorId,
+                    offered_quantity: qtyRaw ? parseFloat(qtyRaw) : null,
+                    offered_price: priceRaw ? parseFloat(priceRaw) : null,
+                    message: msg || null,
+                    status: 'pending'
+                };
+                const { error } = await BOMAuth.sb.from('supplier_responses').insert([payload]);
+                if (error) throw error;
+                statusEl.className = 'text-sm text-green-700 font-bold';
+                statusEl.textContent = '✅ Response submitted! The buyer will see it in their dashboard.';
+                setTimeout(closeRespondModal, 1200);
+            } catch (err) {
+                console.error('Failed to submit response:', err);
+                statusEl.className = 'text-sm text-red-600';
+                statusEl.textContent = 'Failed to submit: ' + (err.message || 'Unknown error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
         // ========================================================================
         // Demo functions — connect to Supabase later
         // ========================================================================
@@ -165,7 +410,8 @@
         }
 
         function viewEnquiries() {
-            alert('Feature coming soon: View buyer enquiries for your products.');
+            loadOpenRfqs();
+            document.getElementById('rfqTableBody')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function updateProfile() {
